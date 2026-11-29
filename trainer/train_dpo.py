@@ -38,6 +38,8 @@ def dpo_loss(ref_log_probs, policy_log_probs, mask, beta):
 
     # 将 chosen 和 rejected 数据分开
     batch_size = ref_log_probs.shape[0]
+    has_response = mask.any(dim=1)
+    valid_pairs = has_response[:batch_size // 2] & has_response[batch_size // 2:]
     chosen_ref_log_probs = ref_log_probs[:batch_size // 2]
     reject_ref_log_probs = ref_log_probs[batch_size // 2:]
     chosen_policy_log_probs = policy_log_probs[:batch_size // 2]
@@ -47,7 +49,13 @@ def dpo_loss(ref_log_probs, policy_log_probs, mask, beta):
     ref_logratios = chosen_ref_log_probs - reject_ref_log_probs
     logits = pi_logratios - ref_logratios
     loss = -F.logsigmoid(beta * logits)
-    return loss.mean()
+    # 截断掉回答的样本不构成有效偏好对，也不参与平均分母。
+    valid_loss = loss[valid_pairs].sum()
+    valid_count = valid_pairs.sum()
+    if dist.is_initialized():
+        dist.all_reduce(valid_count)
+        valid_loss = valid_loss * dist.get_world_size()  # 抵消 DDP 对梯度的平均
+    return valid_loss / valid_count.clamp(min=1)
 
 
 def train_epoch(epoch, loader, iters, ref_model, lm_config, start_step=0, wandb=None, beta=0.1):
