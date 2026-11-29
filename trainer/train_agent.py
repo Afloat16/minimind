@@ -230,7 +230,7 @@ def calculate_rewards(prompts, completions, gt_batch, tools_batch, num_gen, rewa
             
             final_text = "" if unfinished else (answer.split('</tool_call>')[-1] if '</tool_call>' in answer else answer)
             verified = validate_gt_in_text(final_text, gt) if gt else set()
-            if gt: reward += 2.5 * len(verified) / len(gt)  # GT分
+            if gt: reward += 2.5 * sum(g in verified for g in gt) / len(gt)  # GT按原始目标条目计分
             if unfinished: reward -= 0.5  # 未完成扣分
             reward -= rep_penalty(final_text if final_text else answer)
             rewards[idx] = max(min(reward, 3.0), -3.0)  # 总分Clip
