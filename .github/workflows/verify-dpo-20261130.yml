@@ -1,0 +1,42 @@
+name: Verify DPO truncated preference pairs
+on:
+  push:
+    branches: [validation/20261130-dpo-truncation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cpu-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HF_HUB_OFFLINE: "1"
+      HF_DATASETS_OFFLINE: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 7ae650ce668dcacdb0f77f19dfe7ec6a4594431c
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install transformers==4.57.6 datasets==3.6.0 numpy==1.26.4 pytest
+      - name: Prove regressions fail on original production code
+        shell: bash
+        run: |
+          cp trainer/train_dpo.py "$RUNNER_TEMP/patched-train-dpo.py"
+          git show 96de8920ad12d888fb5c1c8ab4a42065f4c2ed98:trainer/train_dpo.py > trainer/train_dpo.py
+          set +e
+          python -m pytest -q tests/test_dpo_empty_responses.py --junitxml="$RUNNER_TEMP/before.xml"
+          result=$?
+          set -e
+          cp "$RUNNER_TEMP/patched-train-dpo.py" trainer/train_dpo.py
+          test "$result" -eq 1
+          python -c "import os,xml.etree.ElementTree as E; s=E.parse(os.environ['RUNNER_TEMP']+'/before.xml').getroot()[0]; assert int(s.get('errors')) == 0 and int(s.get('failures')) > 0, E.tostring(s)"
+      - name: Verify corrected single-process and two-rank Gloo gradients
+        run: python -m pytest -q tests/test_dpo_empty_responses.py
+      - name: Record installed dependency versions
+        run: python -m pip freeze
