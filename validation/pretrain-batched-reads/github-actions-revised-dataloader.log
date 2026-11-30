@@ -1,0 +1,733 @@
+﻿2026-11-30T06:10:10.7716290Z Current runner version: '2.338.2'
+2026-11-30T06:10:10.7743388Z ##[group]Runner Image Provisioner
+2026-11-30T06:10:10.7744817Z Hosted Compute Agent
+2026-11-30T06:10:10.7745444Z Version: 20261111.635
+2026-11-30T06:10:10.7746091Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T06:10:10.7746941Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T06:10:10.7748018Z Worker ID: {e827db48-d0e7-4ab9-95fb-bf1144e44205}
+2026-11-30T06:10:10.7749221Z Region: eastus2
+2026-11-30T06:10:10.7749826Z Cloud: Azure
+2026-11-30T06:10:10.7750346Z ##[endgroup]
+2026-11-30T06:10:10.7751985Z ##[group]Operating System
+2026-11-30T06:10:10.7752636Z Ubuntu
+2026-11-30T06:10:10.7753583Z 26.04.1
+2026-11-30T06:10:10.7754168Z LTS
+2026-11-30T06:10:10.7754673Z ##[endgroup]
+2026-11-30T06:10:10.7755330Z ##[group]Runner Image
+2026-11-30T06:10:10.7755937Z Image: ubuntu-26.04
+2026-11-30T06:10:10.7756577Z Version: 20261122.9.1
+2026-11-30T06:10:10.7758299Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-30T06:10:10.7759980Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-30T06:10:10.7760932Z ##[endgroup]
+2026-11-30T06:10:10.7762109Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T06:10:10.7764394Z Contents: read
+2026-11-30T06:10:10.7765099Z Metadata: read
+2026-11-30T06:10:10.7765657Z ##[endgroup]
+2026-11-30T06:10:10.7768174Z Secret source: Actions
+2026-11-30T06:10:10.7769212Z Cache mode: write
+2026-11-30T06:10:10.7770355Z Prepare workflow directory
+2026-11-30T06:10:10.8159671Z Prepare all required actions
+2026-11-30T06:10:10.8228131Z Getting action download info
+2026-11-30T06:10:11.0070832Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-11-30T06:10:11.1009950Z Download action repository 'actions/setup-python@v6' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+2026-11-30T06:10:11.1566956Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-11-30T06:10:11.3428252Z Complete job name: native-dataloader
+2026-11-30T06:10:11.4312544Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-11-30T06:10:11.4313659Z with:
+2026-11-30T06:10:11.4314124Z   ref: 5265667c94788c2e88c0f25ae5a99d93319f6ab4
+2026-11-30T06:10:11.4314709Z   fetch-depth: 3
+2026-11-30T06:10:11.4315173Z   persist-credentials: false
+2026-11-30T06:10:11.4315693Z   repository: Afloat16/minimind
+2026-11-30T06:10:11.4319955Z   token: ***
+2026-11-30T06:10:11.4320400Z   ssh-strict: true
+2026-11-30T06:10:11.4320837Z   ssh-user: git
+2026-11-30T06:10:11.4321259Z   clean: true
+2026-11-30T06:10:11.4321704Z   sparse-checkout-cone-mode: true
+2026-11-30T06:10:11.4322234Z   fetch-tags: false
+2026-11-30T06:10:11.4322678Z   show-progress: true
+2026-11-30T06:10:11.4323120Z   lfs: false
+2026-11-30T06:10:11.4323528Z   submodules: false
+2026-11-30T06:10:11.4323973Z   set-safe-directory: true
+2026-11-30T06:10:11.4324484Z   allow-unsafe-pr-checkout: false
+2026-11-30T06:10:11.4325277Z env:
+2026-11-30T06:10:11.4325687Z   HF_HUB_OFFLINE: 1
+2026-11-30T06:10:11.4326171Z   HF_DATASETS_OFFLINE: 1
+2026-11-30T06:10:11.4326656Z   TRANSFORMERS_OFFLINE: 1
+2026-11-30T06:10:11.4327143Z   HF_HUB_DISABLE_TELEMETRY: 1
+2026-11-30T06:10:11.4327758Z   DO_NOT_TRACK: 1
+2026-11-30T06:10:11.4328213Z   TOKENIZERS_PARALLELISM: false
+2026-11-30T06:10:11.4328722Z   OMP_NUM_THREADS: 1
+2026-11-30T06:10:11.4329159Z   MKL_NUM_THREADS: 1
+2026-11-30T06:10:11.4329608Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T06:10:11.4330101Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T06:10:11.4330605Z ##[endgroup]
+2026-11-30T06:10:11.7566578Z Syncing repository: Afloat16/minimind
+2026-11-30T06:10:11.7569982Z ##[group]Getting Git version info
+2026-11-30T06:10:11.7571491Z Working directory is '/home/runner/work/minimind/minimind'
+2026-11-30T06:10:11.7573744Z [command]/usr/bin/git version
+2026-11-30T06:10:11.7574976Z git version 2.56.1
+2026-11-30T06:10:11.7596084Z ##[endgroup]
+2026-11-30T06:10:11.7625007Z Temporarily overriding HOME='/home/runner/work/_temp/d6aabb43-4e10-475f-bcce-d81acca58878' before making global git config changes
+2026-11-30T06:10:11.7628091Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T06:10:11.7630236Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/minimind/minimind
+2026-11-30T06:10:11.7715921Z Deleting the contents of '/home/runner/work/minimind/minimind'
+2026-11-30T06:10:11.7719291Z ##[group]Determining repository object format
+2026-11-30T06:10:11.7721786Z ##[endgroup]
+2026-11-30T06:10:11.7723793Z ##[group]Initializing the repository
+2026-11-30T06:10:11.7725781Z [command]/usr/bin/git init /home/runner/work/minimind/minimind
+2026-11-30T06:10:11.7851458Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T06:10:11.7854055Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T06:10:11.7856435Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T06:10:11.7858740Z hint: call:
+2026-11-30T06:10:11.7859985Z hint:
+2026-11-30T06:10:11.7861432Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T06:10:11.7863275Z hint:
+2026-11-30T06:10:11.7864975Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T06:10:11.7867434Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T06:10:11.7869650Z hint:
+2026-11-30T06:10:11.7870968Z hint: 	git branch -m <name>
+2026-11-30T06:10:11.7872403Z hint:
+2026-11-30T06:10:11.7874087Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T06:10:11.7876923Z Initialized empty Git repository in /home/runner/work/minimind/minimind/.git/
+2026-11-30T06:10:11.7882056Z [command]/usr/bin/git remote add origin https://github.com/Afloat16/minimind
+2026-11-30T06:10:11.7955334Z ##[endgroup]
+2026-11-30T06:10:11.7957437Z ##[group]Disabling automatic garbage collection
+2026-11-30T06:10:11.7959585Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T06:10:11.8022667Z ##[endgroup]
+2026-11-30T06:10:11.8024809Z ##[group]Setting up auth
+2026-11-30T06:10:11.8026172Z Removing SSH command configuration
+2026-11-30T06:10:11.8028431Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T06:10:11.8076673Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T06:10:11.8690690Z Removing HTTP extra header
+2026-11-30T06:10:11.8698690Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T06:10:11.8739141Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T06:10:11.9010430Z Removing includeIf entries pointing to credentials config files
+2026-11-30T06:10:11.9015655Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T06:10:11.9055997Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T06:10:11.9328449Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-54431b98-9dc7-40dc-9368-a49c4125812a.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T06:10:11.9369417Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/minimind/minimind/.git.path /home/runner/work/_temp/git-credentials-54431b98-9dc7-40dc-9368-a49c4125812a.config
+2026-11-30T06:10:11.9401132Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/minimind/minimind/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-54431b98-9dc7-40dc-9368-a49c4125812a.config
+2026-11-30T06:10:11.9436108Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-54431b98-9dc7-40dc-9368-a49c4125812a.config
+2026-11-30T06:10:11.9468961Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-54431b98-9dc7-40dc-9368-a49c4125812a.config
+2026-11-30T06:10:11.9500068Z ##[endgroup]
+2026-11-30T06:10:11.9500925Z ##[group]Fetching the repository
+2026-11-30T06:10:11.9506302Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=3 origin 5265667c94788c2e88c0f25ae5a99d93319f6ab4
+2026-11-30T06:10:12.6808999Z From https://github.com/Afloat16/minimind
+2026-11-30T06:10:12.6811803Z  * branch            5265667c94788c2e88c0f25ae5a99d93319f6ab4 -> FETCH_HEAD
+2026-11-30T06:10:12.6820403Z [command]/usr/bin/git rev-parse --verify --quiet 5265667c94788c2e88c0f25ae5a99d93319f6ab4^{object}
+2026-11-30T06:10:12.6848620Z 5265667c94788c2e88c0f25ae5a99d93319f6ab4
+2026-11-30T06:10:12.6854889Z ##[endgroup]
+2026-11-30T06:10:12.6856795Z ##[group]Determining the checkout info
+2026-11-30T06:10:12.6859105Z ##[endgroup]
+2026-11-30T06:10:12.6860131Z [command]/usr/bin/git sparse-checkout disable
+2026-11-30T06:10:12.6919509Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-30T06:10:12.6952740Z ##[group]Checking out the ref
+2026-11-30T06:10:12.6955349Z [command]/usr/bin/git checkout --progress --force 5265667c94788c2e88c0f25ae5a99d93319f6ab4
+2026-11-30T06:10:12.7561264Z Note: switching to '5265667c94788c2e88c0f25ae5a99d93319f6ab4'.
+2026-11-30T06:10:12.7562829Z 
+2026-11-30T06:10:12.7564020Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-30T06:10:12.7566250Z changes and commit them, and you can discard any commits you make in this
+2026-11-30T06:10:12.7568468Z state without impacting any branches by switching back to a branch.
+2026-11-30T06:10:12.7569626Z 
+2026-11-30T06:10:12.7570794Z If you want to create a new branch to retain commits you create, you may
+2026-11-30T06:10:12.7574276Z do so (now or later) by using -c with the switch command. Example:
+2026-11-30T06:10:12.7576646Z 
+2026-11-30T06:10:12.7577956Z   git switch -c <new-branch-name>
+2026-11-30T06:10:12.7579427Z 
+2026-11-30T06:10:12.7580485Z Or undo this operation with:
+2026-11-30T06:10:12.7581849Z 
+2026-11-30T06:10:12.7582817Z   git switch -
+2026-11-30T06:10:12.7583877Z 
+2026-11-30T06:10:12.7585528Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-30T06:10:12.7587851Z 
+2026-11-30T06:10:12.7589369Z HEAD is now at 5265667 fix: preserve iterable pretraining batch samplers
+2026-11-30T06:10:12.7595134Z ##[endgroup]
+2026-11-30T06:10:12.7632784Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T06:10:12.7660071Z 5265667c94788c2e88c0f25ae5a99d93319f6ab4
+2026-11-30T06:10:12.7671520Z ##[group]Removing auth
+2026-11-30T06:10:12.7673761Z Removing SSH command configuration
+2026-11-30T06:10:12.7677136Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T06:10:12.7713723Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T06:10:12.7989433Z Removing HTTP extra header
+2026-11-30T06:10:12.7993211Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T06:10:12.8031041Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T06:10:12.8304967Z Removing includeIf entries pointing to credentials config files
+2026-11-30T06:10:12.8309639Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T06:10:12.8336772Z includeif.gitdir:/home/runner/work/minimind/minimind/.git.path
+2026-11-30T06:10:12.8339494Z includeif.gitdir:/home/runner/work/minimind/minimind/.git/worktrees/*.path
+2026-11-30T06:10:12.8342782Z includeif.gitdir:/github/workspace/.git.path
+2026-11-30T06:10:12.8344505Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-30T06:10:12.8350393Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/minimind/minimind/.git.path
+2026-11-30T06:10:12.8385792Z /home/runner/work/_temp/git-credentials-54431b98-9dc7-40dc-9368-a49c4125812a.config
+2026-11-30T06:10:12.8398379Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/minimind/minimind/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-54431b98\-9dc7\-40dc\-9368\-a49c4125812a\.config
+2026-11-30T06:10:12.8442353Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/minimind/minimind/.git/worktrees/*.path
+2026-11-30T06:10:12.8469695Z /home/runner/work/_temp/git-credentials-54431b98-9dc7-40dc-9368-a49c4125812a.config
+2026-11-30T06:10:12.8484170Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/minimind/minimind/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-54431b98\-9dc7\-40dc\-9368\-a49c4125812a\.config
+2026-11-30T06:10:12.8520680Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-30T06:10:12.8545582Z /github/runner_temp/git-credentials-54431b98-9dc7-40dc-9368-a49c4125812a.config
+2026-11-30T06:10:12.8554466Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-54431b98\-9dc7\-40dc\-9368\-a49c4125812a\.config
+2026-11-30T06:10:12.8592182Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-30T06:10:12.8616648Z /github/runner_temp/git-credentials-54431b98-9dc7-40dc-9368-a49c4125812a.config
+2026-11-30T06:10:12.8626187Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-54431b98\-9dc7\-40dc\-9368\-a49c4125812a\.config
+2026-11-30T06:10:12.8742789Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T06:10:12.8952651Z Removing credentials config '/home/runner/work/_temp/git-credentials-54431b98-9dc7-40dc-9368-a49c4125812a.config'
+2026-11-30T06:10:12.8962806Z ##[endgroup]
+2026-11-30T06:10:12.9344204Z ##[group]Run actions/setup-python@v6
+2026-11-30T06:10:12.9345450Z with:
+2026-11-30T06:10:12.9346330Z   python-version: 3.12
+2026-11-30T06:10:12.9347350Z   check-latest: false
+2026-11-30T06:10:12.9358062Z   token: ***
+2026-11-30T06:10:12.9359032Z   update-environment: true
+2026-11-30T06:10:12.9360140Z   allow-prereleases: false
+2026-11-30T06:10:12.9361217Z   freethreaded: false
+2026-11-30T06:10:12.9362183Z env:
+2026-11-30T06:10:12.9363011Z   HF_HUB_OFFLINE: 1
+2026-11-30T06:10:12.9363970Z   HF_DATASETS_OFFLINE: 1
+2026-11-30T06:10:12.9365018Z   TRANSFORMERS_OFFLINE: 1
+2026-11-30T06:10:12.9366118Z   HF_HUB_DISABLE_TELEMETRY: 1
+2026-11-30T06:10:12.9367196Z   DO_NOT_TRACK: 1
+2026-11-30T06:10:12.9368408Z   TOKENIZERS_PARALLELISM: false
+2026-11-30T06:10:12.9369522Z   OMP_NUM_THREADS: 1
+2026-11-30T06:10:12.9370482Z   MKL_NUM_THREADS: 1
+2026-11-30T06:10:12.9371469Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T06:10:12.9372672Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T06:10:12.9373750Z ##[endgroup]
+2026-11-30T06:10:13.0756473Z ##[group]Installed versions
+2026-11-30T06:10:13.0896254Z Successfully set up CPython (3.12.16)
+2026-11-30T06:10:13.0899509Z ##[endgroup]
+2026-11-30T06:10:13.1145453Z ##[group]Run python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+2026-11-30T06:10:13.1149670Z [36;1mpython -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu[0m
+2026-11-30T06:10:13.1205216Z shell: /usr/bin/bash -e {0}
+2026-11-30T06:10:13.1206236Z env:
+2026-11-30T06:10:13.1207044Z   HF_HUB_OFFLINE: 1
+2026-11-30T06:10:13.1208215Z   HF_DATASETS_OFFLINE: 1
+2026-11-30T06:10:13.1209455Z   TRANSFORMERS_OFFLINE: 1
+2026-11-30T06:10:13.1210449Z   HF_HUB_DISABLE_TELEMETRY: 1
+2026-11-30T06:10:13.1211429Z   DO_NOT_TRACK: 1
+2026-11-30T06:10:13.1212401Z   TOKENIZERS_PARALLELISM: false
+2026-11-30T06:10:13.1213573Z   OMP_NUM_THREADS: 1
+2026-11-30T06:10:13.1214479Z   MKL_NUM_THREADS: 1
+2026-11-30T06:10:13.1215397Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T06:10:13.1216398Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T06:10:13.1217880Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:10:13.1219569Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T06:10:13.1221197Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:10:13.1222670Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:10:13.1224158Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:10:13.1225657Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T06:10:13.1226921Z ##[endgroup]
+2026-11-30T06:10:13.8817910Z Looking in indexes: https://download.pytorch.org/whl/cpu
+2026-11-30T06:10:14.0258520Z Collecting torch==2.6.0
+2026-11-30T06:10:14.1470535Z   Downloading torch-2.6.0%2Bcpu-cp312-cp312-linux_x86_64.whl.metadata (26 kB)
+2026-11-30T06:10:14.1852099Z Collecting filelock (from torch==2.6.0)
+2026-11-30T06:10:14.2735747Z   Downloading filelock-4.2.4-py3-none-any.whl.metadata (2.0 kB)
+2026-11-30T06:10:14.2963804Z Collecting typing-extensions>=4.10.0 (from torch==2.6.0)
+2026-11-30T06:10:14.3199599Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-11-30T06:10:14.3492892Z Collecting networkx (from torch==2.6.0)
+2026-11-30T06:10:14.3726256Z   Downloading networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+2026-11-30T06:10:14.3996301Z Collecting jinja2 (from torch==2.6.0)
+2026-11-30T06:10:14.4084501Z   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+2026-11-30T06:10:14.4530445Z Collecting fsspec (from torch==2.6.0)
+2026-11-30T06:10:14.4766635Z   Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+2026-11-30T06:10:14.5049415Z Collecting setuptools (from torch==2.6.0)
+2026-11-30T06:10:14.5134138Z   Downloading setuptools-78.1.0-py3-none-any.whl.metadata (6.6 kB)
+2026-11-30T06:10:14.5394983Z Collecting sympy==1.13.1 (from torch==2.6.0)
+2026-11-30T06:10:14.5630881Z   Downloading sympy-1.13.1-py3-none-any.whl.metadata (12 kB)
+2026-11-30T06:10:14.5868763Z Collecting mpmath<1.4,>=1.1.0 (from sympy==1.13.1->torch==2.6.0)
+2026-11-30T06:10:14.6103118Z   Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+2026-11-30T06:10:14.6414322Z Collecting MarkupSafe>=2.0 (from jinja2->torch==2.6.0)
+2026-11-30T06:10:14.6505649Z   Downloading markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+2026-11-30T06:10:14.6685614Z Downloading torch-2.6.0%2Bcpu-cp312-cp312-linux_x86_64.whl (178.6 MB)
+2026-11-30T06:10:15.3636927Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 178.6/178.6 MB 263.0 MB/s  0:00:00
+2026-11-30T06:10:15.3875794Z Downloading sympy-1.13.1-py3-none-any.whl (6.2 MB)
+2026-11-30T06:10:15.5508321Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.2/6.2 MB 56.9 MB/s  0:00:00
+2026-11-30T06:10:15.5750581Z Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+2026-11-30T06:10:15.5801388Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 95.2 MB/s  0:00:00
+2026-11-30T06:10:15.6036056Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-11-30T06:10:15.6292189Z Downloading filelock-4.2.4-py3-none-any.whl (162 kB)
+2026-11-30T06:10:15.6554999Z Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+2026-11-30T06:10:15.6668852Z Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+2026-11-30T06:10:15.6775303Z Downloading markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+2026-11-30T06:10:15.7036117Z Downloading networkx-3.7-py3-none-any.whl (2.1 MB)
+2026-11-30T06:10:15.7127309Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 275.9 MB/s  0:00:00
+2026-11-30T06:10:15.7225330Z Downloading setuptools-78.1.0-py3-none-any.whl (1.3 MB)
+2026-11-30T06:10:15.7380251Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 79.2 MB/s  0:00:00
+2026-11-30T06:10:16.1141130Z Installing collected packages: mpmath, typing-extensions, sympy, setuptools, networkx, MarkupSafe, fsspec, filelock, jinja2, torch
+2026-11-30T06:10:33.7164458Z 
+2026-11-30T06:10:33.7183480Z Successfully installed MarkupSafe-3.0.3 filelock-4.2.4 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.7 setuptools-78.1.0 sympy-1.13.1 torch-2.6.0+cpu typing-extensions-4.16.0
+2026-11-30T06:10:33.7944383Z ##[group]Run python -m pip install transformers==4.57.6 datasets==3.6.0 numpy==1.26.4 pandas==2.2.3 pyarrow==19.0.1
+2026-11-30T06:10:33.7945194Z [36;1mpython -m pip install transformers==4.57.6 datasets==3.6.0 numpy==1.26.4 pandas==2.2.3 pyarrow==19.0.1[0m
+2026-11-30T06:10:33.7980761Z shell: /usr/bin/bash -e {0}
+2026-11-30T06:10:33.7981010Z env:
+2026-11-30T06:10:33.7981197Z   HF_HUB_OFFLINE: 1
+2026-11-30T06:10:33.7981427Z   HF_DATASETS_OFFLINE: 1
+2026-11-30T06:10:33.7981662Z   TRANSFORMERS_OFFLINE: 1
+2026-11-30T06:10:33.7981899Z   HF_HUB_DISABLE_TELEMETRY: 1
+2026-11-30T06:10:33.7982136Z   DO_NOT_TRACK: 1
+2026-11-30T06:10:33.7982345Z   TOKENIZERS_PARALLELISM: false
+2026-11-30T06:10:33.7982599Z   OMP_NUM_THREADS: 1
+2026-11-30T06:10:33.7982803Z   MKL_NUM_THREADS: 1
+2026-11-30T06:10:33.7983006Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T06:10:33.7983243Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T06:10:33.7983558Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:10:33.7984037Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T06:10:33.7984465Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:10:33.7984848Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:10:33.7985229Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:10:33.7985615Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T06:10:33.7985949Z ##[endgroup]
+2026-11-30T06:10:34.2901448Z Collecting transformers==4.57.6
+2026-11-30T06:10:34.3223929Z   Downloading transformers-4.57.6-py3-none-any.whl.metadata (43 kB)
+2026-11-30T06:10:34.4229729Z Collecting datasets==3.6.0
+2026-11-30T06:10:34.4326351Z   Downloading datasets-3.6.0-py3-none-any.whl.metadata (19 kB)
+2026-11-30T06:10:34.6753691Z Collecting numpy==1.26.4
+2026-11-30T06:10:34.6826862Z   Downloading numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+2026-11-30T06:10:34.8187427Z Collecting pandas==2.2.3
+2026-11-30T06:10:34.8259999Z   Downloading pandas-2.2.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (89 kB)
+2026-11-30T06:10:34.9372501Z Collecting pyarrow==19.0.1
+2026-11-30T06:10:34.9452473Z   Downloading pyarrow-19.0.1-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (3.3 kB)
+2026-11-30T06:10:34.9498556Z Requirement already satisfied: filelock in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from transformers==4.57.6) (4.2.4)
+2026-11-30T06:10:34.9953953Z Collecting huggingface-hub<1.0,>=0.34.0 (from transformers==4.57.6)
+2026-11-30T06:10:35.0038794Z   Downloading huggingface_hub-0.36.2-py3-none-any.whl.metadata (15 kB)
+2026-11-30T06:10:35.0440094Z Collecting packaging>=20.0 (from transformers==4.57.6)
+2026-11-30T06:10:35.0511500Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-11-30T06:10:35.1028254Z Collecting pyyaml>=5.1 (from transformers==4.57.6)
+2026-11-30T06:10:35.1102455Z   Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+2026-11-30T06:10:35.5434251Z Collecting regex!=2019.12.17 (from transformers==4.57.6)
+2026-11-30T06:10:35.5511258Z   Downloading regex-2026.11.25-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+2026-11-30T06:10:35.5851688Z Collecting requests (from transformers==4.57.6)
+2026-11-30T06:10:35.5919636Z   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-11-30T06:10:35.7281777Z Collecting tokenizers<=0.23.0,>=0.22.0 (from transformers==4.57.6)
+2026-11-30T06:10:35.7353073Z   Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.3 kB)
+2026-11-30T06:10:35.8529667Z Collecting safetensors>=0.4.3 (from transformers==4.57.6)
+2026-11-30T06:10:35.8599765Z   Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)
+2026-11-30T06:10:35.8980833Z Collecting tqdm>=4.27 (from transformers==4.57.6)
+2026-11-30T06:10:35.9050476Z   Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+2026-11-30T06:10:35.9323971Z Collecting dill<0.3.9,>=0.3.0 (from datasets==3.6.0)
+2026-11-30T06:10:35.9399049Z   Downloading dill-0.3.8-py3-none-any.whl.metadata (10 kB)
+2026-11-30T06:10:36.1543813Z Collecting xxhash (from datasets==3.6.0)
+2026-11-30T06:10:36.1616118Z   Downloading xxhash-4.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (18 kB)
+2026-11-30T06:10:36.1913123Z Collecting multiprocess<0.70.17 (from datasets==3.6.0)
+2026-11-30T06:10:36.1990815Z   Downloading multiprocess-0.70.16-py312-none-any.whl.metadata (7.2 kB)
+2026-11-30T06:10:36.2266528Z Collecting fsspec<=2025.3.0,>=2023.1.0 (from fsspec[http]<=2025.3.0,>=2023.1.0->datasets==3.6.0)
+2026-11-30T06:10:36.2348528Z   Downloading fsspec-2025.3.0-py3-none-any.whl.metadata (11 kB)
+2026-11-30T06:10:36.2778068Z Collecting python-dateutil>=2.8.2 (from pandas==2.2.3)
+2026-11-30T06:10:36.2848234Z   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+2026-11-30T06:10:36.3291340Z Collecting pytz>=2020.1 (from pandas==2.2.3)
+2026-11-30T06:10:36.3360103Z   Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+2026-11-30T06:10:36.3603533Z Collecting tzdata>=2022.7 (from pandas==2.2.3)
+2026-11-30T06:10:36.3671601Z   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+2026-11-30T06:10:36.8901304Z Collecting aiohttp!=4.0.0a0,!=4.0.0a1 (from fsspec[http]<=2025.3.0,>=2023.1.0->datasets==3.6.0)
+2026-11-30T06:10:36.8973084Z   Downloading aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+2026-11-30T06:10:36.9523667Z Collecting hf-xet<2.0.0,>=1.1.3 (from huggingface-hub<1.0,>=0.34.0->transformers==4.57.6)
+2026-11-30T06:10:36.9592574Z   Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+2026-11-30T06:10:36.9659400Z Requirement already satisfied: typing-extensions>=3.7.4.3 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from huggingface-hub<1.0,>=0.34.0->transformers==4.57.6) (4.16.0)
+2026-11-30T06:10:36.9908324Z Collecting aiohappyeyeballs>=2.5.0 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.3.0,>=2023.1.0->datasets==3.6.0)
+2026-11-30T06:10:36.9978538Z   Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+2026-11-30T06:10:37.0175446Z Collecting aiosignal>=1.4.0 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.3.0,>=2023.1.0->datasets==3.6.0)
+2026-11-30T06:10:37.0243953Z   Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+2026-11-30T06:10:37.0473835Z Collecting attrs>=17.3.0 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.3.0,>=2023.1.0->datasets==3.6.0)
+2026-11-30T06:10:37.0542892Z   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+2026-11-30T06:10:37.1238155Z Collecting frozenlist>=1.1.1 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.3.0,>=2023.1.0->datasets==3.6.0)
+2026-11-30T06:10:37.1311308Z   Downloading frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
+2026-11-30T06:10:37.4000914Z Collecting multidict<8.0,>=4.5 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.3.0,>=2023.1.0->datasets==3.6.0)
+2026-11-30T06:10:37.4072629Z   Downloading multidict-7.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+2026-11-30T06:10:37.4806996Z Collecting propcache>=0.2.0 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.3.0,>=2023.1.0->datasets==3.6.0)
+2026-11-30T06:10:37.4880724Z   Downloading propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (25 kB)
+2026-11-30T06:10:37.7638046Z Collecting yarl<2.0,>=1.25.1 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.3.0,>=2023.1.0->datasets==3.6.0)
+2026-11-30T06:10:37.7712821Z   Downloading yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
+2026-11-30T06:10:37.8024173Z Collecting idna>=2.0 (from yarl<2.0,>=1.25.1->aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.3.0,>=2023.1.0->datasets==3.6.0)
+2026-11-30T06:10:37.8093883Z   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+2026-11-30T06:10:37.9512695Z Collecting charset_normalizer<4,>=2 (from requests->transformers==4.57.6)
+2026-11-30T06:10:37.9585929Z   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-11-30T06:10:37.9919492Z Collecting urllib3<3,>=1.26 (from requests->transformers==4.57.6)
+2026-11-30T06:10:37.9988297Z   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+2026-11-30T06:10:38.0253984Z Collecting certifi>=2023.5.7 (from requests->transformers==4.57.6)
+2026-11-30T06:10:38.0322604Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-11-30T06:10:38.0474498Z Downloading transformers-4.57.6-py3-none-any.whl (12.0 MB)
+2026-11-30T06:10:38.1043387Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 250.7 MB/s  0:00:00
+2026-11-30T06:10:38.1129714Z Downloading datasets-3.6.0-py3-none-any.whl (491 kB)
+2026-11-30T06:10:38.1232533Z Downloading numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.0 MB)
+2026-11-30T06:10:38.1803858Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.0/18.0 MB 324.4 MB/s  0:00:00
+2026-11-30T06:10:38.1877098Z Downloading pandas-2.2.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (12.7 MB)
+2026-11-30T06:10:38.2473449Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.7/12.7 MB 220.9 MB/s  0:00:00
+2026-11-30T06:10:38.2546076Z Downloading pyarrow-19.0.1-cp312-cp312-manylinux_2_28_x86_64.whl (42.1 MB)
+2026-11-30T06:10:38.4108268Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 42.1/42.1 MB 272.6 MB/s  0:00:00
+2026-11-30T06:10:38.4178510Z Downloading dill-0.3.8-py3-none-any.whl (116 kB)
+2026-11-30T06:10:38.4272576Z Downloading fsspec-2025.3.0-py3-none-any.whl (193 kB)
+2026-11-30T06:10:38.4376179Z Downloading huggingface_hub-0.36.2-py3-none-any.whl (566 kB)
+2026-11-30T06:10:38.4422211Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 566.4/566.4 kB 118.2 MB/s  0:00:00
+2026-11-30T06:10:38.4495232Z Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
+2026-11-30T06:10:38.4636476Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.3/4.3 MB 340.3 MB/s  0:00:00
+2026-11-30T06:10:38.4717935Z Downloading multiprocess-0.70.16-py312-none-any.whl (146 kB)
+2026-11-30T06:10:38.4813782Z Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.3 MB)
+2026-11-30T06:10:38.4945921Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 280.5 MB/s  0:00:00
+2026-11-30T06:10:38.5017047Z Downloading aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+2026-11-30T06:10:38.5095990Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 284.1 MB/s  0:00:00
+2026-11-30T06:10:38.5171807Z Downloading multidict-7.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (516 kB)
+2026-11-30T06:10:38.5287122Z Downloading yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
+2026-11-30T06:10:38.5380724Z Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+2026-11-30T06:10:38.5468192Z Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+2026-11-30T06:10:38.5554711Z Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+2026-11-30T06:10:38.5644203Z Downloading frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (242 kB)
+2026-11-30T06:10:38.5739221Z Downloading idna-3.20-py3-none-any.whl (69 kB)
+2026-11-30T06:10:38.5826001Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-11-30T06:10:38.5914307Z Downloading propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (250 kB)
+2026-11-30T06:10:38.6012134Z Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+2026-11-30T06:10:38.6101657Z Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+2026-11-30T06:10:38.6221343Z Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+2026-11-30T06:10:38.6277860Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 849.2/849.2 kB 169.8 MB/s  0:00:00
+2026-11-30T06:10:38.6346596Z Downloading regex-2026.11.25-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (820 kB)
+2026-11-30T06:10:38.6400261Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 820.5/820.5 kB 169.9 MB/s  0:00:00
+2026-11-30T06:10:38.6466504Z Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+2026-11-30T06:10:38.6554868Z Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+2026-11-30T06:10:38.6646684Z Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-11-30T06:10:38.6737883Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-11-30T06:10:38.6833511Z Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (516 kB)
+2026-11-30T06:10:38.6947383Z Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+2026-11-30T06:10:38.7036632Z Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+2026-11-30T06:10:38.7130325Z Downloading xxhash-4.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (472 kB)
+2026-11-30T06:10:39.1203993Z Installing collected packages: pytz, xxhash, urllib3, tzdata, tqdm, safetensors, regex, pyyaml, pyarrow, propcache, packaging, numpy, multidict, idna, hf-xet, fsspec, frozenlist, dill, charset_normalizer, certifi, attrs, aiohappyeyeballs, yarl, requests, python-dateutil, multiprocess, aiosignal, pandas, huggingface-hub, aiohttp, tokenizers, transformers, datasets
+2026-11-30T06:10:42.7279258Z   Attempting uninstall: fsspec
+2026-11-30T06:10:42.7306704Z     Found existing installation: fsspec 2026.9.0
+2026-11-30T06:10:42.7361497Z     Uninstalling fsspec-2026.9.0:
+2026-11-30T06:10:42.7374674Z       Successfully uninstalled fsspec-2026.9.0
+2026-11-30T06:10:55.8522068Z 
+2026-11-30T06:10:55.8560410Z Successfully installed aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 attrs-26.1.0 certifi-2026.11.20 charset_normalizer-3.5.3 datasets-3.6.0 dill-0.3.8 frozenlist-1.8.0 fsspec-2025.3.0 hf-xet-1.8.0 huggingface-hub-0.36.2 idna-3.20 multidict-7.2.1 multiprocess-0.70.16 numpy-1.26.4 packaging-26.4 pandas-2.2.3 propcache-0.5.4 pyarrow-19.0.1 python-dateutil-4.0.0 pytz-2026.6 pyyaml-6.0.4 regex-2026.11.25 requests-2.34.2 safetensors-0.8.0 tokenizers-0.22.2 tqdm-4.70.1 transformers-4.57.6 tzdata-2026.6 urllib3-2.8.0 xxhash-4.1.0 yarl-1.25.1
+2026-11-30T06:10:55.9986879Z ##[group]Run git show 96de8920ad12d888fb5c1c8ab4a42065f4c2ed98:dataset/lm_dataset.py > dataset/lm_dataset.py
+2026-11-30T06:10:55.9988058Z [36;1mgit show 96de8920ad12d888fb5c1c8ab4a42065f4c2ed98:dataset/lm_dataset.py > dataset/lm_dataset.py[0m
+2026-11-30T06:10:55.9988573Z [36;1mset +e[0m
+2026-11-30T06:10:55.9989017Z [36;1mpython -m unittest discover -s tests -p test_pretrain_batch_loading.py -v > before.log 2>&1[0m
+2026-11-30T06:10:55.9989485Z [36;1mresult=$?[0m
+2026-11-30T06:10:55.9989689Z [36;1mset -e[0m
+2026-11-30T06:10:55.9989888Z [36;1mcat before.log[0m
+2026-11-30T06:10:55.9990143Z [36;1mgit restore dataset/lm_dataset.py[0m
+2026-11-30T06:10:55.9990439Z [36;1mtest "$result" -eq 1[0m
+2026-11-30T06:10:55.9990681Z [36;1mpython - <<'PY'[0m
+2026-11-30T06:10:55.9990918Z [36;1mfrom pathlib import Path[0m
+2026-11-30T06:10:55.9991219Z [36;1ms = Path('before.log').read_text()[0m
+2026-11-30T06:10:55.9991523Z [36;1massert 'AssertionError: 8 != 3' in s[0m
+2026-11-30T06:10:55.9991844Z [36;1massert 'Ran 7 tests' in s[0m
+2026-11-30T06:10:55.9992130Z [36;1massert 'FAILED (failures=1, errors=2)' in s[0m
+2026-11-30T06:10:55.9992442Z [36;1massert "Wrong key type: '3'" in s[0m
+2026-11-30T06:10:55.9992728Z [36;1massert 'len() of a 0-d tensor' in s[0m
+2026-11-30T06:10:55.9992992Z [36;1mPY[0m
+2026-11-30T06:10:56.0029058Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T06:10:56.0029409Z env:
+2026-11-30T06:10:56.0029603Z   HF_HUB_OFFLINE: 1
+2026-11-30T06:10:56.0029813Z   HF_DATASETS_OFFLINE: 1
+2026-11-30T06:10:56.0030041Z   TRANSFORMERS_OFFLINE: 1
+2026-11-30T06:10:56.0030281Z   HF_HUB_DISABLE_TELEMETRY: 1
+2026-11-30T06:10:56.0030509Z   DO_NOT_TRACK: 1
+2026-11-30T06:10:56.0030719Z   TOKENIZERS_PARALLELISM: false
+2026-11-30T06:10:56.0030961Z   OMP_NUM_THREADS: 1
+2026-11-30T06:10:56.0031174Z   MKL_NUM_THREADS: 1
+2026-11-30T06:10:56.0031375Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T06:10:56.0031613Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T06:10:56.0031923Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:10:56.0032363Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T06:10:56.0032793Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:10:56.0033178Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:10:56.0033564Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:10:56.0033946Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T06:10:56.0034264Z ##[endgroup]
+2026-11-30T06:11:01.0395352Z test_batch_preserves_truncation_and_padding (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_batch_preserves_truncation_and_padding) ... 
+2026-11-30T06:11:01.0396862Z Generating train split: 0 examples [00:00, ? examples/s]
+2026-11-30T06:11:01.0397774Z Generating train split: 7 examples [00:00, 5211.24 examples/s]
+2026-11-30T06:11:01.0398235Z ok
+2026-11-30T06:11:01.0399044Z test_custom_scalar_paths_are_preserved (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_custom_scalar_paths_are_preserved) ... 
+2026-11-30T06:11:01.0400032Z Generating train split: 0 examples [00:00, ? examples/s]
+2026-11-30T06:11:01.0400507Z Generating train split: 7 examples [00:00, 7356.58 examples/s]
+2026-11-30T06:11:01.0400900Z ok
+2026-11-30T06:11:01.0401574Z test_dataloader_encodes_each_batch_once (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_dataloader_encodes_each_batch_once) ... 
+2026-11-30T06:11:01.0402430Z Generating train split: 0 examples [00:00, ? examples/s]
+2026-11-30T06:11:01.0402896Z Generating train split: 7 examples [00:00, 8732.94 examples/s]
+2026-11-30T06:11:01.0403285Z FAIL
+2026-11-30T06:11:01.0403993Z test_empty_batch_does_not_read_or_tokenize (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_empty_batch_does_not_read_or_tokenize) ... 
+2026-11-30T06:11:01.0405128Z Generating train split: 0 examples [00:00, ? examples/s]
+2026-11-30T06:11:01.0405779Z Generating train split: 7 examples [00:00, 9431.46 examples/s]
+2026-11-30T06:11:01.0406176Z ok
+2026-11-30T06:11:01.0406762Z test_iterable_batch_samplers (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_iterable_batch_samplers) ... 
+2026-11-30T06:11:01.0407676Z Generating train split: 0 examples [00:00, ? examples/s]
+2026-11-30T06:11:01.0408111Z Generating train split: 7 examples [00:00, 9498.59 examples/s]
+2026-11-30T06:11:01.0408368Z 
+2026-11-30T06:11:01.0408844Z   test_iterable_batch_samplers (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_iterable_batch_samplers) (batch_type='array') ... ERROR
+2026-11-30T06:11:01.0409865Z   test_iterable_batch_samplers (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_iterable_batch_samplers) (batch_type='tensor') ... ERROR
+2026-11-30T06:11:01.0410878Z test_pretraining_update_is_identical (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_pretraining_update_is_identical) ... 
+2026-11-30T06:11:01.0411553Z Generating train split: 0 examples [00:00, ? examples/s]
+2026-11-30T06:11:01.0411938Z Generating train split: 7 examples [00:00, 9750.96 examples/s]
+2026-11-30T06:11:01.0412259Z ok
+2026-11-30T06:11:01.0412897Z test_worker_processes_preserve_order_and_final_batch (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_worker_processes_preserve_order_and_final_batch) ... 
+2026-11-30T06:11:01.0413674Z Generating train split: 0 examples [00:00, ? examples/s]
+2026-11-30T06:11:01.0414059Z Generating train split: 7 examples [00:00, 7406.69 examples/s]
+2026-11-30T06:11:01.0414944Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=2709) is multi-threaded, use of fork() may lead to deadlocks in the child.
+2026-11-30T06:11:01.0415752Z   self.pid = os.fork()
+2026-11-30T06:11:01.0415957Z ok
+2026-11-30T06:11:01.0416058Z 
+2026-11-30T06:11:01.0416172Z ======================================================================
+2026-11-30T06:11:01.0416873Z ERROR: test_iterable_batch_samplers (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_iterable_batch_samplers) (batch_type='array')
+2026-11-30T06:11:01.0417672Z ----------------------------------------------------------------------
+2026-11-30T06:11:01.0418044Z Traceback (most recent call last):
+2026-11-30T06:11:01.0423502Z   File "/home/runner/work/minimind/minimind/tests/test_pretrain_batch_loading.py", line 120, in test_iterable_batch_samplers
+2026-11-30T06:11:01.0424335Z     actual = list(DataLoader(self.make_dataset(), batch_sampler=[factory(batch) for batch in batches]))
+2026-11-30T06:11:01.0424876Z              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-30T06:11:01.0425580Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/utils/data/dataloader.py", line 708, in __next__
+2026-11-30T06:11:01.0426171Z     data = self._next_data()
+2026-11-30T06:11:01.0426422Z            ^^^^^^^^^^^^^^^^^
+2026-11-30T06:11:01.0427000Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/utils/data/dataloader.py", line 764, in _next_data
+2026-11-30T06:11:01.0428018Z     data = self._dataset_fetcher.fetch(index)  # may raise StopIteration
+2026-11-30T06:11:01.0428396Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-30T06:11:01.0428989Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/utils/data/_utils/fetch.py", line 52, in fetch
+2026-11-30T06:11:01.0429618Z     data = [self.dataset[idx] for idx in possibly_batched_index]
+2026-11-30T06:11:01.0429952Z             ~~~~~~~~~~~~^^^^^
+2026-11-30T06:11:01.0430387Z   File "/home/runner/work/minimind/minimind/dataset/lm_dataset.py", line 51, in __getitem__
+2026-11-30T06:11:01.0430840Z     sample = self.samples[index]
+2026-11-30T06:11:01.0431079Z              ~~~~~~~~~~~~^^^^^^^
+2026-11-30T06:11:01.0431633Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/datasets/arrow_dataset.py", line 2777, in __getitem__
+2026-11-30T06:11:01.0432412Z     return self._getitem(key)
+2026-11-30T06:11:01.0432768Z            ^^^^^^^^^^^^^^^^^^
+2026-11-30T06:11:01.0433315Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/datasets/arrow_dataset.py", line 2762, in _getitem
+2026-11-30T06:11:01.0433883Z     formatted_output = format_table(
+2026-11-30T06:11:01.0434139Z                        ^^^^^^^^^^^^^
+2026-11-30T06:11:01.0434736Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/datasets/formatting/formatting.py", line 650, in format_table
+2026-11-30T06:11:01.0435355Z     query_type = key_to_query_type(key)
+2026-11-30T06:11:01.0435617Z                  ^^^^^^^^^^^^^^^^^^^^^^
+2026-11-30T06:11:01.0436256Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/datasets/formatting/formatting.py", line 570, in key_to_query_type
+2026-11-30T06:11:01.0436880Z     _raise_bad_key_type(key)
+2026-11-30T06:11:01.0437776Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/datasets/formatting/formatting.py", line 44, in _raise_bad_key_type
+2026-11-30T06:11:01.0438438Z     raise TypeError(
+2026-11-30T06:11:01.0438892Z TypeError: Wrong key type: '3' of type '<class 'numpy.int64'>'. Expected one of int, slice, range, str or Iterable.
+2026-11-30T06:11:01.0439300Z 
+2026-11-30T06:11:01.0439419Z ======================================================================
+2026-11-30T06:11:01.0440104Z ERROR: test_iterable_batch_samplers (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_iterable_batch_samplers) (batch_type='tensor')
+2026-11-30T06:11:01.0440839Z ----------------------------------------------------------------------
+2026-11-30T06:11:01.0441182Z Traceback (most recent call last):
+2026-11-30T06:11:01.0441781Z   File "/home/runner/work/minimind/minimind/tests/test_pretrain_batch_loading.py", line 120, in test_iterable_batch_samplers
+2026-11-30T06:11:01.0442541Z     actual = list(DataLoader(self.make_dataset(), batch_sampler=[factory(batch) for batch in batches]))
+2026-11-30T06:11:01.0443115Z              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-30T06:11:01.0443781Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/utils/data/dataloader.py", line 708, in __next__
+2026-11-30T06:11:01.0444367Z     data = self._next_data()
+2026-11-30T06:11:01.0444610Z            ^^^^^^^^^^^^^^^^^
+2026-11-30T06:11:01.0445159Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/utils/data/dataloader.py", line 764, in _next_data
+2026-11-30T06:11:01.0445828Z     data = self._dataset_fetcher.fetch(index)  # may raise StopIteration
+2026-11-30T06:11:01.0446197Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-30T06:11:01.0446784Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/utils/data/_utils/fetch.py", line 52, in fetch
+2026-11-30T06:11:01.0447414Z     data = [self.dataset[idx] for idx in possibly_batched_index]
+2026-11-30T06:11:01.0447875Z             ~~~~~~~~~~~~^^^^^
+2026-11-30T06:11:01.0448310Z   File "/home/runner/work/minimind/minimind/dataset/lm_dataset.py", line 51, in __getitem__
+2026-11-30T06:11:01.0448762Z     sample = self.samples[index]
+2026-11-30T06:11:01.0449006Z              ~~~~~~~~~~~~^^^^^^^
+2026-11-30T06:11:01.0449553Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/datasets/arrow_dataset.py", line 2777, in __getitem__
+2026-11-30T06:11:01.0450117Z     return self._getitem(key)
+2026-11-30T06:11:01.0450346Z            ^^^^^^^^^^^^^^^^^^
+2026-11-30T06:11:01.0450874Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/datasets/arrow_dataset.py", line 2761, in _getitem
+2026-11-30T06:11:01.0451505Z     pa_subtable = query_table(self._data, key, indices=self._indices)
+2026-11-30T06:11:01.0451885Z                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-30T06:11:01.0452793Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/datasets/formatting/formatting.py", line 607, in query_table
+2026-11-30T06:11:01.0453402Z     _check_valid_index_key(key, size)
+2026-11-30T06:11:01.0454051Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/datasets/formatting/formatting.py", line 556, in _check_valid_index_key
+2026-11-30T06:11:01.0454835Z     if len(key) > 0:
+2026-11-30T06:11:01.0455190Z        ^^^^^^^^
+2026-11-30T06:11:01.0456026Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/_tensor.py", line 1132, in __len__
+2026-11-30T06:11:01.0457011Z     raise TypeError("len() of a 0-d tensor")
+2026-11-30T06:11:01.0457687Z TypeError: len() of a 0-d tensor
+2026-11-30T06:11:01.0457971Z 
+2026-11-30T06:11:01.0458159Z ======================================================================
+2026-11-30T06:11:01.0459338Z FAIL: test_dataloader_encodes_each_batch_once (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_dataloader_encodes_each_batch_once)
+2026-11-30T06:11:01.0460574Z ----------------------------------------------------------------------
+2026-11-30T06:11:01.0461160Z Traceback (most recent call last):
+2026-11-30T06:11:01.0462243Z   File "/home/runner/work/minimind/minimind/tests/test_pretrain_batch_loading.py", line 97, in test_dataloader_encodes_each_batch_once
+2026-11-30T06:11:01.0463093Z     self.assertEqual(encode.call_count, len(batches))
+2026-11-30T06:11:01.0463405Z AssertionError: 8 != 3
+2026-11-30T06:11:01.0463549Z 
+2026-11-30T06:11:01.0463686Z ----------------------------------------------------------------------
+2026-11-30T06:11:01.0464015Z Ran 7 tests in 0.364s
+2026-11-30T06:11:01.0464139Z 
+2026-11-30T06:11:01.0464241Z FAILED (failures=1, errors=2)
+2026-11-30T06:11:01.1247996Z ##[group]Run set -o pipefail
+2026-11-30T06:11:01.1248325Z [36;1mset -o pipefail[0m
+2026-11-30T06:11:01.1248787Z [36;1mpython -m unittest discover -s tests -p test_pretrain_batch_loading.py -v 2>&1 | tee after.log[0m
+2026-11-30T06:11:01.1282162Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T06:11:01.1282497Z env:
+2026-11-30T06:11:01.1282680Z   HF_HUB_OFFLINE: 1
+2026-11-30T06:11:01.1282896Z   HF_DATASETS_OFFLINE: 1
+2026-11-30T06:11:01.1283124Z   TRANSFORMERS_OFFLINE: 1
+2026-11-30T06:11:01.1283357Z   HF_HUB_DISABLE_TELEMETRY: 1
+2026-11-30T06:11:01.1283590Z   DO_NOT_TRACK: 1
+2026-11-30T06:11:01.1283804Z   TOKENIZERS_PARALLELISM: false
+2026-11-30T06:11:01.1284047Z   OMP_NUM_THREADS: 1
+2026-11-30T06:11:01.1284253Z   MKL_NUM_THREADS: 1
+2026-11-30T06:11:01.1284458Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T06:11:01.1284692Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T06:11:01.1284993Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:11:01.1285460Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T06:11:01.1285893Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:11:01.1286272Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:11:01.1286659Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:11:01.1287052Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T06:11:01.1287374Z ##[endgroup]
+2026-11-30T06:11:04.9725624Z test_batch_preserves_truncation_and_padding (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_batch_preserves_truncation_and_padding) ... 
+2026-11-30T06:11:04.9738981Z Generating train split: 0 examples [00:00, ? examples/s]
+2026-11-30T06:11:04.9739656Z Generating train split: 7 examples [00:00, 5039.50 examples/s]
+2026-11-30T06:11:05.0496434Z ok
+2026-11-30T06:11:05.0731512Z test_custom_scalar_paths_are_preserved (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_custom_scalar_paths_are_preserved) ... 
+2026-11-30T06:11:05.0741297Z Generating train split: 0 examples [00:00, ? examples/s]
+2026-11-30T06:11:05.0742058Z Generating train split: 7 examples [00:00, 6879.13 examples/s]
+2026-11-30T06:11:05.1056326Z ok
+2026-11-30T06:11:05.1098110Z test_dataloader_encodes_each_batch_once (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_dataloader_encodes_each_batch_once) ... 
+2026-11-30T06:11:05.1106191Z Generating train split: 0 examples [00:00, ? examples/s]
+2026-11-30T06:11:05.1106937Z Generating train split: 7 examples [00:00, 8307.90 examples/s]
+2026-11-30T06:11:05.1197930Z ok
+2026-11-30T06:11:05.1238904Z test_empty_batch_does_not_read_or_tokenize (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_empty_batch_does_not_read_or_tokenize) ... 
+2026-11-30T06:11:05.1246262Z Generating train split: 0 examples [00:00, ? examples/s]
+2026-11-30T06:11:05.1246975Z Generating train split: 7 examples [00:00, 9078.58 examples/s]
+2026-11-30T06:11:05.1267404Z ok
+2026-11-30T06:11:05.1308338Z test_iterable_batch_samplers (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_iterable_batch_samplers) ... 
+2026-11-30T06:11:05.1315943Z Generating train split: 0 examples [00:00, ? examples/s]
+2026-11-30T06:11:05.1316663Z Generating train split: 7 examples [00:00, 9025.55 examples/s]
+2026-11-30T06:11:05.1573639Z ok
+2026-11-30T06:11:05.1614719Z test_pretraining_update_is_identical (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_pretraining_update_is_identical) ... 
+2026-11-30T06:11:05.1622322Z Generating train split: 0 examples [00:00, ? examples/s]
+2026-11-30T06:11:05.1623147Z Generating train split: 7 examples [00:00, 8907.81 examples/s]
+2026-11-30T06:11:05.2391860Z ok
+2026-11-30T06:11:05.2439712Z test_worker_processes_preserve_order_and_final_batch (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_worker_processes_preserve_order_and_final_batch) ... 
+2026-11-30T06:11:05.2449326Z Generating train split: 0 examples [00:00, ? examples/s]
+2026-11-30T06:11:05.2450494Z Generating train split: 7 examples [00:00, 6950.79 examples/s]
+2026-11-30T06:11:05.2640575Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=2777) is multi-threaded, use of fork() may lead to deadlocks in the child.
+2026-11-30T06:11:05.2643041Z   self.pid = os.fork()
+2026-11-30T06:11:05.3004996Z ok
+2026-11-30T06:11:05.3005963Z 
+2026-11-30T06:11:05.3006327Z ----------------------------------------------------------------------
+2026-11-30T06:11:05.3006902Z Ran 7 tests in 0.361s
+2026-11-30T06:11:05.3007072Z 
+2026-11-30T06:11:05.3007160Z OK
+2026-11-30T06:11:05.8687451Z ##[group]Run test "$(git rev-parse HEAD)" = 5265667c94788c2e88c0f25ae5a99d93319f6ab4
+2026-11-30T06:11:05.8688321Z [36;1mtest "$(git rev-parse HEAD)" = 5265667c94788c2e88c0f25ae5a99d93319f6ab4[0m
+2026-11-30T06:11:05.8688827Z [36;1mgit diff --exit-code[0m
+2026-11-30T06:11:05.8689153Z [36;1mgit diff 96de8920ad12d888fb5c1c8ab4a42065f4c2ed98 --check[0m
+2026-11-30T06:11:05.8689667Z [36;1mpython -m compileall -q dataset/lm_dataset.py tests/test_pretrain_batch_loading.py[0m
+2026-11-30T06:11:05.8690106Z [36;1mpython -m pip freeze[0m
+2026-11-30T06:11:05.8723394Z shell: /usr/bin/bash -e {0}
+2026-11-30T06:11:05.8723663Z env:
+2026-11-30T06:11:05.8723843Z   HF_HUB_OFFLINE: 1
+2026-11-30T06:11:05.8724135Z   HF_DATASETS_OFFLINE: 1
+2026-11-30T06:11:05.8724458Z   TRANSFORMERS_OFFLINE: 1
+2026-11-30T06:11:05.8724779Z   HF_HUB_DISABLE_TELEMETRY: 1
+2026-11-30T06:11:05.8725301Z   DO_NOT_TRACK: 1
+2026-11-30T06:11:05.8725608Z   TOKENIZERS_PARALLELISM: false
+2026-11-30T06:11:05.8726199Z   OMP_NUM_THREADS: 1
+2026-11-30T06:11:05.8726499Z   MKL_NUM_THREADS: 1
+2026-11-30T06:11:05.8726839Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T06:11:05.8727203Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T06:11:05.8727817Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:11:05.8728415Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T06:11:05.8728929Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:11:05.8729433Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:11:05.8729985Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:11:05.8730635Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T06:11:05.8731109Z ##[endgroup]
+2026-11-30T06:11:06.1781177Z aiohappyeyeballs==2.7.1
+2026-11-30T06:11:06.1781980Z aiohttp==3.14.5
+2026-11-30T06:11:06.1782413Z aiosignal==1.4.0
+2026-11-30T06:11:06.1782967Z attrs==26.1.0
+2026-11-30T06:11:06.1783380Z certifi==2026.11.20
+2026-11-30T06:11:06.1783854Z charset-normalizer==3.5.3
+2026-11-30T06:11:06.1784426Z datasets==3.6.0
+2026-11-30T06:11:06.1784834Z dill==0.3.8
+2026-11-30T06:11:06.1785279Z filelock==4.2.4
+2026-11-30T06:11:06.1785760Z frozenlist==1.8.0
+2026-11-30T06:11:06.1786178Z fsspec==2025.3.0
+2026-11-30T06:11:06.1786713Z hf-xet==1.8.0
+2026-11-30T06:11:06.1787120Z huggingface_hub==0.36.2
+2026-11-30T06:11:06.1787857Z idna==3.20
+2026-11-30T06:11:06.1788348Z Jinja2==3.1.6
+2026-11-30T06:11:06.1788766Z MarkupSafe==3.0.3
+2026-11-30T06:11:06.1789317Z mpmath==1.3.0
+2026-11-30T06:11:06.1789713Z multidict==7.2.1
+2026-11-30T06:11:06.1790131Z multiprocess==0.70.16
+2026-11-30T06:11:06.1790711Z networkx==3.7
+2026-11-30T06:11:06.1791110Z numpy==1.26.4
+2026-11-30T06:11:06.1791638Z packaging==26.4
+2026-11-30T06:11:06.1792052Z pandas==2.2.3
+2026-11-30T06:11:06.1792439Z propcache==0.5.4
+2026-11-30T06:11:06.1792996Z pyarrow==19.0.1
+2026-11-30T06:11:06.1793428Z python-dateutil==4.0.0
+2026-11-30T06:11:06.1793939Z pytz==2026.6
+2026-11-30T06:11:06.1794384Z PyYAML==6.0.4
+2026-11-30T06:11:06.1794803Z regex==2026.11.25
+2026-11-30T06:11:06.1795346Z requests==2.34.2
+2026-11-30T06:11:06.1795774Z safetensors==0.8.0
+2026-11-30T06:11:06.1796196Z setuptools==78.1.0
+2026-11-30T06:11:06.1796749Z sympy==1.13.1
+2026-11-30T06:11:06.1797204Z tokenizers==0.22.2
+2026-11-30T06:11:06.1797928Z torch==2.6.0+cpu
+2026-11-30T06:11:06.1798366Z tqdm==4.70.1
+2026-11-30T06:11:06.1798774Z transformers==4.57.6
+2026-11-30T06:11:06.1799324Z typing_extensions==4.16.0
+2026-11-30T06:11:06.1799773Z tzdata==2026.6
+2026-11-30T06:11:06.1800270Z urllib3==2.8.0
+2026-11-30T06:11:06.1800697Z xxhash==4.1.0
+2026-11-30T06:11:06.1801107Z yarl==1.25.1
+2026-11-30T06:11:06.2115066Z ##[group]Run actions/upload-artifact@v4
+2026-11-30T06:11:06.2115515Z with:
+2026-11-30T06:11:06.2115852Z   name: pretrain-batched-reads-logs
+2026-11-30T06:11:06.2116351Z   path: before.log
+after.log
+
+2026-11-30T06:11:06.2116711Z   if-no-files-found: warn
+2026-11-30T06:11:06.2117066Z   compression-level: 6
+2026-11-30T06:11:06.2117391Z   overwrite: false
+2026-11-30T06:11:06.2117990Z   include-hidden-files: false
+2026-11-30T06:11:06.2118417Z env:
+2026-11-30T06:11:06.2118687Z   HF_HUB_OFFLINE: 1
+2026-11-30T06:11:06.2118977Z   HF_DATASETS_OFFLINE: 1
+2026-11-30T06:11:06.2119390Z   TRANSFORMERS_OFFLINE: 1
+2026-11-30T06:11:06.2119712Z   HF_HUB_DISABLE_TELEMETRY: 1
+2026-11-30T06:11:06.2120110Z   DO_NOT_TRACK: 1
+2026-11-30T06:11:06.2120420Z   TOKENIZERS_PARALLELISM: false
+2026-11-30T06:11:06.2120726Z   OMP_NUM_THREADS: 1
+2026-11-30T06:11:06.2120957Z   MKL_NUM_THREADS: 1
+2026-11-30T06:11:06.2121166Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T06:11:06.2121409Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T06:11:06.2121761Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:11:06.2122211Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T06:11:06.2122654Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:11:06.2123071Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:11:06.2123463Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:11:06.2123893Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T06:11:06.2124218Z ##[endgroup]
+2026-11-30T06:11:06.3851667Z (node:2848) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T06:11:06.3852544Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T06:11:06.3931562Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-11-30T06:11:06.3940791Z The least common ancestor is /home/runner/work/minimind/minimind. This will be the root directory of the artifact
+2026-11-30T06:11:06.3942700Z With the provided path, there will be 2 files uploaded
+2026-11-30T06:11:06.3945113Z Artifact name is valid!
+2026-11-30T06:11:06.3945550Z Root directory input is valid!
+2026-11-30T06:11:06.6117442Z Beginning upload of artifact content to blob storage
+2026-11-30T06:11:06.6368537Z (node:2848) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-30T06:11:06.6689230Z Uploaded bytes 2129
+2026-11-30T06:11:06.6863933Z Finished uploading artifact content to blob storage!
+2026-11-30T06:11:06.6865044Z SHA256 digest of uploaded artifact zip is 6b8de1fbf0fbe30d212aae9d71679c59d4deaaec3edb0783de4cf10620ea6e9f
+2026-11-30T06:11:06.6867858Z Finalizing artifact upload
+2026-11-30T06:11:07.0088831Z Artifact pretrain-batched-reads-logs.zip successfully finalized. Artifact ID 15350739997
+2026-11-30T06:11:07.0089893Z Artifact pretrain-batched-reads-logs has been successfully uploaded! Final size is 2129 bytes. Artifact ID is 15350739997
+2026-11-30T06:11:07.0091121Z Artifact download URL: https://github.com/Afloat16/minimind/actions/runs/46364436959/artifacts/15350739997
+2026-11-30T06:11:07.0285152Z Post job cleanup.
+2026-11-30T06:11:07.1743014Z Post job cleanup.
+2026-11-30T06:11:07.2821274Z [command]/usr/bin/git version
+2026-11-30T06:11:07.2879568Z git version 2.56.1
+2026-11-30T06:11:07.2927392Z Temporarily overriding HOME='/home/runner/work/_temp/36087dde-2dad-464d-95a5-c622b5ecf808' before making global git config changes
+2026-11-30T06:11:07.2931149Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T06:11:07.2934360Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/minimind/minimind
+2026-11-30T06:11:07.2982743Z Removing SSH command configuration
+2026-11-30T06:11:07.2991680Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T06:11:07.3060747Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T06:11:07.3444943Z Removing HTTP extra header
+2026-11-30T06:11:07.3453701Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T06:11:07.3501225Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T06:11:07.3814163Z Removing includeIf entries pointing to credentials config files
+2026-11-30T06:11:07.3822355Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T06:11:07.3862412Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T06:11:07.4294355Z Cleaning up orphan processes
+2026-11-30T06:11:07.4698225Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

@@ -1,0 +1,73 @@
+{
+  "run_id": 46364436959,
+  "url": "https://github.com/Afloat16/minimind/actions/runs/46364436959",
+  "status": "completed",
+  "conclusion": "success",
+  "validation_commit": "ee5b4b8261fcc0f1e978aa0e08ab079da8516e71",
+  "source_commit": "5265667c94788c2e88c0f25ae5a99d93319f6ab4",
+  "job_id": 141666737665,
+  "job_url": "https://github.com/Afloat16/minimind/actions/runs/46364436959/job/141666737665",
+  "steps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/setup-python@v6",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run python -m pip install transformers==4.57.6 datasets==3.6.0 numpy==1.26.4 pandas==2.2.3 pyarrow==19.0.1",
+      "conclusion": "success"
+    },
+    {
+      "name": "Verify baseline repeated work and scalar index limits",
+      "conclusion": "success"
+    },
+    {
+      "name": "Verify default multiworker collation and exact training updates",
+      "conclusion": "success"
+    },
+    {
+      "name": "Check exact source and dependency versions",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/upload-artifact@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/setup-python@v6",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "conclusion": "success"
+    }
+  ],
+  "baseline": {
+    "tests": 7,
+    "failed_methods": 2,
+    "passed_methods": 5,
+    "failures": 1,
+    "subtest_errors": 2,
+    "reason": "One repeated-work assertion (8 != 3); array and Tensor subtests expose existing scalar Hugging Face index TypeErrors, not a previously supported-path regression."
+  },
+  "candidate": {
+    "tests": 7,
+    "passed": 7,
+    "includes": "Default native 2-worker collation, iterable batch samplers, and identical real MiniMind SGD updates."
+  }
+}

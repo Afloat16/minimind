@@ -1,0 +1,29 @@
+test_batch_preserves_truncation_and_padding (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_batch_preserves_truncation_and_padding) ... 
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 7 examples [00:00, 1355.06 examples/s]
+ok
+test_custom_scalar_paths_are_preserved (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_custom_scalar_paths_are_preserved) ... 
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 7 examples [00:00, 3382.50 examples/s]
+ok
+test_dataloader_encodes_each_batch_once (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_dataloader_encodes_each_batch_once) ... 
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 7 examples [00:00, 2415.68 examples/s]
+ok
+test_empty_batch_does_not_read_or_tokenize (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_empty_batch_does_not_read_or_tokenize) ... 
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 7 examples [00:00, 4095.43 examples/s]
+ok
+test_iterable_batch_samplers (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_iterable_batch_samplers) ... 
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 7 examples [00:00, 5131.99 examples/s]
+ok
+test_pretraining_update_is_identical (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_pretraining_update_is_identical) ... 
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 7 examples [00:00, 4340.65 examples/s]
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.637s
+
+OK

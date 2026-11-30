@@ -1,0 +1,107 @@
+test_batch_preserves_truncation_and_padding (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_batch_preserves_truncation_and_padding) ... 
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 7 examples [00:00, 2266.14 examples/s]
+ok
+test_custom_scalar_paths_are_preserved (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_custom_scalar_paths_are_preserved) ... 
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 7 examples [00:00, 4103.44 examples/s]
+ok
+test_dataloader_encodes_each_batch_once (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_dataloader_encodes_each_batch_once) ... 
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 7 examples [00:00, 5398.07 examples/s]
+FAIL
+test_empty_batch_does_not_read_or_tokenize (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_empty_batch_does_not_read_or_tokenize) ... 
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 7 examples [00:00, 5608.43 examples/s]
+ok
+test_iterable_batch_samplers (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_iterable_batch_samplers) ... 
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 7 examples [00:00, 6359.14 examples/s]
+
+  test_iterable_batch_samplers (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_iterable_batch_samplers) (batch_type='array') ... ERROR
+  test_iterable_batch_samplers (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_iterable_batch_samplers) (batch_type='tensor') ... ERROR
+test_pretraining_update_is_identical (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_pretraining_update_is_identical) ... 
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 7 examples [00:00, 3815.48 examples/s]
+ok
+
+======================================================================
+ERROR: test_iterable_batch_samplers (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_iterable_batch_samplers) (batch_type='array')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/bca8d20cf45d/systems_new/minimind-batch/tests/test_pretrain_batch_loading.py", line 120, in test_iterable_batch_samplers
+    actual = list(DataLoader(self.make_dataset(), batch_sampler=[factory(batch) for batch in batches]))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/bca8d20cf45d/shared-py/lib/python3.12/site-packages/torch/utils/data/dataloader.py", line 708, in __next__
+    data = self._next_data()
+           ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/bca8d20cf45d/shared-py/lib/python3.12/site-packages/torch/utils/data/dataloader.py", line 764, in _next_data
+    data = self._dataset_fetcher.fetch(index)  # may raise StopIteration
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/bca8d20cf45d/shared-py/lib/python3.12/site-packages/torch/utils/data/_utils/fetch.py", line 52, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+            ~~~~~~~~~~~~^^^^^
+  File "/workspace/scratch/bca8d20cf45d/systems_new/minimind-batch-baseline/dataset/lm_dataset.py", line 51, in __getitem__
+    sample = self.samples[index]
+             ~~~~~~~~~~~~^^^^^^^
+  File "/workspace/scratch/bca8d20cf45d/more_new/mini-py/lib/python3.12/site-packages/datasets/arrow_dataset.py", line 2777, in __getitem__
+    return self._getitem(key)
+           ^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/bca8d20cf45d/more_new/mini-py/lib/python3.12/site-packages/datasets/arrow_dataset.py", line 2762, in _getitem
+    formatted_output = format_table(
+                       ^^^^^^^^^^^^^
+  File "/workspace/scratch/bca8d20cf45d/more_new/mini-py/lib/python3.12/site-packages/datasets/formatting/formatting.py", line 650, in format_table
+    query_type = key_to_query_type(key)
+                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/bca8d20cf45d/more_new/mini-py/lib/python3.12/site-packages/datasets/formatting/formatting.py", line 570, in key_to_query_type
+    _raise_bad_key_type(key)
+  File "/workspace/scratch/bca8d20cf45d/more_new/mini-py/lib/python3.12/site-packages/datasets/formatting/formatting.py", line 44, in _raise_bad_key_type
+    raise TypeError(
+TypeError: Wrong key type: '3' of type '<class 'numpy.int64'>'. Expected one of int, slice, range, str or Iterable.
+
+======================================================================
+ERROR: test_iterable_batch_samplers (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_iterable_batch_samplers) (batch_type='tensor')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/bca8d20cf45d/systems_new/minimind-batch/tests/test_pretrain_batch_loading.py", line 120, in test_iterable_batch_samplers
+    actual = list(DataLoader(self.make_dataset(), batch_sampler=[factory(batch) for batch in batches]))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/bca8d20cf45d/shared-py/lib/python3.12/site-packages/torch/utils/data/dataloader.py", line 708, in __next__
+    data = self._next_data()
+           ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/bca8d20cf45d/shared-py/lib/python3.12/site-packages/torch/utils/data/dataloader.py", line 764, in _next_data
+    data = self._dataset_fetcher.fetch(index)  # may raise StopIteration
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/bca8d20cf45d/shared-py/lib/python3.12/site-packages/torch/utils/data/_utils/fetch.py", line 52, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+            ~~~~~~~~~~~~^^^^^
+  File "/workspace/scratch/bca8d20cf45d/systems_new/minimind-batch-baseline/dataset/lm_dataset.py", line 51, in __getitem__
+    sample = self.samples[index]
+             ~~~~~~~~~~~~^^^^^^^
+  File "/workspace/scratch/bca8d20cf45d/more_new/mini-py/lib/python3.12/site-packages/datasets/arrow_dataset.py", line 2777, in __getitem__
+    return self._getitem(key)
+           ^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/bca8d20cf45d/more_new/mini-py/lib/python3.12/site-packages/datasets/arrow_dataset.py", line 2761, in _getitem
+    pa_subtable = query_table(self._data, key, indices=self._indices)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/bca8d20cf45d/more_new/mini-py/lib/python3.12/site-packages/datasets/formatting/formatting.py", line 607, in query_table
+    _check_valid_index_key(key, size)
+  File "/workspace/scratch/bca8d20cf45d/more_new/mini-py/lib/python3.12/site-packages/datasets/formatting/formatting.py", line 556, in _check_valid_index_key
+    if len(key) > 0:
+       ^^^^^^^^
+  File "/workspace/scratch/bca8d20cf45d/shared-py/lib/python3.12/site-packages/torch/_tensor.py", line 1132, in __len__
+    raise TypeError("len() of a 0-d tensor")
+TypeError: len() of a 0-d tensor
+
+======================================================================
+FAIL: test_dataloader_encodes_each_batch_once (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_dataloader_encodes_each_batch_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/bca8d20cf45d/systems_new/minimind-batch/tests/test_pretrain_batch_loading.py", line 97, in test_dataloader_encodes_each_batch_once
+    self.assertEqual(encode.call_count, len(batches))
+AssertionError: 8 != 3
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.490s
+
+FAILED (failures=1, errors=2)

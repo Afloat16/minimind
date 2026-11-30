@@ -1,7 +1,7 @@
 # Batched native pretraining reads
 
-Source: `b9ea5fef91e1bf140c4b490942956d43bcd1ae20` in
-[`Afloat16/minimind`](https://github.com/Afloat16/minimind/commit/b9ea5fef91e1bf140c4b490942956d43bcd1ae20).
+Source: `5265667c94788c2e88c0f25ae5a99d93319f6ab4` in
+[`Afloat16/minimind`](https://github.com/Afloat16/minimind/commit/5265667c94788c2e88c0f25ae5a99d93319f6ab4).
 Base: `96de8920ad12d888fb5c1c8ab4a42065f4c2ed98`.
 
 The change adds the PyTorch batch-fetch hook to `PretrainDataset`. The default
@@ -9,11 +9,14 @@ Arrow dataset and fast tokenizer fetch and encode a batch together. Scalar
 token preparation remains shared, preserving BOS/EOS, truncation, padding,
 label masking, duplicates and ordering. Custom scalar dataset overrides,
 non-fast tokenizers, custom tokenizer calls, and formatted/transformed Arrow
-datasets retain scalar processing.
+datasets retain scalar processing. The default batch path materializes its index
+iterable once, accepting array, Tensor and generator batch samplers without an
+ambiguous truth-value check; custom scalar fallbacks retain their original
+iteration semantics.
 
 ## Production DataLoader measurement
 
-`benchmark.json` contains all 32 measured runs, their CPU time, sampled RSS,
+`revised-benchmark.json` contains all 32 measured runs, their CPU time, sampled RSS,
 output hashes, source hashes and runtime versions. Each run consumes all 1,367
 records from the pinned first MiB of MiniMind's public `pretrain_t2t_mini.jsonl`
 through the native `torch.utils.data.DataLoader` with default tensor collation.
@@ -27,10 +30,10 @@ outside the timing. OS, Arrow and tokenizer caches are warm.
 
 | Maximum length | Batch size | Baseline median | Candidate median | Elapsed reduction |
 | ---: | ---: | ---: | ---: | ---: |
-| 128 | 32 | 0.805016 s | 0.467836 s | 41.88% |
-| 128 | 64 | 0.817732 s | 0.513069 s | 37.26% |
-| 512 | 32 | 0.976944 s | 0.611372 s | 37.42% |
-| 512 | 64 | 0.809094 s | 0.461504 s | 42.96% |
+| 128 | 32 | 0.806756 s | 0.450182 s | 44.20% |
+| 128 | 64 | 0.808917 s | 0.461885 s | 42.90% |
+| 512 | 32 | 0.890650 s | 0.489091 s | 45.09% |
+| 512 | 64 | 0.915065 s | 0.446139 s | 51.25% |
 
 Every baseline/candidate pair has identical complete `input_ids` and `labels`
 SHA-256. CPU time follows the same direction. Sampled process RSS is about
@@ -38,36 +41,45 @@ SHA-256. CPU time follows the same direction. Sampled process RSS is about
 these timing runs start no worker processes. End-to-end model training, GPU
 throughput, and multiworker throughput were not measured.
 
-Measurements were made with the final source patch in the working tree before
-the source commit was created. Therefore the raw `git rev-parse HEAD` value in
-both lanes is the base revision. The separately recorded candidate source hash
-`8484fa394d52b2816ee0145a8dd012098d9361daeb1930dc3490be2f71955990`
+Measurements were made with the final revision patch in the working tree before
+that revision was committed locally. Therefore the raw candidate `git rev-parse
+HEAD` value identifies the earlier local source commit `96c3b1d`, while the
+baseline remains at the base revision. The separately recorded candidate source hash
+`d1547ee6ba497b8ec2cf8717596ba2d29d1c5c7c957b29fb3f1e08c2fa5858ec`
 matches `dataset/lm_dataset.py` in the published source commit exactly. The
 baseline source hash is
 `7e6eb82f760d2e7db3cfbc60a74bed9a179b7d8667fd8b49e4a3c010391707ab`.
 
 ## Regression and native-worker validation
 
-[GitHub Actions run 46362613239](https://github.com/Afloat16/minimind/actions/runs/46362613239)
+[GitHub Actions run 46364436959](https://github.com/Afloat16/minimind/actions/runs/46364436959)
 checks out the exact source commit above using Python 3.12, PyTorch 2.6.0 CPU,
 Transformers 4.57.6, Datasets 3.6.0, NumPy 1.26.4 and PyArrow 19.0.1. It passes
-all six tests, including native default two-worker tensor collation and three
+all seven tests, including native default two-worker tensor collation and three
 SGD steps through a real MiniMind model. All losses and updated weights are
 bitwise equal to the scalar DataLoader reference. The full job log and step
-summary are included here.
+summary are `github-actions-revised-dataloader.log` and
+`github-actions-revised-result.json`.
 
-The same six tests against the baseline dataset source yield one failure and
-five passes. The performance regression observes eight tokenizer calls for
-three batches; the candidate makes three calls. The baseline's functional
-checks pass, confirming that the patch changes work sharing rather than model
-semantics.
+The same seven tests against the baseline dataset source yield five passing
+methods, one repeated-work failure, and one iterable-sampler method containing
+two error subtests. The performance regression observes eight tokenizer calls
+for three batches; the candidate makes three calls. The two errors are existing
+Hugging Face scalar-index limitations for NumPy scalar and zero-dimensional
+Tensor indices, not regressions in a previously supported path. The generator
+case and the other functional checks pass. The pre-revision candidate instead
+raised ambiguous-truth exceptions for array and Tensor batches; the exact
+baseline/candidate observations are in `array-sampler-before-revision.json`.
 
-Local scalar checks pass all five applicable tests; baseline yields one failure
-and four passes. A separate local native-worker attempt could not create the
+Local revised scalar checks pass all six applicable tests; baseline yields
+four passing methods, one failure and two errors inside the iterable-sampler
+method. A separate local native-worker attempt could not create the
 Unix socket required by PyTorch tensor IPC (`PermissionError: [Errno 1]
 Operation not permitted`) and was interrupted with exit 130. That attempt is
 retained under `diagnostics/`; native-worker success is established by the
-GitHub runner, not by that local attempt.
+GitHub runner, not by that local attempt. The earlier six-test CI run and
+pre-revision benchmark remain here as historical evidence; the revised source,
+revised CI run and revised benchmark supply the current claims.
 
 The initial benchmark harness expected an unavailable optional `psutil`
 package; the final harness reads RSS through `/proc/self/statm` using the

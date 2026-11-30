@@ -1,0 +1,46 @@
+[
+  {
+    "sampler": "numpy",
+    "lane": "baseline",
+    "result": {
+      "exception": "TypeError",
+      "message": "Wrong key type: '3' of type '<class 'numpy.int64'>'. Expected one of int, slice, range, str or Iterable."
+    },
+    "arrow_batch": {
+      "texts": 4
+    }
+  },
+  {
+    "sampler": "numpy",
+    "lane": "candidate_before_revision",
+    "result": {
+      "exception": "ValueError",
+      "message": "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    },
+    "arrow_batch": {
+      "texts": 4
+    }
+  },
+  {
+    "sampler": "torch",
+    "lane": "baseline",
+    "result": {
+      "exception": "TypeError",
+      "message": "len() of a 0-d tensor"
+    },
+    "arrow_batch": {
+      "texts": 4
+    }
+  },
+  {
+    "sampler": "torch",
+    "lane": "candidate_before_revision",
+    "result": {
+      "exception": "RuntimeError",
+      "message": "Boolean value of Tensor with more than one value is ambiguous"
+    },
+    "arrow_batch": {
+      "texts": 4
+    }
+  }
+]

@@ -1,24 +1,27 @@
 {
-  "source_commit": "b9ea5fef91e1bf140c4b490942956d43bcd1ae20",
-  "source_tree": "25e5442ff9c23a69d9dc9cab3dda2d1b1e930c71",
+  "source_commit": "5265667c94788c2e88c0f25ae5a99d93319f6ab4",
+  "source_tree": "729007ca2a8c3479526d29b1d676d48968a6bdcb",
   "base_commit": "96de8920ad12d888fb5c1c8ab4a42065f4c2ed98",
   "files": {
-    "dataset/lm_dataset.py": "8484fa394d52b2816ee0145a8dd012098d9361daeb1930dc3490be2f71955990",
-    "tests/test_pretrain_batch_loading.py": "76a68efcb55cd9420be707fbac6720f616d45cf95c42a58df4810c86431847f8"
+    "dataset/lm_dataset.py": "d1547ee6ba497b8ec2cf8717596ba2d29d1c5c7c957b29fb3f1e08c2fa5858ec",
+    "tests/test_pretrain_batch_loading.py": "5a218a766b3a32d92ee1a705951d247015428d888f7fb4e838b3c654d6363f64"
   },
   "local_candidate_tests": {
-    "passed": 5,
+    "passed": 6,
     "native_worker_attempt": "AF_UNIX PermissionError, interrupted exit 130"
   },
   "local_baseline_tests": {
-    "passed": 4,
-    "failed": 1,
-    "reason": "8 != 3 tokenizer calls"
+    "passed_methods": 4,
+    "failed_methods": 2,
+    "failures": 1,
+    "subtest_errors": 2,
+    "reason": "8 != 3 tokenizer calls; pre-existing NumPy scalar and 0-d Tensor index TypeErrors"
   },
   "source_checks": [
-    "git diff HEAD^ --check passed",
+    "full branch diff --check passed in exact-source GitHub Actions",
     "python -m compileall passed",
-    "GitHub Actions exact source test passed"
+    "GitHub Actions exact source 7-test suite passed"
   ],
-  "benchmark_candidate_state": "Uncommitted patch at base HEAD when measured; source content SHA256 matches published commit."
+  "benchmark_candidate_state": "Final revision working tree at earlier local HEAD 96c3b1d when measured; separately recorded content SHA256 matches published source exactly.",
+  "ci_run": "https://github.com/Afloat16/minimind/actions/runs/46364436959"
 }
