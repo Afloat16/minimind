@@ -247,6 +247,17 @@ class MiniMindForCausalLM(PreTrainedModel, GenerationMixin):
         if self.config.tie_word_embeddings: self.model.embed_tokens.weight = self.lm_head.weight
         self.post_init()
 
+    @torch.no_grad()
+    def _init_weights(self, module):
+        super()._init_weights(module)
+        if isinstance(module, MiniMindModel):
+            # Loading from meta materializes non-persistent buffers with
+            # uninitialized storage. Initialize both through the loading hook.
+            freqs_cos, freqs_sin = precompute_freqs_cis(dim=module.config.head_dim, end=module.config.max_position_embeddings, rope_base=module.config.rope_theta, rope_scaling=module.config.rope_scaling)
+            for buffer, value in ((module.freqs_cos, freqs_cos), (module.freqs_sin, freqs_sin)):
+                if not getattr(buffer, "_is_hf_initialized", False):
+                    buffer.copy_(value.to(buffer.device))
+
     def forward(self, input_ids, attention_mask=None, past_key_values=None, use_cache=False, logits_to_keep=0, labels=None, **kwargs):
         hidden_states, past_key_values, aux_loss = self.model(input_ids, attention_mask, past_key_values, use_cache, **kwargs)
         slice_indices = slice(-logits_to_keep, None) if isinstance(logits_to_keep, int) else logits_to_keep
