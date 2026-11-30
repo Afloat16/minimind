@@ -1,0 +1,79 @@
+name: Verify supervised DDP accumulation
+on:
+  push:
+    branches: [validation/ddp-supervised-accumulation-20261130c]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  two-rank-cpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HF_HUB_OFFLINE: "1"
+      HF_DATASETS_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      DO_NOT_TRACK: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      PYTHONPATH: "."
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 67557bcc7c99656d6a256cefbd6d2221b099f691
+          fetch-depth: 3
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install transformers==4.57.6 datasets==3.6.0 numpy==1.26.4 pyarrow==25.0.1 pytest
+      - name: Confirm the baseline communicates on every microbatch
+        shell: bash
+        run: |
+          for trainer in train_pretrain train_full_sft train_lora train_dpo train_distillation; do
+            git show 96de8920ad12d888fb5c1c8ab4a42065f4c2ed98:trainer/${trainer}.py > trainer/${trainer}.py
+          done
+          set +e
+          python -m pytest -q tests/test_ddp_gradient_accumulation.py -k train_pretrain > before.log 2>&1
+          status=$?
+          set -e
+          cat before.log
+          git restore trainer
+          test "$status" -eq 1
+          python - <<'PY'
+          from pathlib import Path
+          log = Path("before.log").read_text()
+          assert "expected 2 reductions, got 8" in log, log
+          assert "1 failed" in log, log
+          PY
+      - name: Verify real two-rank losses, gradients, updates, and communication
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m pytest -q -s tests/test_ddp_gradient_accumulation.py --junitxml=after.xml 2>&1 | tee after.log
+          python - <<'PY'
+          from xml.etree import ElementTree
+          cases = ElementTree.parse("after.xml").findall(".//testcase")
+          assert len(cases) == 5
+          assert not any(case.find(tag) is not None for case in cases for tag in ("failure", "error", "skipped"))
+          PY
+      - name: Check exact source
+        run: |
+          test "$(git rev-parse HEAD)" = 67557bcc7c99656d6a256cefbd6d2221b099f691
+          git diff --exit-code
+          git diff 96de8920ad12d888fb5c1c8ab4a42065f4c2ed98 --check
+          python -m compileall -q trainer tests/test_ddp_gradient_accumulation.py
+          python -m pip freeze
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: supervised-ddp-accumulation-logs
+          path: |
+            before.log
+            after.log
+            after.xml
+
