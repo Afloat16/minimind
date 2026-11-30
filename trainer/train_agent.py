@@ -13,6 +13,7 @@ import random
 import argparse
 import warnings
 import torch
+from model.checkpoint import atomic_torch_save
 import torch.nn.functional as F
 import torch.distributed as dist
 from contextlib import nullcontext
@@ -350,7 +351,7 @@ def rl_train_epoch(epoch, loader, iters, rollout_engine, ref_model, reward_model
             raw_model = model.module if isinstance(model, DistributedDataParallel) else model
             raw_model = getattr(raw_model, '_orig_mod', raw_model)
             state_dict = raw_model.state_dict()
-            torch.save({k: v.half().cpu() for k, v in state_dict.items()}, ckp)
+            atomic_torch_save({k: v.half().cpu() for k, v in state_dict.items()}, ckp)
             lm_checkpoint(lm_config, weight=args.save_weight, model=model, optimizer=optimizer,
                          epoch=epoch, step=step, wandb=wandb, save_dir='../checkpoints', scheduler=scheduler)
             model.train()

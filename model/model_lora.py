@@ -1,4 +1,5 @@
 import torch
+from model.checkpoint import atomic_torch_save
 from torch import optim, nn
 
 
@@ -53,7 +54,7 @@ def save_lora(model, path):
             lora_state = {f'{clean_name}.lora.{k}': v.cpu().half() if k.endswith('.weight') else v.cpu().float()
                           for k, v in module.lora.state_dict().items()}
             state_dict.update(lora_state)
-    torch.save(state_dict, path)
+    atomic_torch_save(state_dict, path)
 
 
 def merge_lora(model, lora_path, save_path):
@@ -67,4 +68,4 @@ def merge_lora(model, lora_path, save_path):
                 delta = (module.lora.B.weight.data.float() @ module.lora.A.weight.data.float()) * module.lora.scaling.float()
                 state_dict[f'{name}.weight'] += delta.cpu()
             state_dict[f'{name}.weight'] = state_dict[f'{name}.weight'].half()
-    torch.save(state_dict, save_path)
+    atomic_torch_save(state_dict, save_path)

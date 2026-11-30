@@ -5,6 +5,7 @@ import json
 __package__ = "scripts"
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 import torch
+from model.checkpoint import atomic_torch_save
 import transformers
 import warnings
 from transformers import AutoTokenizer, AutoModelForCausalLM, Qwen3Config, Qwen3ForCausalLM, Qwen3MoeConfig, Qwen3MoeForCausalLM
@@ -98,7 +99,7 @@ def convert_torch2transformers(torch_path, transformers_path, dtype=torch.float1
 
 def convert_transformers2torch(transformers_path, torch_path):
     model = AutoModelForCausalLM.from_pretrained(transformers_path, trust_remote_code=True)
-    torch.save({k: v.cpu().half() for k, v in model.state_dict().items()}, torch_path)
+    atomic_torch_save({k: v.cpu().half() for k, v in model.state_dict().items()}, torch_path)
     print(f"模型已保存为 PyTorch 格式: {torch_path}")
 
 

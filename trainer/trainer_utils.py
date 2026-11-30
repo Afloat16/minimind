@@ -17,6 +17,7 @@ from torch.nn.parallel import DistributedDataParallel
 from torch.utils.data import Sampler
 from transformers import AutoTokenizer, AutoModel, AutoModelForSequenceClassification
 from model.model_minimind import MiniMindForCausalLM
+from model.checkpoint import atomic_torch_save
 
 # ======== 模型参数量 ========
 def get_model_params(model, config):
@@ -96,9 +97,7 @@ def lm_checkpoint(lm_config, weight='full_sft', model=None, optimizer=None, epoc
         raw_model = model.module if isinstance(model, DistributedDataParallel) else model
         raw_model = getattr(raw_model, '_orig_mod', raw_model)
         state_dict = {k: v.cpu() for k, v in raw_model.state_dict().items()}
-        ckp_tmp = ckp_path + '.tmp'
-        torch.save({k: v.half() for k, v in state_dict.items()}, ckp_tmp)
-        os.replace(ckp_tmp, ckp_path)
+        atomic_torch_save({k: v.half() for k, v in state_dict.items()}, ckp_path)
         wandb_id = None
         if wandb:
             if hasattr(wandb, 'get_run'):
@@ -124,9 +123,7 @@ def lm_checkpoint(lm_config, weight='full_sft', model=None, optimizer=None, epoc
                 else:
                     resume_data[key] = value
 
-        resume_tmp = resume_path + '.tmp'
-        torch.save(resume_data, resume_tmp)
-        os.replace(resume_tmp, resume_path)
+        atomic_torch_save(resume_data, resume_path)
         del state_dict, resume_data
         torch.cuda.empty_cache()
     else:  # 加载模式
