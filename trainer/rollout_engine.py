@@ -18,6 +18,7 @@ from typing import List, Optional, Tuple
 from torch import Tensor
 from torch.nn.parallel import DistributedDataParallel
 from transformers import AutoTokenizer
+from model.model_minimind import MiniMindForCausalLM
 
 
 # ===== 计算每个 token 的 logprob =====
@@ -71,8 +72,13 @@ class TorchRolloutEngine(RolloutEngine):
     def rollout(self, prompt_ids: Tensor, attention_mask: Tensor, num_generations: int, max_new_tokens: int, temperature: float = 0.8) -> RolloutResult:
         model = self.policy_model.module if isinstance(self.policy_model, DistributedDataParallel) else self.policy_model
         ctx = self.autocast_ctx if self.autocast_ctx else nullcontext()
+        # Dropout would make cached decoding differ from the existing scoring pass.
+        reuse_logprobs = isinstance(model, MiniMindForCausalLM) and not any(
+            isinstance(module, torch.nn.Dropout) and module.training and module.p > 0
+            for module in model.modules()
+        )
         with torch.no_grad(), ctx:
-            output_ids = model.generate(
+            generated = model.generate(
                 input_ids=prompt_ids.repeat_interleave(num_generations, dim=0),
                 attention_mask=attention_mask.repeat_interleave(num_generations, dim=0),
                 max_new_tokens=max_new_tokens,
@@ -81,11 +87,16 @@ class TorchRolloutEngine(RolloutEngine):
                 num_return_sequences=1,
                 pad_token_id=self.tokenizer.pad_token_id,
                 eos_token_id=self.tokenizer.eos_token_id,
-            ).clone()  # [B*num_gen, P+R]
+                **({'return_logprobs': True} if reuse_logprobs else {}),
+            )
+            output_ids = (generated['generated_ids'] if reuse_logprobs else generated).clone()  # [B*num_gen, P+R]
             prompt_len = prompt_ids.size(1)
             completion_ids = output_ids[:, prompt_len:]  # [B*num_gen, R]
-            full_mask = torch.cat([attention_mask.repeat_interleave(num_generations, dim=0), attention_mask.new_ones(output_ids.size(0), completion_ids.size(1))], dim=1)
-            per_token_logps = compute_per_token_logps(self.policy_model, output_ids, completion_ids.size(1), attention_mask=full_mask)
+            if reuse_logprobs:
+                per_token_logps = generated['per_token_logps'].clone()
+            else:
+                full_mask = torch.cat([attention_mask.repeat_interleave(num_generations, dim=0), attention_mask.new_ones(output_ids.size(0), completion_ids.size(1))], dim=1)
+                per_token_logps = compute_per_token_logps(self.policy_model, output_ids, completion_ids.size(1), attention_mask=full_mask)
         completions = self.tokenizer.batch_decode(completion_ids, skip_special_tokens=True)
         return RolloutResult(output_ids, completion_ids, per_token_logps, completions,
                              prompt_ids.new_full((output_ids.size(0),), prompt_len),
