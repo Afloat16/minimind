@@ -1,0 +1,940 @@
+﻿2026-11-30T04:56:09.5733134Z Current runner version: '2.338.2'
+2026-11-30T04:56:09.5772094Z ##[group]Runner Image Provisioner
+2026-11-30T04:56:09.5773456Z Hosted Compute Agent
+2026-11-30T04:56:09.5774847Z Version: 20261111.635
+2026-11-30T04:56:09.5776194Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T04:56:09.5777523Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T04:56:09.5778870Z Worker ID: {215aa9d0-a992-47a5-8899-d27c4178be73}
+2026-11-30T04:56:09.5780119Z Region: eastus
+2026-11-30T04:56:09.5781167Z Cloud: Azure
+2026-11-30T04:56:09.5782171Z ##[endgroup]
+2026-11-30T04:56:09.5785113Z ##[group]Operating System
+2026-11-30T04:56:09.5786206Z Ubuntu
+2026-11-30T04:56:09.5787081Z 26.04.1
+2026-11-30T04:56:09.5788066Z LTS
+2026-11-30T04:56:09.5788984Z ##[endgroup]
+2026-11-30T04:56:09.5790235Z ##[group]Runner Image
+2026-11-30T04:56:09.5791388Z Image: ubuntu-26.04
+2026-11-30T04:56:09.5792589Z Version: 20261122.9.1
+2026-11-30T04:56:09.5794989Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-30T04:56:09.5797850Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-30T04:56:09.5799700Z ##[endgroup]
+2026-11-30T04:56:09.5801696Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T04:56:09.5804680Z Contents: read
+2026-11-30T04:56:09.5805658Z Metadata: read
+2026-11-30T04:56:09.5806670Z ##[endgroup]
+2026-11-30T04:56:09.5810300Z Secret source: Actions
+2026-11-30T04:56:09.5811957Z Cache mode: write
+2026-11-30T04:56:09.5813437Z Prepare workflow directory
+2026-11-30T04:56:09.6408746Z Prepare all required actions
+2026-11-30T04:56:09.6502234Z Getting action download info
+2026-11-30T04:56:09.8193055Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-11-30T04:56:09.9218103Z Download action repository 'actions/setup-python@v6' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+2026-11-30T04:56:09.9839177Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-11-30T04:56:10.2290212Z Complete job name: checkpoint-roundtrip (5.22.2, 2.15.0)
+2026-11-30T04:56:10.3121321Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-11-30T04:56:10.3123380Z with:
+2026-11-30T04:56:10.3124480Z   ref: 0520868f8649cd8f31c046788b0559c9c3bb5238
+2026-11-30T04:56:10.3125539Z   fetch-depth: 2
+2026-11-30T04:56:10.3126425Z   persist-credentials: false
+2026-11-30T04:56:10.3127397Z   repository: Afloat16/minimind
+2026-11-30T04:56:10.3135448Z   token: ***
+2026-11-30T04:56:10.3136251Z   ssh-strict: true
+2026-11-30T04:56:10.3137025Z   ssh-user: git
+2026-11-30T04:56:10.3137801Z   clean: true
+2026-11-30T04:56:10.3138628Z   sparse-checkout-cone-mode: true
+2026-11-30T04:56:10.3139611Z   fetch-tags: false
+2026-11-30T04:56:10.3140393Z   show-progress: true
+2026-11-30T04:56:10.3141232Z   lfs: false
+2026-11-30T04:56:10.3142084Z   submodules: false
+2026-11-30T04:56:10.3142902Z   set-safe-directory: true
+2026-11-30T04:56:10.3144090Z   allow-unsafe-pr-checkout: false
+2026-11-30T04:56:10.3145550Z env:
+2026-11-30T04:56:10.3146286Z   HF_HUB_OFFLINE: 1
+2026-11-30T04:56:10.3147162Z   OMP_NUM_THREADS: 1
+2026-11-30T04:56:10.3147979Z   MKL_NUM_THREADS: 1
+2026-11-30T04:56:10.3148830Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T04:56:10.3149851Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T04:56:10.3150800Z ##[endgroup]
+2026-11-30T04:56:10.6268922Z Syncing repository: Afloat16/minimind
+2026-11-30T04:56:10.6272449Z ##[group]Getting Git version info
+2026-11-30T04:56:10.6273921Z Working directory is '/home/runner/work/minimind/minimind'
+2026-11-30T04:56:10.6276226Z [command]/usr/bin/git version
+2026-11-30T04:56:10.6277261Z git version 2.56.1
+2026-11-30T04:56:10.6318774Z ##[endgroup]
+2026-11-30T04:56:10.6325847Z Temporarily overriding HOME='/home/runner/work/_temp/ea3c21b5-6a02-46c1-937a-305800ea5c80' before making global git config changes
+2026-11-30T04:56:10.6328279Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T04:56:10.6330799Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/minimind/minimind
+2026-11-30T04:56:10.6394810Z Deleting the contents of '/home/runner/work/minimind/minimind'
+2026-11-30T04:56:10.6415888Z ##[group]Determining repository object format
+2026-11-30T04:56:10.6425620Z ##[endgroup]
+2026-11-30T04:56:10.6427232Z ##[group]Initializing the repository
+2026-11-30T04:56:10.6428659Z [command]/usr/bin/git init /home/runner/work/minimind/minimind
+2026-11-30T04:56:10.6509182Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T04:56:10.6511400Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T04:56:10.6512763Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T04:56:10.6514296Z hint: call:
+2026-11-30T04:56:10.6514799Z hint:
+2026-11-30T04:56:10.6515407Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T04:56:10.6516819Z hint:
+2026-11-30T04:56:10.6517587Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T04:56:10.6518901Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T04:56:10.6520386Z hint:
+2026-11-30T04:56:10.6521182Z hint: 	git branch -m <name>
+2026-11-30T04:56:10.6522104Z hint:
+2026-11-30T04:56:10.6523274Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T04:56:10.6525676Z Initialized empty Git repository in /home/runner/work/minimind/minimind/.git/
+2026-11-30T04:56:10.6538420Z [command]/usr/bin/git remote add origin https://github.com/Afloat16/minimind
+2026-11-30T04:56:10.6595039Z ##[endgroup]
+2026-11-30T04:56:10.6596647Z ##[group]Disabling automatic garbage collection
+2026-11-30T04:56:10.6600590Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T04:56:10.6647747Z ##[endgroup]
+2026-11-30T04:56:10.6649662Z ##[group]Setting up auth
+2026-11-30T04:56:10.6650954Z Removing SSH command configuration
+2026-11-30T04:56:10.6655829Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T04:56:10.6705031Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T04:56:10.7253461Z Removing HTTP extra header
+2026-11-30T04:56:10.7258546Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T04:56:10.7309145Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T04:56:10.7588018Z Removing includeIf entries pointing to credentials config files
+2026-11-30T04:56:10.7594254Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T04:56:10.7629097Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T04:56:10.7907204Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-e64d1962-bd30-4058-a45b-38797ba31386.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T04:56:10.7977377Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/minimind/minimind/.git.path /home/runner/work/_temp/git-credentials-e64d1962-bd30-4058-a45b-38797ba31386.config
+2026-11-30T04:56:10.8012171Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/minimind/minimind/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-e64d1962-bd30-4058-a45b-38797ba31386.config
+2026-11-30T04:56:10.8048012Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-e64d1962-bd30-4058-a45b-38797ba31386.config
+2026-11-30T04:56:10.8082648Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-e64d1962-bd30-4058-a45b-38797ba31386.config
+2026-11-30T04:56:10.8112366Z ##[endgroup]
+2026-11-30T04:56:10.8113205Z ##[group]Fetching the repository
+2026-11-30T04:56:10.8120592Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=2 origin 0520868f8649cd8f31c046788b0559c9c3bb5238
+2026-11-30T04:56:11.5166093Z From https://github.com/Afloat16/minimind
+2026-11-30T04:56:11.5167741Z  * branch            0520868f8649cd8f31c046788b0559c9c3bb5238 -> FETCH_HEAD
+2026-11-30T04:56:11.5176396Z [command]/usr/bin/git rev-parse --verify --quiet 0520868f8649cd8f31c046788b0559c9c3bb5238^{object}
+2026-11-30T04:56:11.5204302Z 0520868f8649cd8f31c046788b0559c9c3bb5238
+2026-11-30T04:56:11.5286905Z ##[endgroup]
+2026-11-30T04:56:11.5295828Z ##[group]Determining the checkout info
+2026-11-30T04:56:11.5297118Z ##[endgroup]
+2026-11-30T04:56:11.5297990Z [command]/usr/bin/git sparse-checkout disable
+2026-11-30T04:56:11.5300408Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-30T04:56:11.5306826Z ##[group]Checking out the ref
+2026-11-30T04:56:11.5311435Z [command]/usr/bin/git checkout --progress --force 0520868f8649cd8f31c046788b0559c9c3bb5238
+2026-11-30T04:56:11.5915982Z Note: switching to '0520868f8649cd8f31c046788b0559c9c3bb5238'.
+2026-11-30T04:56:11.5916639Z 
+2026-11-30T04:56:11.5917005Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-30T04:56:11.5917715Z changes and commit them, and you can discard any commits you make in this
+2026-11-30T04:56:11.5918366Z state without impacting any branches by switching back to a branch.
+2026-11-30T04:56:11.5918728Z 
+2026-11-30T04:56:11.5918982Z If you want to create a new branch to retain commits you create, you may
+2026-11-30T04:56:11.5919578Z do so (now or later) by using -c with the switch command. Example:
+2026-11-30T04:56:11.5919964Z 
+2026-11-30T04:56:11.5920127Z   git switch -c <new-branch-name>
+2026-11-30T04:56:11.5920401Z 
+2026-11-30T04:56:11.5920605Z Or undo this operation with:
+2026-11-30T04:56:11.5920827Z 
+2026-11-30T04:56:11.5920962Z   git switch -
+2026-11-30T04:56:11.5921493Z 
+2026-11-30T04:56:11.5921819Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-30T04:56:11.5922261Z 
+2026-11-30T04:56:11.5922584Z HEAD is now at 0520868 fix: initialize non-persistent RoPE buffers after meta loading
+2026-11-30T04:56:11.5927006Z ##[endgroup]
+2026-11-30T04:56:11.5976766Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T04:56:11.6004163Z 0520868f8649cd8f31c046788b0559c9c3bb5238
+2026-11-30T04:56:11.6012627Z ##[group]Removing auth
+2026-11-30T04:56:11.6013218Z Removing SSH command configuration
+2026-11-30T04:56:11.6016637Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T04:56:11.6049718Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T04:56:11.6325214Z Removing HTTP extra header
+2026-11-30T04:56:11.6329053Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T04:56:11.6362196Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T04:56:11.6634165Z Removing includeIf entries pointing to credentials config files
+2026-11-30T04:56:11.6637584Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T04:56:11.6662312Z includeif.gitdir:/home/runner/work/minimind/minimind/.git.path
+2026-11-30T04:56:11.6663448Z includeif.gitdir:/home/runner/work/minimind/minimind/.git/worktrees/*.path
+2026-11-30T04:56:11.6664360Z includeif.gitdir:/github/workspace/.git.path
+2026-11-30T04:56:11.6665233Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-30T04:56:11.6672931Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/minimind/minimind/.git.path
+2026-11-30T04:56:11.6700438Z /home/runner/work/_temp/git-credentials-e64d1962-bd30-4058-a45b-38797ba31386.config
+2026-11-30T04:56:11.6711194Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/minimind/minimind/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-e64d1962\-bd30\-4058\-a45b\-38797ba31386\.config
+2026-11-30T04:56:11.6748369Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/minimind/minimind/.git/worktrees/*.path
+2026-11-30T04:56:11.6771302Z /home/runner/work/_temp/git-credentials-e64d1962-bd30-4058-a45b-38797ba31386.config
+2026-11-30T04:56:11.6781111Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/minimind/minimind/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-e64d1962\-bd30\-4058\-a45b\-38797ba31386\.config
+2026-11-30T04:56:11.6818417Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-30T04:56:11.6841923Z /github/runner_temp/git-credentials-e64d1962-bd30-4058-a45b-38797ba31386.config
+2026-11-30T04:56:11.6849506Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-e64d1962\-bd30\-4058\-a45b\-38797ba31386\.config
+2026-11-30T04:56:11.6899069Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-30T04:56:11.6922271Z /github/runner_temp/git-credentials-e64d1962-bd30-4058-a45b-38797ba31386.config
+2026-11-30T04:56:11.6929647Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-e64d1962\-bd30\-4058\-a45b\-38797ba31386\.config
+2026-11-30T04:56:11.6964711Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T04:56:11.7238517Z Removing credentials config '/home/runner/work/_temp/git-credentials-e64d1962-bd30-4058-a45b-38797ba31386.config'
+2026-11-30T04:56:11.7248991Z ##[endgroup]
+2026-11-30T04:56:11.7527956Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-11-30T04:56:11.7528408Z with:
+2026-11-30T04:56:11.7528688Z   ref: 519b1879ffad0bec69d52b8c48e15305fafc8ae6
+2026-11-30T04:56:11.7529036Z   path: _validation_tools
+2026-11-30T04:56:11.7529367Z   sparse-checkout: .github/validation/rope-loading
+2026-11-30T04:56:11.7529745Z   sparse-checkout-cone-mode: false
+2026-11-30T04:56:11.7530070Z   persist-credentials: false
+2026-11-30T04:56:11.7530365Z   repository: Afloat16/minimind
+2026-11-30T04:56:11.7533389Z   token: ***
+2026-11-30T04:56:11.7533637Z   ssh-strict: true
+2026-11-30T04:56:11.7534166Z   ssh-user: git
+2026-11-30T04:56:11.7534409Z   clean: true
+2026-11-30T04:56:11.7534646Z   fetch-depth: 1
+2026-11-30T04:56:11.7534896Z   fetch-tags: false
+2026-11-30T04:56:11.7535156Z   show-progress: true
+2026-11-30T04:56:11.7535426Z   lfs: false
+2026-11-30T04:56:11.7535653Z   submodules: false
+2026-11-30T04:56:11.7535905Z   set-safe-directory: true
+2026-11-30T04:56:11.7536233Z   allow-unsafe-pr-checkout: false
+2026-11-30T04:56:11.7536528Z env:
+2026-11-30T04:56:11.7536748Z   HF_HUB_OFFLINE: 1
+2026-11-30T04:56:11.7536992Z   OMP_NUM_THREADS: 1
+2026-11-30T04:56:11.7537249Z   MKL_NUM_THREADS: 1
+2026-11-30T04:56:11.7537524Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T04:56:11.7537852Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T04:56:11.7538136Z ##[endgroup]
+2026-11-30T04:56:11.8404448Z Syncing repository: Afloat16/minimind
+2026-11-30T04:56:11.8416971Z ##[group]Getting Git version info
+2026-11-30T04:56:11.8418206Z Working directory is '/home/runner/work/minimind/minimind/_validation_tools'
+2026-11-30T04:56:11.8466082Z [command]/usr/bin/git version
+2026-11-30T04:56:11.8513449Z git version 2.56.1
+2026-11-30T04:56:11.8533492Z ##[endgroup]
+2026-11-30T04:56:11.8544007Z Temporarily overriding HOME='/home/runner/work/_temp/84504d34-8131-460e-9cdd-4622c1e80c07' before making global git config changes
+2026-11-30T04:56:11.8545751Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T04:56:11.8550101Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/minimind/minimind/_validation_tools
+2026-11-30T04:56:11.8587206Z ##[group]Determining repository object format
+2026-11-30T04:56:11.8588845Z ##[endgroup]
+2026-11-30T04:56:11.8589671Z ##[group]Initializing the repository
+2026-11-30T04:56:11.8593368Z [command]/usr/bin/git init /home/runner/work/minimind/minimind/_validation_tools
+2026-11-30T04:56:11.8644965Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T04:56:11.8652664Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T04:56:11.8656121Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T04:56:11.8657230Z hint: call:
+2026-11-30T04:56:11.8657837Z hint:
+2026-11-30T04:56:11.8658852Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T04:56:11.8659682Z hint:
+2026-11-30T04:56:11.8660586Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T04:56:11.8661878Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T04:56:11.8662908Z hint:
+2026-11-30T04:56:11.8663586Z hint: 	git branch -m <name>
+2026-11-30T04:56:11.8664531Z hint:
+2026-11-30T04:56:11.8665498Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T04:56:11.8667119Z Initialized empty Git repository in /home/runner/work/minimind/minimind/_validation_tools/.git/
+2026-11-30T04:56:11.8669841Z [command]/usr/bin/git remote add origin https://github.com/Afloat16/minimind
+2026-11-30T04:56:11.8745727Z ##[endgroup]
+2026-11-30T04:56:11.8746534Z ##[group]Disabling automatic garbage collection
+2026-11-30T04:56:11.8749394Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T04:56:11.8825467Z ##[endgroup]
+2026-11-30T04:56:11.8826303Z ##[group]Setting up auth
+2026-11-30T04:56:11.8827177Z Removing SSH command configuration
+2026-11-30T04:56:11.8828216Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T04:56:11.8875715Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T04:56:11.9215941Z Removing HTTP extra header
+2026-11-30T04:56:11.9222317Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T04:56:11.9258947Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T04:56:11.9562016Z Removing includeIf entries pointing to credentials config files
+2026-11-30T04:56:11.9569756Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T04:56:11.9608729Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T04:56:11.9887785Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-1320f9a2-7e7a-455e-b8d1-57fe3f695f9b.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T04:56:11.9927579Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/minimind/minimind/_validation_tools/.git.path /home/runner/work/_temp/git-credentials-1320f9a2-7e7a-455e-b8d1-57fe3f695f9b.config
+2026-11-30T04:56:11.9960017Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/minimind/minimind/_validation_tools/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-1320f9a2-7e7a-455e-b8d1-57fe3f695f9b.config
+2026-11-30T04:56:11.9991133Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/_validation_tools/.git.path /github/runner_temp/git-credentials-1320f9a2-7e7a-455e-b8d1-57fe3f695f9b.config
+2026-11-30T04:56:12.0023151Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/_validation_tools/.git/worktrees/*.path /github/runner_temp/git-credentials-1320f9a2-7e7a-455e-b8d1-57fe3f695f9b.config
+2026-11-30T04:56:12.0055612Z ##[endgroup]
+2026-11-30T04:56:12.0056203Z ##[group]Fetching the repository
+2026-11-30T04:56:12.0061741Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 519b1879ffad0bec69d52b8c48e15305fafc8ae6
+2026-11-30T04:56:12.1619659Z From https://github.com/Afloat16/minimind
+2026-11-30T04:56:12.1644772Z  * branch            519b1879ffad0bec69d52b8c48e15305fafc8ae6 -> FETCH_HEAD
+2026-11-30T04:56:12.1647628Z [command]/usr/bin/git rev-parse --verify --quiet 519b1879ffad0bec69d52b8c48e15305fafc8ae6^{object}
+2026-11-30T04:56:12.1667111Z 519b1879ffad0bec69d52b8c48e15305fafc8ae6
+2026-11-30T04:56:12.1675619Z ##[endgroup]
+2026-11-30T04:56:12.1676278Z ##[group]Determining the checkout info
+2026-11-30T04:56:12.1676960Z ##[endgroup]
+2026-11-30T04:56:12.1677563Z ##[group]Setting up sparse checkout
+2026-11-30T04:56:12.1679944Z [command]/usr/bin/git config core.sparseCheckout true
+2026-11-30T04:56:12.1724228Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-11-30T04:56:12.1754167Z .git/info/sparse-checkout
+2026-11-30T04:56:12.1765205Z ##[endgroup]
+2026-11-30T04:56:12.1765830Z ##[group]Checking out the ref
+2026-11-30T04:56:12.1772333Z [command]/usr/bin/git checkout --progress --force 519b1879ffad0bec69d52b8c48e15305fafc8ae6
+2026-11-30T04:56:12.3274320Z Note: switching to '519b1879ffad0bec69d52b8c48e15305fafc8ae6'.
+2026-11-30T04:56:12.3274875Z 
+2026-11-30T04:56:12.3275227Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-30T04:56:12.3276046Z changes and commit them, and you can discard any commits you make in this
+2026-11-30T04:56:12.3276869Z state without impacting any branches by switching back to a branch.
+2026-11-30T04:56:12.3277406Z 
+2026-11-30T04:56:12.3277710Z If you want to create a new branch to retain commits you create, you may
+2026-11-30T04:56:12.3278795Z do so (now or later) by using -c with the switch command. Example:
+2026-11-30T04:56:12.3279296Z 
+2026-11-30T04:56:12.3279483Z   git switch -c <new-branch-name>
+2026-11-30T04:56:12.3279793Z 
+2026-11-30T04:56:12.3279975Z Or undo this operation with:
+2026-11-30T04:56:12.3280247Z 
+2026-11-30T04:56:12.3280402Z   git switch -
+2026-11-30T04:56:12.3280660Z 
+2026-11-30T04:56:12.3281080Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-30T04:56:12.3281658Z 
+2026-11-30T04:56:12.3282050Z HEAD is now at 519b187 ci: verify exact RoPE loading fix on Transformers 4 and 5
+2026-11-30T04:56:12.3284599Z ##[endgroup]
+2026-11-30T04:56:12.3327994Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T04:56:12.3355615Z 519b1879ffad0bec69d52b8c48e15305fafc8ae6
+2026-11-30T04:56:12.3364980Z ##[group]Removing auth
+2026-11-30T04:56:12.3365451Z Removing SSH command configuration
+2026-11-30T04:56:12.3369145Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T04:56:12.3404298Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T04:56:12.3681104Z Removing HTTP extra header
+2026-11-30T04:56:12.3686095Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T04:56:12.3722016Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T04:56:12.3997865Z Removing includeIf entries pointing to credentials config files
+2026-11-30T04:56:12.4002164Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T04:56:12.4028891Z includeif.gitdir:/home/runner/work/minimind/minimind/_validation_tools/.git.path
+2026-11-30T04:56:12.4030122Z includeif.gitdir:/home/runner/work/minimind/minimind/_validation_tools/.git/worktrees/*.path
+2026-11-30T04:56:12.4031166Z includeif.gitdir:/github/workspace/_validation_tools/.git.path
+2026-11-30T04:56:12.4032052Z includeif.gitdir:/github/workspace/_validation_tools/.git/worktrees/*.path
+2026-11-30T04:56:12.4051530Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/minimind/minimind/_validation_tools/.git.path
+2026-11-30T04:56:12.4069425Z /home/runner/work/_temp/git-credentials-1320f9a2-7e7a-455e-b8d1-57fe3f695f9b.config
+2026-11-30T04:56:12.4080137Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/minimind/minimind/_validation_tools/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-1320f9a2\-7e7a\-455e\-b8d1\-57fe3f695f9b\.config
+2026-11-30T04:56:12.4117950Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/minimind/minimind/_validation_tools/.git/worktrees/*.path
+2026-11-30T04:56:12.4141765Z /home/runner/work/_temp/git-credentials-1320f9a2-7e7a-455e-b8d1-57fe3f695f9b.config
+2026-11-30T04:56:12.4151362Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/minimind/minimind/_validation_tools/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-1320f9a2\-7e7a\-455e\-b8d1\-57fe3f695f9b\.config
+2026-11-30T04:56:12.4188988Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/_validation_tools/.git.path
+2026-11-30T04:56:12.4214277Z /github/runner_temp/git-credentials-1320f9a2-7e7a-455e-b8d1-57fe3f695f9b.config
+2026-11-30T04:56:12.4224915Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/_validation_tools/.git.path \/github\/runner_temp\/git\-credentials\-1320f9a2\-7e7a\-455e\-b8d1\-57fe3f695f9b\.config
+2026-11-30T04:56:12.4262071Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/_validation_tools/.git/worktrees/*.path
+2026-11-30T04:56:12.4286656Z /github/runner_temp/git-credentials-1320f9a2-7e7a-455e-b8d1-57fe3f695f9b.config
+2026-11-30T04:56:12.4294302Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/_validation_tools/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-1320f9a2\-7e7a\-455e\-b8d1\-57fe3f695f9b\.config
+2026-11-30T04:56:12.4330429Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T04:56:12.4674772Z Removing credentials config '/home/runner/work/_temp/git-credentials-1320f9a2-7e7a-455e-b8d1-57fe3f695f9b.config'
+2026-11-30T04:56:12.4684608Z ##[endgroup]
+2026-11-30T04:56:12.4876811Z ##[group]Run actions/setup-python@v6
+2026-11-30T04:56:12.4877113Z with:
+2026-11-30T04:56:12.4877319Z   python-version: 3.12
+2026-11-30T04:56:12.4877544Z   check-latest: false
+2026-11-30T04:56:12.4880157Z   token: ***
+2026-11-30T04:56:12.4880395Z   update-environment: true
+2026-11-30T04:56:12.4880643Z   allow-prereleases: false
+2026-11-30T04:56:12.4880871Z   freethreaded: false
+2026-11-30T04:56:12.4881073Z env:
+2026-11-30T04:56:12.4881255Z   HF_HUB_OFFLINE: 1
+2026-11-30T04:56:12.4881461Z   OMP_NUM_THREADS: 1
+2026-11-30T04:56:12.4881718Z   MKL_NUM_THREADS: 1
+2026-11-30T04:56:12.4881932Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T04:56:12.4882173Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T04:56:12.4882407Z ##[endgroup]
+2026-11-30T04:56:12.6269439Z ##[group]Installed versions
+2026-11-30T04:56:12.6382701Z Successfully set up CPython (3.12.16)
+2026-11-30T04:56:12.6383517Z ##[endgroup]
+2026-11-30T04:56:12.6528400Z ##[group]Run python -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+2026-11-30T04:56:12.6529646Z [36;1mpython -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu[0m
+2026-11-30T04:56:12.6592934Z shell: /usr/bin/bash -e {0}
+2026-11-30T04:56:12.6593349Z env:
+2026-11-30T04:56:12.6593656Z   HF_HUB_OFFLINE: 1
+2026-11-30T04:56:12.6594501Z   OMP_NUM_THREADS: 1
+2026-11-30T04:56:12.6594864Z   MKL_NUM_THREADS: 1
+2026-11-30T04:56:12.6595215Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T04:56:12.6595618Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T04:56:12.6596132Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:56:12.6596910Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T04:56:12.6597646Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:56:12.6598300Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:56:12.6598989Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:56:12.6599654Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T04:56:12.6600206Z ##[endgroup]
+2026-11-30T04:56:13.5715932Z Looking in indexes: https://download.pytorch.org/whl/cpu
+2026-11-30T04:56:13.6920232Z Collecting torch==2.15.0
+2026-11-30T04:56:13.7246060Z   Downloading torch-2.15.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (35 kB)
+2026-11-30T04:56:13.7596272Z Collecting filelock (from torch==2.15.0)
+2026-11-30T04:56:13.8327820Z   Downloading filelock-4.2.4-py3-none-any.whl.metadata (2.0 kB)
+2026-11-30T04:56:13.8526363Z Collecting typing-extensions>=4.13.0 (from torch==2.15.0)
+2026-11-30T04:56:13.8722891Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-11-30T04:56:13.8841299Z Collecting setuptools>=77.0.3 (from torch==2.15.0)
+2026-11-30T04:56:13.8892516Z   Downloading setuptools-78.1.0-py3-none-any.whl.metadata (6.6 kB)
+2026-11-30T04:56:13.9123364Z Collecting sympy>=1.13.3 (from torch==2.15.0)
+2026-11-30T04:56:13.9320721Z   Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+2026-11-30T04:56:13.9732329Z Collecting networkx>=2.5.1 (from torch==2.15.0)
+2026-11-30T04:56:13.9942826Z   Downloading networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+2026-11-30T04:56:14.0094309Z Collecting jinja2 (from torch==2.15.0)
+2026-11-30T04:56:14.0144996Z   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+2026-11-30T04:56:14.0410709Z Collecting fsspec>=0.8.5 (from torch==2.15.0)
+2026-11-30T04:56:14.0612803Z   Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+2026-11-30T04:56:14.0911236Z Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch==2.15.0)
+2026-11-30T04:56:14.1132717Z   Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+2026-11-30T04:56:14.1375185Z Collecting MarkupSafe>=2.0 (from jinja2->torch==2.15.0)
+2026-11-30T04:56:14.1427804Z   Downloading markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+2026-11-30T04:56:14.1549400Z Downloading torch-2.15.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl (209.5 MB)
+2026-11-30T04:56:14.9576810Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 209.5/209.5 MB 264.3 MB/s  0:00:00
+2026-11-30T04:56:14.9776670Z Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+2026-11-30T04:56:15.0428630Z Downloading networkx-3.7-py3-none-any.whl (2.1 MB)
+2026-11-30T04:56:15.1036941Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 44.8 MB/s  0:00:00
+2026-11-30T04:56:15.1089707Z Downloading setuptools-78.1.0-py3-none-any.whl (1.3 MB)
+2026-11-30T04:56:15.1182654Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 139.2 MB/s  0:00:00
+2026-11-30T04:56:15.1382168Z Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+2026-11-30T04:56:15.1750890Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 174.6 MB/s  0:00:00
+2026-11-30T04:56:15.1950206Z Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+2026-11-30T04:56:15.2000393Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 97.5 MB/s  0:00:00
+2026-11-30T04:56:15.2199681Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-11-30T04:56:15.2417988Z Downloading filelock-4.2.4-py3-none-any.whl (162 kB)
+2026-11-30T04:56:15.2538644Z Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+2026-11-30T04:56:15.2615301Z Downloading markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+2026-11-30T04:56:15.6703659Z Installing collected packages: mpmath, typing-extensions, sympy, setuptools, networkx, MarkupSafe, fsspec, filelock, jinja2, torch
+2026-11-30T04:56:37.1153341Z 
+2026-11-30T04:56:37.1172082Z Successfully installed MarkupSafe-3.0.3 filelock-4.2.4 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.7 setuptools-78.1.0 sympy-1.14.0 torch-2.15.0+cpu typing-extensions-4.16.0
+2026-11-30T04:56:37.1967012Z ##[group]Run python -m pip install transformers==5.22.2 numpy==1.26.4 pytest==9.2.0
+2026-11-30T04:56:37.1967613Z [36;1mpython -m pip install transformers==5.22.2 numpy==1.26.4 pytest==9.2.0[0m
+2026-11-30T04:56:37.2001940Z shell: /usr/bin/bash -e {0}
+2026-11-30T04:56:37.2002181Z env:
+2026-11-30T04:56:37.2002368Z   HF_HUB_OFFLINE: 1
+2026-11-30T04:56:37.2002573Z   OMP_NUM_THREADS: 1
+2026-11-30T04:56:37.2002787Z   MKL_NUM_THREADS: 1
+2026-11-30T04:56:37.2002990Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T04:56:37.2003228Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T04:56:37.2003563Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:56:37.2004256Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T04:56:37.2004693Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:56:37.2005072Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:56:37.2005484Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:56:37.2005866Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T04:56:37.2006185Z ##[endgroup]
+2026-11-30T04:56:37.6678151Z Collecting transformers==5.22.2
+2026-11-30T04:56:37.7381378Z   Downloading transformers-5.22.2-py3-none-any.whl.metadata (31 kB)
+2026-11-30T04:56:37.9811229Z Collecting numpy==1.26.4
+2026-11-30T04:56:38.0011891Z   Downloading numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+2026-11-30T04:56:38.0436017Z Collecting pytest==9.2.0
+2026-11-30T04:56:38.0631323Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+2026-11-30T04:56:38.1113408Z Collecting huggingface-hub<3.0,>=1.31.0 (from transformers==5.22.2)
+2026-11-30T04:56:38.1308176Z   Downloading huggingface_hub-2.5.0-py3-none-any.whl.metadata (16 kB)
+2026-11-30T04:56:38.1547001Z Collecting packaging>=20.0 (from transformers==5.22.2)
+2026-11-30T04:56:38.1741018Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-11-30T04:56:38.2126233Z Collecting pyyaml>=5.1 (from transformers==5.22.2)
+2026-11-30T04:56:38.2324029Z   Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+2026-11-30T04:56:38.6648506Z Collecting regex>=2025.10.22 (from transformers==5.22.2)
+2026-11-30T04:56:38.6884668Z   Downloading regex-2026.11.25-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+2026-11-30T04:56:38.8262900Z Collecting tokenizers<0.24.0,>=0.23.1 (from transformers==5.22.2)
+2026-11-30T04:56:38.8459960Z   Downloading tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (9.8 kB)
+2026-11-30T04:56:38.8682194Z Collecting typer (from transformers==5.22.2)
+2026-11-30T04:56:38.8878550Z   Downloading typer-0.29.3-py3-none-any.whl.metadata (16 kB)
+2026-11-30T04:56:38.9993000Z Collecting safetensors>=0.8.0 (from transformers==5.22.2)
+2026-11-30T04:56:39.0189490Z   Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)
+2026-11-30T04:56:39.0461568Z Collecting tqdm>=4.60 (from transformers==5.22.2)
+2026-11-30T04:56:39.0659800Z   Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+2026-11-30T04:56:39.0853276Z Collecting iniconfig>=2 (from pytest==9.2.0)
+2026-11-30T04:56:39.1049102Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-11-30T04:56:39.1173693Z Collecting pluggy<2,>=1.6 (from pytest==9.2.0)
+2026-11-30T04:56:39.1368561Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-11-30T04:56:39.1538446Z Collecting pygments>=2.15 (from pytest==9.2.0)
+2026-11-30T04:56:39.1732480Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-11-30T04:56:39.1904928Z Collecting click<9.0.0,>=8.4.2 (from huggingface-hub<3.0,>=1.31.0->transformers==5.22.2)
+2026-11-30T04:56:39.2102033Z   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+2026-11-30T04:56:39.2139279Z Requirement already satisfied: filelock>=3.10.0 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from huggingface-hub<3.0,>=1.31.0->transformers==5.22.2) (4.2.4)
+2026-11-30T04:56:39.2143552Z Requirement already satisfied: fsspec>=2023.5.0 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from huggingface-hub<3.0,>=1.31.0->transformers==5.22.2) (2026.9.0)
+2026-11-30T04:56:39.2539804Z Collecting hf-xet<2.0.0,>=1.6.0 (from huggingface-hub<3.0,>=1.31.0->transformers==5.22.2)
+2026-11-30T04:56:39.2737048Z   Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+2026-11-30T04:56:39.2862917Z Collecting httpx2<3,>=2.0.0 (from huggingface-hub<3.0,>=1.31.0->transformers==5.22.2)
+2026-11-30T04:56:39.3056629Z   Downloading httpx2-2.16.2-py3-none-any.whl.metadata (10.0 kB)
+2026-11-30T04:56:39.3142875Z Requirement already satisfied: typing-extensions>=4.1.0 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from huggingface-hub<3.0,>=1.31.0->transformers==5.22.2) (4.16.0)
+2026-11-30T04:56:39.3297722Z Collecting anyio>=4.10 (from httpx2<3,>=2.0.0->huggingface-hub<3.0,>=1.31.0->transformers==5.22.2)
+2026-11-30T04:56:39.3501822Z   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+2026-11-30T04:56:39.3629455Z Collecting httpcore2==2.16.2 (from httpx2<3,>=2.0.0->huggingface-hub<3.0,>=1.31.0->transformers==5.22.2)
+2026-11-30T04:56:39.3821877Z   Downloading httpcore2-2.16.2-py3-none-any.whl.metadata (28 kB)
+2026-11-30T04:56:39.3977303Z Collecting idna>=3.18 (from httpx2<3,>=2.0.0->huggingface-hub<3.0,>=1.31.0->transformers==5.22.2)
+2026-11-30T04:56:39.4171061Z   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+2026-11-30T04:56:39.4289445Z Collecting truststore>=0.10 (from httpx2<3,>=2.0.0->huggingface-hub<3.0,>=1.31.0->transformers==5.22.2)
+2026-11-30T04:56:39.4483998Z   Downloading truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+2026-11-30T04:56:39.4596142Z Collecting h11>=0.16 (from httpcore2==2.16.2->httpx2<3,>=2.0.0->huggingface-hub<3.0,>=1.31.0->transformers==5.22.2)
+2026-11-30T04:56:39.4787483Z   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+2026-11-30T04:56:39.5911709Z Collecting pydantic>=2.5.3 (from typer->transformers==5.22.2)
+2026-11-30T04:56:39.6110348Z   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+2026-11-30T04:56:39.6459405Z Collecting shellingham>=1.3.0 (from typer->transformers==5.22.2)
+2026-11-30T04:56:39.6655621Z   Downloading shellingham-1.5.4-py2.py3-none-any.whl.metadata (3.5 kB)
+2026-11-30T04:56:39.6908760Z Collecting rich>=13.8.0 (from typer->transformers==5.22.2)
+2026-11-30T04:56:39.7102253Z   Downloading rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+2026-11-30T04:56:39.7220584Z Collecting annotated-doc>=0.0.2 (from typer->transformers==5.22.2)
+2026-11-30T04:56:39.7414649Z   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+2026-11-30T04:56:39.7524748Z Collecting annotated-types>=0.6.0 (from pydantic>=2.5.3->typer->transformers==5.22.2)
+2026-11-30T04:56:39.7717667Z   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+2026-11-30T04:56:40.4478170Z Collecting pydantic-core==2.50.5 (from pydantic>=2.5.3->typer->transformers==5.22.2)
+2026-11-30T04:56:40.4675031Z   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+2026-11-30T04:56:40.4791352Z Collecting typing-inspection>=0.4.4 (from pydantic>=2.5.3->typer->transformers==5.22.2)
+2026-11-30T04:56:40.4987937Z   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+2026-11-30T04:56:40.5149683Z Collecting markdown-it-py>=2.2.0 (from rich>=13.8.0->typer->transformers==5.22.2)
+2026-11-30T04:56:40.5345429Z   Downloading markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+2026-11-30T04:56:40.5491921Z Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich>=13.8.0->typer->transformers==5.22.2)
+2026-11-30T04:56:40.5684467Z   Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+2026-11-30T04:56:40.5954017Z Downloading transformers-5.22.2-py3-none-any.whl (13.1 MB)
+2026-11-30T04:56:40.7206709Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.1/13.1 MB 110.7 MB/s  0:00:00
+2026-11-30T04:56:40.7403373Z Downloading numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.0 MB)
+2026-11-30T04:56:40.7934401Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.0/18.0 MB 351.5 MB/s  0:00:00
+2026-11-30T04:56:40.8130969Z Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+2026-11-30T04:56:40.8355934Z Downloading huggingface_hub-2.5.0-py3-none-any.whl (863 kB)
+2026-11-30T04:56:40.8414225Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 863.6/863.6 kB 181.4 MB/s  0:00:00
+2026-11-30T04:56:40.8610286Z Downloading click-8.5.1-py3-none-any.whl (126 kB)
+2026-11-30T04:56:40.8830047Z Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
+2026-11-30T04:56:40.8985339Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.3/4.3 MB 308.6 MB/s  0:00:00
+2026-11-30T04:56:40.9181957Z Downloading httpx2-2.16.2-py3-none-any.whl (97 kB)
+2026-11-30T04:56:40.9400978Z Downloading httpcore2-2.16.2-py3-none-any.whl (85 kB)
+2026-11-30T04:56:40.9624779Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-11-30T04:56:40.9841292Z Downloading tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.4 MB)
+2026-11-30T04:56:40.9964623Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.4/3.4 MB 316.3 MB/s  0:00:00
+2026-11-30T04:56:41.0159527Z Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+2026-11-30T04:56:41.0374671Z Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+2026-11-30T04:56:41.0590082Z Downloading idna-3.20-py3-none-any.whl (69 kB)
+2026-11-30T04:56:41.0808455Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-11-30T04:56:41.1019206Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-11-30T04:56:41.1235811Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-11-30T04:56:41.1302164Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 224.1 MB/s  0:00:00
+2026-11-30T04:56:41.1497199Z Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+2026-11-30T04:56:41.1550984Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 849.2/849.2 kB 181.9 MB/s  0:00:00
+2026-11-30T04:56:41.1747070Z Downloading regex-2026.11.25-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (820 kB)
+2026-11-30T04:56:41.1803041Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 820.5/820.5 kB 174.8 MB/s  0:00:00
+2026-11-30T04:56:41.2000004Z Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (516 kB)
+2026-11-30T04:56:41.2224252Z Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+2026-11-30T04:56:41.2438963Z Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
+2026-11-30T04:56:41.2652460Z Downloading typer-0.29.3-py3-none-any.whl (121 kB)
+2026-11-30T04:56:41.2881767Z Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+2026-11-30T04:56:41.3094240Z Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+2026-11-30T04:56:41.3320690Z Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+2026-11-30T04:56:41.3419530Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 270.2 MB/s  0:00:00
+2026-11-30T04:56:41.3615220Z Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+2026-11-30T04:56:41.3830514Z Downloading rich-15.0.0-py3-none-any.whl (310 kB)
+2026-11-30T04:56:41.4052080Z Downloading markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+2026-11-30T04:56:41.4269409Z Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+2026-11-30T04:56:41.4484027Z Downloading shellingham-1.5.4-py2.py3-none-any.whl (9.8 kB)
+2026-11-30T04:56:41.4696622Z Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+2026-11-30T04:56:41.7690473Z Installing collected packages: typing-inspection, truststore, tqdm, shellingham, safetensors, regex, pyyaml, pygments, pydantic-core, pluggy, packaging, numpy, mdurl, iniconfig, idna, hf-xet, h11, click, annotated-types, annotated-doc, pytest, pydantic, markdown-it-py, httpcore2, anyio, rich, httpx2, typer, huggingface-hub, tokenizers, transformers
+2026-11-30T04:56:54.6528946Z 
+2026-11-30T04:56:54.6566902Z Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 h11-0.16.0 hf-xet-1.8.0 httpcore2-2.16.2 httpx2-2.16.2 huggingface-hub-2.5.0 idna-3.20 iniconfig-2.3.1 markdown-it-py-4.3.0 mdurl-0.1.2 numpy-1.26.4 packaging-26.4 pluggy-1.7.0 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.0 pytest-9.2.0 pyyaml-6.0.4 regex-2026.11.25 rich-15.0.0 safetensors-0.8.0 shellingham-1.5.4 tokenizers-0.23.3 tqdm-4.70.1 transformers-5.22.2 truststore-0.10.5 typer-0.29.3 typing-inspection-0.4.5
+2026-11-30T04:56:54.8049730Z ##[group]Run git show 96de8920ad12d888fb5c1c8ab4a42065f4c2ed98:model/model_minimind.py > model/model_minimind.py
+2026-11-30T04:56:54.8050587Z [36;1mgit show 96de8920ad12d888fb5c1c8ab4a42065f4c2ed98:model/model_minimind.py > model/model_minimind.py[0m
+2026-11-30T04:56:54.8051109Z [36;1mset +e[0m
+2026-11-30T04:56:54.8051456Z [36;1mpython -m pytest -q tests/test_rope_initialization.py > before.log 2>&1[0m
+2026-11-30T04:56:54.8051862Z [36;1mresult=$?[0m
+2026-11-30T04:56:54.8052066Z [36;1mset -e[0m
+2026-11-30T04:56:54.8052269Z [36;1mcat before.log[0m
+2026-11-30T04:56:54.8052529Z [36;1mgit restore model/model_minimind.py[0m
+2026-11-30T04:56:54.8052859Z [36;1mif [[ "$TRANSFORMERS_VERSION" == 5.* ]]; then[0m
+2026-11-30T04:56:54.8053162Z [36;1m  test "$result" -eq 1[0m
+2026-11-30T04:56:54.8054028Z [36;1m  python -c "from pathlib import Path; s=Path('before.log').read_text(); assert 'FAILED tests/test_rope_initialization.py::test_checkpoint_roundtrip' in s"[0m
+2026-11-30T04:56:54.8054752Z [36;1melse[0m
+2026-11-30T04:56:54.8054955Z [36;1m  test "$result" -eq 0[0m
+2026-11-30T04:56:54.8055188Z [36;1mfi[0m
+2026-11-30T04:56:54.8089890Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T04:56:54.8090234Z env:
+2026-11-30T04:56:54.8090423Z   HF_HUB_OFFLINE: 1
+2026-11-30T04:56:54.8090629Z   OMP_NUM_THREADS: 1
+2026-11-30T04:56:54.8090836Z   MKL_NUM_THREADS: 1
+2026-11-30T04:56:54.8091041Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T04:56:54.8091287Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T04:56:54.8091597Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:56:54.8092025Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T04:56:54.8092445Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:56:54.8092830Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:56:54.8093210Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:56:54.8093894Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T04:56:54.8094237Z   TRANSFORMERS_VERSION: 5.22.2
+2026-11-30T04:56:54.8094472Z ##[endgroup]
+2026-11-30T04:57:00.3644929Z FFFF.F                                                                   [100%]
+2026-11-30T04:57:00.3645718Z =================================== FAILURES ===================================
+2026-11-30T04:57:00.3646553Z ____ test_checkpoint_roundtrip_initializes_nonpersistent_rope[dtype0-False] ____
+2026-11-30T04:57:00.3647185Z 
+2026-11-30T04:57:00.3647645Z tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_checkpoint_roundtrip_init0')
+2026-11-30T04:57:00.3648476Z yarn = False, dtype = torch.float32
+2026-11-30T04:57:00.3648810Z 
+2026-11-30T04:57:00.3649054Z     @pytest.mark.parametrize('yarn', [False, True])
+2026-11-30T04:57:00.3649840Z     @pytest.mark.parametrize('dtype', [torch.float32, torch.bfloat16])
+2026-11-30T04:57:00.3650801Z     def test_checkpoint_roundtrip_initializes_nonpersistent_rope(tmp_path, yarn, dtype):
+2026-11-30T04:57:00.3651641Z         original = make_model(yarn)
+2026-11-30T04:57:00.3652111Z         original.save_pretrained(tmp_path)
+2026-11-30T04:57:00.3652977Z         loaded = MiniMindForCausalLM.from_pretrained(tmp_path, dtype=dtype, local_files_only=True).eval()
+2026-11-30T04:57:00.3654200Z         cosine, sine = precompute_freqs_cis(dim=loaded.config.head_dim,
+2026-11-30T04:57:00.3654687Z                                           end=loaded.config.max_position_embeddings,
+2026-11-30T04:57:00.3655133Z                                           rope_base=loaded.config.rope_theta,
+2026-11-30T04:57:00.3655562Z                                           rope_scaling=loaded.config.rope_scaling)
+2026-11-30T04:57:00.3656194Z >       torch.testing.assert_close(loaded.model.freqs_cos, cosine.to(loaded.model.freqs_cos), rtol=0, atol=0)
+2026-11-30T04:57:00.3656803Z E       AssertionError: Tensor-likes are not equal!
+2026-11-30T04:57:00.3657131Z E       
+2026-11-30T04:57:00.3657709Z E       Mismatched elements: 1024 / 1024 (100.0%)
+2026-11-30T04:57:00.3658108Z E       Greatest absolute difference: nan at index (15, 5)
+2026-11-30T04:57:00.3658522Z E       Greatest relative difference: nan at index (15, 5)
+2026-11-30T04:57:00.3658778Z 
+2026-11-30T04:57:00.3658927Z tests/test_rope_initialization.py:30: AssertionError
+2026-11-30T04:57:00.3659358Z ----------------------------- Captured stderr call -----------------------------
+2026-11-30T04:57:00.3659669Z 
+2026-11-30T04:57:00.3659820Z Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+2026-11-30T04:57:00.3660458Z Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 655.46it/s]
+2026-11-30T04:57:00.3660741Z 
+2026-11-30T04:57:00.3660878Z Loading weights:   0%|          | 0/24 [00:00<?, ?it/s]
+2026-11-30T04:57:00.3661338Z Loading weights: 100%|██████████| 24/24 [00:00<00:00, 4867.19it/s]
+2026-11-30T04:57:00.3661828Z ____ test_checkpoint_roundtrip_initializes_nonpersistent_rope[dtype0-True] _____
+2026-11-30T04:57:00.3662173Z 
+2026-11-30T04:57:00.3662425Z tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_checkpoint_roundtrip_init1')
+2026-11-30T04:57:00.3662868Z yarn = True, dtype = torch.float32
+2026-11-30T04:57:00.3663044Z 
+2026-11-30T04:57:00.3663174Z     @pytest.mark.parametrize('yarn', [False, True])
+2026-11-30T04:57:00.3663587Z     @pytest.mark.parametrize('dtype', [torch.float32, torch.bfloat16])
+2026-11-30T04:57:00.3664367Z     def test_checkpoint_roundtrip_initializes_nonpersistent_rope(tmp_path, yarn, dtype):
+2026-11-30T04:57:00.3664817Z         original = make_model(yarn)
+2026-11-30T04:57:00.3665099Z         original.save_pretrained(tmp_path)
+2026-11-30T04:57:00.3665596Z         loaded = MiniMindForCausalLM.from_pretrained(tmp_path, dtype=dtype, local_files_only=True).eval()
+2026-11-30T04:57:00.3666180Z         cosine, sine = precompute_freqs_cis(dim=loaded.config.head_dim,
+2026-11-30T04:57:00.3666605Z                                           end=loaded.config.max_position_embeddings,
+2026-11-30T04:57:00.3667177Z                                           rope_base=loaded.config.rope_theta,
+2026-11-30T04:57:00.3667569Z                                           rope_scaling=loaded.config.rope_scaling)
+2026-11-30T04:57:00.3668119Z >       torch.testing.assert_close(loaded.model.freqs_cos, cosine.to(loaded.model.freqs_cos), rtol=0, atol=0)
+2026-11-30T04:57:00.3668653Z E       AssertionError: Tensor-likes are not equal!
+2026-11-30T04:57:00.3668955Z E       
+2026-11-30T04:57:00.3669168Z E       Mismatched elements: 32768 / 32768 (100.0%)
+2026-11-30T04:57:00.3669566Z E       Greatest absolute difference: 1.8378205719217635e+37 at index (45, 7)
+2026-11-30T04:57:00.3670027Z E       Greatest relative difference: 1.5420527395247051e+38 at index (58, 4)
+2026-11-30T04:57:00.3670309Z 
+2026-11-30T04:57:00.3670448Z tests/test_rope_initialization.py:30: AssertionError
+2026-11-30T04:57:00.3670854Z ----------------------------- Captured stderr call -----------------------------
+2026-11-30T04:57:00.3672767Z [transformers] The explicitly set RoPE scaling factor (config.rope_parameters['factor'] = 16) does not match the ratio implicitly set by other parameters (implicit factor = post-yarn context length / pre-yarn context length = config.max_position_embeddings / config.rope_parameters['original_max_position_embeddings'] = 2.0). Using the explicit factor (16) in YaRN. This may cause unexpected behaviour in model usage, please correct the 'original_max_position_embeddings' fields in the model config.
+2026-11-30T04:57:00.3674832Z 
+2026-11-30T04:57:00.3674976Z Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+2026-11-30T04:57:00.3675454Z Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 951.74it/s]
+2026-11-30T04:57:00.3675714Z 
+2026-11-30T04:57:00.3675845Z Loading weights:   0%|          | 0/24 [00:00<?, ?it/s]
+2026-11-30T04:57:00.3676268Z Loading weights: 100%|██████████| 24/24 [00:00<00:00, 5293.33it/s]
+2026-11-30T04:57:00.3676687Z ------------------------------ Captured log call -------------------------------
+2026-11-30T04:57:00.3678913Z WARNING  transformers.modeling_rope_utils:logging.py:340 The explicitly set RoPE scaling factor (config.rope_parameters['factor'] = 16) does not match the ratio implicitly set by other parameters (implicit factor = post-yarn context length / pre-yarn context length = config.max_position_embeddings / config.rope_parameters['original_max_position_embeddings'] = 2.0). Using the explicit factor (16) in YaRN. This may cause unexpected behaviour in model usage, please correct the 'original_max_position_embeddings' fields in the model config.
+2026-11-30T04:57:00.3680999Z ____ test_checkpoint_roundtrip_initializes_nonpersistent_rope[dtype1-False] ____
+2026-11-30T04:57:00.3681324Z 
+2026-11-30T04:57:00.3681573Z tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_checkpoint_roundtrip_init2')
+2026-11-30T04:57:00.3682015Z yarn = False, dtype = torch.bfloat16
+2026-11-30T04:57:00.3682190Z 
+2026-11-30T04:57:00.3682327Z     @pytest.mark.parametrize('yarn', [False, True])
+2026-11-30T04:57:00.3682737Z     @pytest.mark.parametrize('dtype', [torch.float32, torch.bfloat16])
+2026-11-30T04:57:00.3683273Z     def test_checkpoint_roundtrip_initializes_nonpersistent_rope(tmp_path, yarn, dtype):
+2026-11-30T04:57:00.3683890Z         original = make_model(yarn)
+2026-11-30T04:57:00.3684208Z         original.save_pretrained(tmp_path)
+2026-11-30T04:57:00.3684707Z         loaded = MiniMindForCausalLM.from_pretrained(tmp_path, dtype=dtype, local_files_only=True).eval()
+2026-11-30T04:57:00.3685301Z         cosine, sine = precompute_freqs_cis(dim=loaded.config.head_dim,
+2026-11-30T04:57:00.3685727Z                                           end=loaded.config.max_position_embeddings,
+2026-11-30T04:57:00.3686122Z                                           rope_base=loaded.config.rope_theta,
+2026-11-30T04:57:00.3686508Z                                           rope_scaling=loaded.config.rope_scaling)
+2026-11-30T04:57:00.3687060Z >       torch.testing.assert_close(loaded.model.freqs_cos, cosine.to(loaded.model.freqs_cos), rtol=0, atol=0)
+2026-11-30T04:57:00.3687733Z E       AssertionError: Tensor-likes are not equal!
+2026-11-30T04:57:00.3688025Z E       
+2026-11-30T04:57:00.3688236Z E       Mismatched elements: 1024 / 1024 (100.0%)
+2026-11-30T04:57:00.3688576Z E       Greatest absolute difference: nan at index (86, 0)
+2026-11-30T04:57:00.3688942Z E       Greatest relative difference: nan at index (86, 0)
+2026-11-30T04:57:00.3689162Z 
+2026-11-30T04:57:00.3689325Z tests/test_rope_initialization.py:30: AssertionError
+2026-11-30T04:57:00.3689743Z ----------------------------- Captured stderr call -----------------------------
+2026-11-30T04:57:00.3690023Z 
+2026-11-30T04:57:00.3690158Z Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+2026-11-30T04:57:00.3690631Z Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 1013.36it/s]
+2026-11-30T04:57:00.3690895Z 
+2026-11-30T04:57:00.3691025Z Loading weights:   0%|          | 0/24 [00:00<?, ?it/s]
+2026-11-30T04:57:00.3691446Z Loading weights: 100%|██████████| 24/24 [00:00<00:00, 4504.56it/s]
+2026-11-30T04:57:00.3691935Z ____ test_checkpoint_roundtrip_initializes_nonpersistent_rope[dtype1-True] _____
+2026-11-30T04:57:00.3692257Z 
+2026-11-30T04:57:00.3692505Z tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_checkpoint_roundtrip_init3')
+2026-11-30T04:57:00.3692951Z yarn = True, dtype = torch.bfloat16
+2026-11-30T04:57:00.3693129Z 
+2026-11-30T04:57:00.3693258Z     @pytest.mark.parametrize('yarn', [False, True])
+2026-11-30T04:57:00.3693662Z     @pytest.mark.parametrize('dtype', [torch.float32, torch.bfloat16])
+2026-11-30T04:57:00.3694397Z     def test_checkpoint_roundtrip_initializes_nonpersistent_rope(tmp_path, yarn, dtype):
+2026-11-30T04:57:00.3694842Z         original = make_model(yarn)
+2026-11-30T04:57:00.3695109Z         original.save_pretrained(tmp_path)
+2026-11-30T04:57:00.3695596Z         loaded = MiniMindForCausalLM.from_pretrained(tmp_path, dtype=dtype, local_files_only=True).eval()
+2026-11-30T04:57:00.3696166Z         cosine, sine = precompute_freqs_cis(dim=loaded.config.head_dim,
+2026-11-30T04:57:00.3696716Z                                           end=loaded.config.max_position_embeddings,
+2026-11-30T04:57:00.3697114Z                                           rope_base=loaded.config.rope_theta,
+2026-11-30T04:57:00.3697497Z                                           rope_scaling=loaded.config.rope_scaling)
+2026-11-30T04:57:00.3698048Z >       torch.testing.assert_close(loaded.model.freqs_cos, cosine.to(loaded.model.freqs_cos), rtol=0, atol=0)
+2026-11-30T04:57:00.3698591Z E       AssertionError: Tensor-likes are not equal!
+2026-11-30T04:57:00.3698877Z E       
+2026-11-30T04:57:00.3699088Z E       Mismatched elements: 32766 / 32768 (100.0%)
+2026-11-30T04:57:00.3699463Z E       Greatest absolute difference: 456561466015744.0 at index (2048, 4)
+2026-11-30T04:57:00.3699906Z E       Greatest relative difference: 556748121309184.0 at index (2049, 0)
+2026-11-30T04:57:00.3700177Z 
+2026-11-30T04:57:00.3700313Z tests/test_rope_initialization.py:30: AssertionError
+2026-11-30T04:57:00.3700723Z ----------------------------- Captured stderr call -----------------------------
+2026-11-30T04:57:00.3701000Z 
+2026-11-30T04:57:00.3701141Z Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+2026-11-30T04:57:00.3701603Z Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 999.83it/s]
+2026-11-30T04:57:00.3701856Z 
+2026-11-30T04:57:00.3701982Z Loading weights:   0%|          | 0/24 [00:00<?, ?it/s]
+2026-11-30T04:57:00.3702397Z Loading weights: 100%|██████████| 24/24 [00:00<00:00, 4891.55it/s]
+2026-11-30T04:57:00.3702852Z ______ test_loading_one_persistent_buffer_preserves_its_checkpoint_value _______
+2026-11-30T04:57:00.3703164Z 
+2026-11-30T04:57:00.3703400Z tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_loading_one_persistent_bu0')
+2026-11-30T04:57:00.3703935Z 
+2026-11-30T04:57:00.3704169Z     def test_loading_one_persistent_buffer_preserves_its_checkpoint_value(tmp_path):
+2026-11-30T04:57:00.3704674Z         model = PersistentCosineMiniMind(make_model().config).eval()
+2026-11-30T04:57:00.3705191Z         model.model.freqs_cos.mul_(0.5)
+2026-11-30T04:57:00.3705468Z         model.save_pretrained(tmp_path)
+2026-11-30T04:57:00.3705918Z         loaded = PersistentCosineMiniMind.from_pretrained(tmp_path, local_files_only=True).eval()
+2026-11-30T04:57:00.3706560Z         torch.testing.assert_close(loaded.model.freqs_cos, model.model.freqs_cos, rtol=0, atol=0)
+2026-11-30T04:57:00.3707187Z >       torch.testing.assert_close(loaded.model.freqs_sin, model.model.freqs_sin, rtol=0, atol=0)
+2026-11-30T04:57:00.3707668Z E       AssertionError: Tensor-likes are not equal!
+2026-11-30T04:57:00.3707959Z E       
+2026-11-30T04:57:00.3708168Z E       Mismatched elements: 392 / 1024 (38.3%)
+2026-11-30T04:57:00.3708513Z E       Greatest absolute difference: nan at index (0, 1)
+2026-11-30T04:57:00.3708866Z E       Greatest relative difference: nan at index (0, 1)
+2026-11-30T04:57:00.3709086Z 
+2026-11-30T04:57:00.3709227Z tests/test_rope_initialization.py:75: AssertionError
+2026-11-30T04:57:00.3709631Z ----------------------------- Captured stderr call -----------------------------
+2026-11-30T04:57:00.3709925Z 
+2026-11-30T04:57:00.3710061Z Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+2026-11-30T04:57:00.3710519Z Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 971.13it/s]
+2026-11-30T04:57:00.3710785Z 
+2026-11-30T04:57:00.3710908Z Loading weights:   0%|          | 0/25 [00:00<?, ?it/s]
+2026-11-30T04:57:00.3711331Z Loading weights: 100%|██████████| 25/25 [00:00<00:00, 4667.18it/s]
+2026-11-30T04:57:00.3711710Z =============================== warnings summary ===============================
+2026-11-30T04:57:00.3712361Z tests/test_rope_initialization.py::test_checkpoint_roundtrip_initializes_nonpersistent_rope[dtype0-False]
+2026-11-30T04:57:00.3713094Z tests/test_rope_initialization.py::test_checkpoint_roundtrip_initializes_nonpersistent_rope[dtype0-True]
+2026-11-30T04:57:00.3714045Z tests/test_rope_initialization.py::test_checkpoint_roundtrip_initializes_nonpersistent_rope[dtype1-False]
+2026-11-30T04:57:00.3714949Z tests/test_rope_initialization.py::test_checkpoint_roundtrip_initializes_nonpersistent_rope[dtype1-True]
+2026-11-30T04:57:00.3715644Z tests/test_rope_initialization.py::test_load_state_dict_and_forward_preserve_user_replaced_buffers
+2026-11-30T04:57:00.3716304Z tests/test_rope_initialization.py::test_loading_one_persistent_buffer_preserves_its_checkpoint_value
+2026-11-30T04:57:00.3717605Z   /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/transformers/configuration_utils.py:723: FutureWarning: `rope_scaling` is deprecated and will be removed in a future version. Set `rope_parameters` instead, with `rope_type` and `rope_theta` included.
+2026-11-30T04:57:00.3718680Z     warnings.warn(
+2026-11-30T04:57:00.3718809Z 
+2026-11-30T04:57:00.3719024Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2026-11-30T04:57:00.3719566Z =========================== short test summary info ============================
+2026-11-30T04:57:00.3720346Z FAILED tests/test_rope_initialization.py::test_checkpoint_roundtrip_initializes_nonpersistent_rope[dtype0-False] - AssertionError: Tensor-likes are not equal!
+2026-11-30T04:57:00.3720961Z 
+2026-11-30T04:57:00.3721062Z Mismatched elements: 1024 / 1024 (100.0%)
+2026-11-30T04:57:00.3721369Z Greatest absolute difference: nan at index (15, 5)
+2026-11-30T04:57:00.3721700Z Greatest relative difference: nan at index (15, 5)
+2026-11-30T04:57:00.3722417Z FAILED tests/test_rope_initialization.py::test_checkpoint_roundtrip_initializes_nonpersistent_rope[dtype0-True] - AssertionError: Tensor-likes are not equal!
+2026-11-30T04:57:00.3725194Z 
+2026-11-30T04:57:00.3725390Z Mismatched elements: 32768 / 32768 (100.0%)
+2026-11-30T04:57:00.3726009Z Greatest absolute difference: 1.8378205719217635e+37 at index (45, 7)
+2026-11-30T04:57:00.3726746Z Greatest relative difference: 1.5420527395247051e+38 at index (58, 4)
+2026-11-30T04:57:00.3728071Z FAILED tests/test_rope_initialization.py::test_checkpoint_roundtrip_initializes_nonpersistent_rope[dtype1-False] - AssertionError: Tensor-likes are not equal!
+2026-11-30T04:57:00.3728942Z 
+2026-11-30T04:57:00.3729051Z Mismatched elements: 1024 / 1024 (100.0%)
+2026-11-30T04:57:00.3729381Z Greatest absolute difference: nan at index (86, 0)
+2026-11-30T04:57:00.3729727Z Greatest relative difference: nan at index (86, 0)
+2026-11-30T04:57:00.3730458Z FAILED tests/test_rope_initialization.py::test_checkpoint_roundtrip_initializes_nonpersistent_rope[dtype1-True] - AssertionError: Tensor-likes are not equal!
+2026-11-30T04:57:00.3731058Z 
+2026-11-30T04:57:00.3731164Z Mismatched elements: 32766 / 32768 (100.0%)
+2026-11-30T04:57:00.3731525Z Greatest absolute difference: 456561466015744.0 at index (2048, 4)
+2026-11-30T04:57:00.3731946Z Greatest relative difference: 556748121309184.0 at index (2049, 0)
+2026-11-30T04:57:00.3732679Z FAILED tests/test_rope_initialization.py::test_loading_one_persistent_buffer_preserves_its_checkpoint_value - AssertionError: Tensor-likes are not equal!
+2026-11-30T04:57:00.3733253Z 
+2026-11-30T04:57:00.3733360Z Mismatched elements: 392 / 1024 (38.3%)
+2026-11-30T04:57:00.3733664Z Greatest absolute difference: nan at index (0, 1)
+2026-11-30T04:57:00.3734281Z Greatest relative difference: nan at index (0, 1)
+2026-11-30T04:57:00.3734597Z 5 failed, 1 passed, 6 warnings in 4.22s
+2026-11-30T04:57:00.4330628Z ##[group]Run python -m pytest -q tests/test_rope_initialization.py | tee after.log
+2026-11-30T04:57:00.4331249Z [36;1mpython -m pytest -q tests/test_rope_initialization.py | tee after.log[0m
+2026-11-30T04:57:00.4365910Z shell: /usr/bin/bash -e {0}
+2026-11-30T04:57:00.4366167Z env:
+2026-11-30T04:57:00.4366351Z   HF_HUB_OFFLINE: 1
+2026-11-30T04:57:00.4366556Z   OMP_NUM_THREADS: 1
+2026-11-30T04:57:00.4366758Z   MKL_NUM_THREADS: 1
+2026-11-30T04:57:00.4366971Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T04:57:00.4367211Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T04:57:00.4367520Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:57:00.4367964Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T04:57:00.4368417Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:57:00.4368807Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:57:00.4369260Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:57:00.4369648Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T04:57:00.4369968Z ##[endgroup]
+2026-11-30T04:57:05.3491404Z ......                                                                   [100%]
+2026-11-30T04:57:05.3492389Z =============================== warnings summary ===============================
+2026-11-30T04:57:05.3493933Z tests/test_rope_initialization.py::test_checkpoint_roundtrip_initializes_nonpersistent_rope[dtype0-False]
+2026-11-30T04:57:05.3495602Z tests/test_rope_initialization.py::test_checkpoint_roundtrip_initializes_nonpersistent_rope[dtype0-True]
+2026-11-30T04:57:05.3496861Z tests/test_rope_initialization.py::test_checkpoint_roundtrip_initializes_nonpersistent_rope[dtype1-False]
+2026-11-30T04:57:05.3497927Z tests/test_rope_initialization.py::test_checkpoint_roundtrip_initializes_nonpersistent_rope[dtype1-True]
+2026-11-30T04:57:05.3498806Z tests/test_rope_initialization.py::test_load_state_dict_and_forward_preserve_user_replaced_buffers
+2026-11-30T04:57:05.3499652Z tests/test_rope_initialization.py::test_loading_one_persistent_buffer_preserves_its_checkpoint_value
+2026-11-30T04:57:05.3501255Z   /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/transformers/configuration_utils.py:723: FutureWarning: `rope_scaling` is deprecated and will be removed in a future version. Set `rope_parameters` instead, with `rope_type` and `rope_theta` included.
+2026-11-30T04:57:05.3502620Z     warnings.warn(
+2026-11-30T04:57:05.3502781Z 
+2026-11-30T04:57:05.3503044Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2026-11-30T04:57:05.3503530Z 6 passed, 6 warnings in 4.17s
+2026-11-30T04:57:05.9326284Z ##[group]Run cpu=$(python -c 'import os; print(min(os.sched_getaffinity(0)))')
+2026-11-30T04:57:05.9327029Z [36;1mcpu=$(python -c 'import os; print(min(os.sched_getaffinity(0)))')[0m
+2026-11-30T04:57:05.9327815Z [36;1mpython _validation_tools/.github/validation/rope-loading/verify_minimind_rope_loading.py --root . --output roundtrip.json --cpu "$cpu"[0m
+2026-11-30T04:57:05.9329024Z [36;1mpython -c "import json; x=json.load(open('roundtrip.json')); assert len(x['loads'])==8 and all(r['cos_before_correct'] and r['sin_before_correct'] and r['logits_bitwise_equal'] and r['logits_finite'] for r in x['loads'])"[0m
+2026-11-30T04:57:05.9363307Z shell: /usr/bin/bash -e {0}
+2026-11-30T04:57:05.9363553Z env:
+2026-11-30T04:57:05.9363954Z   HF_HUB_OFFLINE: 1
+2026-11-30T04:57:05.9364199Z   OMP_NUM_THREADS: 1
+2026-11-30T04:57:05.9364411Z   MKL_NUM_THREADS: 1
+2026-11-30T04:57:05.9364619Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T04:57:05.9364861Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T04:57:05.9365217Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:57:05.9365667Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T04:57:05.9366084Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:57:05.9366462Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:57:05.9366854Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:57:05.9367240Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T04:57:05.9367562Z ##[endgroup]
+2026-11-30T04:57:09.6541221Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/transformers/configuration_utils.py:723: FutureWarning: `rope_scaling` is deprecated and will be removed in a future version. Set `rope_parameters` instead, with `rope_type` and `rope_theta` included.
+2026-11-30T04:57:09.6542964Z   warnings.warn(
+2026-11-30T04:57:09.6662289Z 
+2026-11-30T04:57:09.6678645Z Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+2026-11-30T04:57:09.6679469Z Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 655.87it/s]
+2026-11-30T04:57:09.7484193Z 
+2026-11-30T04:57:09.7495577Z Loading weights:   0%|          | 0/24 [00:00<?, ?it/s]
+2026-11-30T04:57:09.7496379Z Loading weights: 100%|██████████| 24/24 [00:00<00:00, 22384.54it/s]
+2026-11-30T04:57:09.7540200Z {"iteration": 0, "first_cos_before_forward": 1.0, "cos_before_correct": true, "sin_before_correct": true, "cos_after_correct": true, "sin_after_correct": true, "logits_bitwise_equal": true, "logits_max_difference": 0.0, "logits_finite": true}
+2026-11-30T04:57:09.7662322Z 
+2026-11-30T04:57:09.7673648Z Loading weights:   0%|          | 0/24 [00:00<?, ?it/s]
+2026-11-30T04:57:09.7674915Z Loading weights: 100%|██████████| 24/24 [00:00<00:00, 22982.49it/s]
+2026-11-30T04:57:09.7713119Z {"iteration": 1, "first_cos_before_forward": 1.0, "cos_before_correct": true, "sin_before_correct": true, "cos_after_correct": true, "sin_after_correct": true, "logits_bitwise_equal": true, "logits_max_difference": 0.0, "logits_finite": true}
+2026-11-30T04:57:09.7824970Z 
+2026-11-30T04:57:09.7836257Z Loading weights:   0%|          | 0/24 [00:00<?, ?it/s]
+2026-11-30T04:57:09.7837319Z Loading weights: 100%|██████████| 24/24 [00:00<00:00, 23045.63it/s]
+2026-11-30T04:57:09.7875901Z {"iteration": 2, "first_cos_before_forward": 1.0, "cos_before_correct": true, "sin_before_correct": true, "cos_after_correct": true, "sin_after_correct": true, "logits_bitwise_equal": true, "logits_max_difference": 0.0, "logits_finite": true}
+2026-11-30T04:57:09.9214036Z 
+2026-11-30T04:57:09.9225316Z Loading weights:   0%|          | 0/24 [00:00<?, ?it/s]
+2026-11-30T04:57:09.9226560Z Loading weights: 100%|██████████| 24/24 [00:00<00:00, 22820.97it/s]
+2026-11-30T04:57:09.9267698Z {"iteration": 3, "first_cos_before_forward": 1.0, "cos_before_correct": true, "sin_before_correct": true, "cos_after_correct": true, "sin_after_correct": true, "logits_bitwise_equal": true, "logits_max_difference": 0.0, "logits_finite": true}
+2026-11-30T04:57:09.9372054Z 
+2026-11-30T04:57:09.9388443Z Loading weights:   0%|          | 0/24 [00:00<?, ?it/s]
+2026-11-30T04:57:09.9389848Z Loading weights: 100%|██████████| 24/24 [00:00<00:00, 15051.33it/s]
+2026-11-30T04:57:09.9427864Z {"iteration": 4, "first_cos_before_forward": 1.0, "cos_before_correct": true, "sin_before_correct": true, "cos_after_correct": true, "sin_after_correct": true, "logits_bitwise_equal": true, "logits_max_difference": 0.0, "logits_finite": true}
+2026-11-30T04:57:09.9534264Z 
+2026-11-30T04:57:09.9544912Z Loading weights:   0%|          | 0/24 [00:00<?, ?it/s]
+2026-11-30T04:57:09.9545685Z Loading weights: 100%|██████████| 24/24 [00:00<00:00, 25620.59it/s]
+2026-11-30T04:57:09.9584213Z {"iteration": 5, "first_cos_before_forward": 1.0, "cos_before_correct": true, "sin_before_correct": true, "cos_after_correct": true, "sin_after_correct": true, "logits_bitwise_equal": true, "logits_max_difference": 0.0, "logits_finite": true}
+2026-11-30T04:57:09.9683663Z 
+2026-11-30T04:57:09.9699436Z Loading weights:   0%|          | 0/24 [00:00<?, ?it/s]
+2026-11-30T04:57:09.9700172Z Loading weights: 100%|██████████| 24/24 [00:00<00:00, 16168.21it/s]
+2026-11-30T04:57:09.9739307Z {"iteration": 6, "first_cos_before_forward": 1.0, "cos_before_correct": true, "sin_before_correct": true, "cos_after_correct": true, "sin_after_correct": true, "logits_bitwise_equal": true, "logits_max_difference": 0.0, "logits_finite": true}
+2026-11-30T04:57:09.9844195Z 
+2026-11-30T04:57:09.9854440Z Loading weights:   0%|          | 0/24 [00:00<?, ?it/s]
+2026-11-30T04:57:09.9855382Z Loading weights: 100%|██████████| 24/24 [00:00<00:00, 26504.29it/s]
+2026-11-30T04:57:09.9893256Z {"iteration": 7, "first_cos_before_forward": 1.0, "cos_before_correct": true, "sin_before_correct": true, "cos_after_correct": true, "sin_after_correct": true, "logits_bitwise_equal": true, "logits_max_difference": 0.0, "logits_finite": true}
+2026-11-30T04:57:10.6159690Z ##[group]Run test "$(git rev-parse HEAD)" = 0520868f8649cd8f31c046788b0559c9c3bb5238
+2026-11-30T04:57:10.6160302Z [36;1mtest "$(git rev-parse HEAD)" = 0520868f8649cd8f31c046788b0559c9c3bb5238[0m
+2026-11-30T04:57:10.6160732Z [36;1mgit diff --exit-code[0m
+2026-11-30T04:57:10.6160984Z [36;1mgit diff HEAD^ --check[0m
+2026-11-30T04:57:10.6161420Z [36;1mpython -m compileall -q model/model_minimind.py tests/test_rope_initialization.py[0m
+2026-11-30T04:57:10.6161883Z [36;1mpython -m pip freeze[0m
+2026-11-30T04:57:10.6194526Z shell: /usr/bin/bash -e {0}
+2026-11-30T04:57:10.6194777Z env:
+2026-11-30T04:57:10.6194964Z   HF_HUB_OFFLINE: 1
+2026-11-30T04:57:10.6195171Z   OMP_NUM_THREADS: 1
+2026-11-30T04:57:10.6195388Z   MKL_NUM_THREADS: 1
+2026-11-30T04:57:10.6195597Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T04:57:10.6195851Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T04:57:10.6196163Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:57:10.6196654Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T04:57:10.6197091Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:57:10.6197502Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:57:10.6197909Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:57:10.6198311Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T04:57:10.6198630Z ##[endgroup]
+2026-11-30T04:57:10.8978607Z annotated-doc==0.0.7
+2026-11-30T04:57:10.8979082Z annotated-types==0.8.0
+2026-11-30T04:57:10.8979442Z anyio==4.16.0
+2026-11-30T04:57:10.8979677Z click==8.5.1
+2026-11-30T04:57:10.8979926Z filelock==4.2.4
+2026-11-30T04:57:10.8980155Z fsspec==2026.9.0
+2026-11-30T04:57:10.8980388Z h11==0.16.0
+2026-11-30T04:57:10.8980606Z hf-xet==1.8.0
+2026-11-30T04:57:10.8980835Z httpcore2==2.16.2
+2026-11-30T04:57:10.8981065Z httpx2==2.16.2
+2026-11-30T04:57:10.8981300Z huggingface_hub==2.5.0
+2026-11-30T04:57:10.8981556Z idna==3.20
+2026-11-30T04:57:10.8981800Z iniconfig==2.3.1
+2026-11-30T04:57:10.8982033Z Jinja2==3.1.6
+2026-11-30T04:57:10.8982265Z markdown-it-py==4.3.0
+2026-11-30T04:57:10.8982522Z MarkupSafe==3.0.3
+2026-11-30T04:57:10.8982758Z mdurl==0.1.2
+2026-11-30T04:57:10.8983262Z mpmath==1.3.0
+2026-11-30T04:57:10.8983493Z networkx==3.7
+2026-11-30T04:57:10.8983948Z numpy==1.26.4
+2026-11-30T04:57:10.8984269Z packaging==26.4
+2026-11-30T04:57:10.8984497Z pluggy==1.7.0
+2026-11-30T04:57:10.8984719Z pydantic==2.14.4
+2026-11-30T04:57:10.8984957Z pydantic_core==2.50.5
+2026-11-30T04:57:10.8985203Z Pygments==2.21.0
+2026-11-30T04:57:10.8985433Z pytest==9.2.0
+2026-11-30T04:57:10.8985650Z PyYAML==6.0.4
+2026-11-30T04:57:10.8985864Z regex==2026.11.25
+2026-11-30T04:57:10.8986089Z rich==15.0.0
+2026-11-30T04:57:10.8986310Z safetensors==0.8.0
+2026-11-30T04:57:10.8986550Z setuptools==78.1.0
+2026-11-30T04:57:10.8986784Z shellingham==1.5.4
+2026-11-30T04:57:10.8987012Z sympy==1.14.0
+2026-11-30T04:57:10.8987234Z tokenizers==0.23.3
+2026-11-30T04:57:10.8987461Z torch==2.15.0+cpu
+2026-11-30T04:57:10.8987698Z tqdm==4.70.1
+2026-11-30T04:57:10.8987927Z transformers==5.22.2
+2026-11-30T04:57:10.8988178Z truststore==0.10.5
+2026-11-30T04:57:10.8988408Z typer==0.29.3
+2026-11-30T04:57:10.8988653Z typing-inspection==0.4.5
+2026-11-30T04:57:10.8988934Z typing_extensions==4.16.0
+2026-11-30T04:57:10.9287415Z ##[group]Run actions/upload-artifact@v4
+2026-11-30T04:57:10.9287736Z with:
+2026-11-30T04:57:10.9287939Z   name: rope-loading-5.22.2
+2026-11-30T04:57:10.9288217Z   path: before.log
+after.log
+roundtrip.json
+
+2026-11-30T04:57:10.9288511Z   if-no-files-found: warn
+2026-11-30T04:57:10.9288740Z   compression-level: 6
+2026-11-30T04:57:10.9288948Z   overwrite: false
+2026-11-30T04:57:10.9289158Z   include-hidden-files: false
+2026-11-30T04:57:10.9289389Z env:
+2026-11-30T04:57:10.9289565Z   HF_HUB_OFFLINE: 1
+2026-11-30T04:57:10.9289762Z   OMP_NUM_THREADS: 1
+2026-11-30T04:57:10.9289959Z   MKL_NUM_THREADS: 1
+2026-11-30T04:57:10.9290168Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T04:57:10.9290403Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T04:57:10.9290725Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:57:10.9291160Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T04:57:10.9291596Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:57:10.9292003Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:57:10.9292386Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:57:10.9292765Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T04:57:10.9293083Z ##[endgroup]
+2026-11-30T04:57:11.1013094Z (node:2898) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T04:57:11.1014061Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T04:57:11.1086178Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-11-30T04:57:11.1089231Z The least common ancestor is /home/runner/work/minimind/minimind. This will be the root directory of the artifact
+2026-11-30T04:57:11.1090364Z With the provided path, there will be 3 files uploaded
+2026-11-30T04:57:11.1104607Z Artifact name is valid!
+2026-11-30T04:57:11.1105480Z Root directory input is valid!
+2026-11-30T04:57:11.2954862Z Beginning upload of artifact content to blob storage
+2026-11-30T04:57:11.3218088Z (node:2898) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-30T04:57:11.3696288Z Uploaded bytes 2921
+2026-11-30T04:57:11.3893205Z Finished uploading artifact content to blob storage!
+2026-11-30T04:57:11.3895089Z SHA256 digest of uploaded artifact zip is 6f4baae9b9ccf84a908394c4acb75c55adb480f689cc2e152da63b11750f0c05
+2026-11-30T04:57:11.3896694Z Finalizing artifact upload
+2026-11-30T04:57:11.7094281Z Artifact rope-loading-5.22.2.zip successfully finalized. Artifact ID 15347614244
+2026-11-30T04:57:11.7095627Z Artifact rope-loading-5.22.2 has been successfully uploaded! Final size is 2921 bytes. Artifact ID is 15347614244
+2026-11-30T04:57:11.7101853Z Artifact download URL: https://github.com/Afloat16/minimind/actions/runs/46356331153/artifacts/15347614244
+2026-11-30T04:57:11.7299662Z Post job cleanup.
+2026-11-30T04:57:11.8681577Z Post job cleanup.
+2026-11-30T04:57:11.9630485Z [command]/usr/bin/git version
+2026-11-30T04:57:11.9701316Z git version 2.56.1
+2026-11-30T04:57:11.9741502Z Temporarily overriding HOME='/home/runner/work/_temp/cb0266bc-0a71-48f4-943f-eefd244e2ceb' before making global git config changes
+2026-11-30T04:57:11.9742960Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T04:57:11.9748012Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/minimind/minimind/_validation_tools
+2026-11-30T04:57:11.9785723Z Removing SSH command configuration
+2026-11-30T04:57:11.9802303Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T04:57:11.9837462Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T04:57:12.0178503Z Removing HTTP extra header
+2026-11-30T04:57:12.0184467Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T04:57:12.0228339Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T04:57:12.0635198Z Removing includeIf entries pointing to credentials config files
+2026-11-30T04:57:12.0670453Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T04:57:12.0734926Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T04:57:12.1152761Z Post job cleanup.
+2026-11-30T04:57:12.2071954Z [command]/usr/bin/git version
+2026-11-30T04:57:12.2119697Z git version 2.56.1
+2026-11-30T04:57:12.2161061Z Temporarily overriding HOME='/home/runner/work/_temp/b6e06b24-e6b7-4a49-b38f-929a43043318' before making global git config changes
+2026-11-30T04:57:12.2161987Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T04:57:12.2167487Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/minimind/minimind
+2026-11-30T04:57:12.2214544Z Removing SSH command configuration
+2026-11-30T04:57:12.2215466Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T04:57:12.2252867Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T04:57:12.2591768Z Removing HTTP extra header
+2026-11-30T04:57:12.2592737Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T04:57:12.2619058Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T04:57:12.2932250Z Removing includeIf entries pointing to credentials config files
+2026-11-30T04:57:12.2942731Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T04:57:12.2996688Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T04:57:12.3461794Z Cleaning up orphan processes
+2026-11-30T04:57:12.3943536Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

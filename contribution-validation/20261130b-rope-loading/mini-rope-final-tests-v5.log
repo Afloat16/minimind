@@ -1,0 +1,13 @@
+......                                                                   [100%]
+=============================== warnings summary ===============================
+tests/test_rope_initialization.py::test_checkpoint_roundtrip_initializes_nonpersistent_rope[dtype0-False]
+tests/test_rope_initialization.py::test_checkpoint_roundtrip_initializes_nonpersistent_rope[dtype0-True]
+tests/test_rope_initialization.py::test_checkpoint_roundtrip_initializes_nonpersistent_rope[dtype1-False]
+tests/test_rope_initialization.py::test_checkpoint_roundtrip_initializes_nonpersistent_rope[dtype1-True]
+tests/test_rope_initialization.py::test_load_state_dict_and_forward_preserve_user_replaced_buffers
+tests/test_rope_initialization.py::test_loading_one_persistent_buffer_preserves_its_checkpoint_value
+  /workspace/scratch/bca8d20cf45d/st-py/lib/python3.12/site-packages/transformers/configuration_utils.py:723: FutureWarning: `rope_scaling` is deprecated and will be removed in a future version. Set `rope_parameters` instead, with `rope_type` and `rope_theta` included.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+6 passed, 6 warnings in 9.13s

@@ -1,0 +1,1174 @@
+{
+  "repository": "jingyaogong/minimind",
+  "source_sha": "0520868f8649cd8f31c046788b0559c9c3bb5238",
+  "base_sha": "96de8920ad12d888fb5c1c8ab4a42065f4c2ed98",
+  "scope": "Automatic initialization of non-persistent RoPE buffers during checkpoint loading, preserving per-buffer initialization flags. Existing forward guard unchanged. No graph-break or performance claim.",
+  "author_prs_all_states": [
+    {
+      "number": 946,
+      "title": "[fix] train generated turn endings in multi-turn agent rollouts",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/946"
+    },
+    {
+      "number": 945,
+      "title": "[fix] reject inconsistent SGLang rollout probabilities",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/945"
+    },
+    {
+      "number": 944,
+      "title": "[fix] stop PPO updates after the synchronized KL limit",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/944"
+    },
+    {
+      "number": 943,
+      "title": "[fix] apply the PPO critic final normalization once",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/943"
+    },
+    {
+      "number": 942,
+      "title": "[fix] preserve OpenAI text content parts in API prompts",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/942"
+    },
+    {
+      "number": 941,
+      "title": "[fix] serialize tool arguments exactly once in API responses",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/941"
+    },
+    {
+      "number": 940,
+      "title": "[fix] reject incomplete base weights during model export",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/940"
+    },
+    {
+      "number": 939,
+      "title": "[fix] report length-limited API completions accurately",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/939"
+    },
+    {
+      "number": 938,
+      "title": "[fix] bound tool evaluation generation and call rounds",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/938"
+    },
+    {
+      "number": 937,
+      "title": "[fix] apply the web output budget to native generation",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/937"
+    },
+    {
+      "number": 936,
+      "title": "[fix] preserve complete tool history in the web demo",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/936"
+    },
+    {
+      "number": 935,
+      "title": "[fix] defer periodic checkpoints until gradient accumulation completes",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/935"
+    },
+    {
+      "number": 934,
+      "title": "[perf] release DPO reference logits before the policy forward",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/934"
+    },
+    {
+      "number": 933,
+      "title": "[perf] stage native checkpoints on CPU before loading model weights",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/933"
+    },
+    {
+      "number": 932,
+      "title": "[fix] apply the configured autocast to the distillation teacher",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/932"
+    },
+    {
+      "number": 931,
+      "title": "[fix] keep MoE routing regularization independent of distillation alpha",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/931"
+    },
+    {
+      "number": 930,
+      "title": "[fix] decode serialized tool calls in agent training history",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/930"
+    },
+    {
+      "number": 929,
+      "title": "[fix] keep MoE routing probabilities in float32",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/929"
+    },
+    {
+      "number": 928,
+      "title": "[fix] reduce half-precision causal loss in float32",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/928"
+    },
+    {
+      "number": 927,
+      "title": "[perf] enable SDPA for single-token cached decoding",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/927"
+    },
+    {
+      "number": 924,
+      "title": "[fix] honor the timezone selected for current-time tools",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/924"
+    },
+    {
+      "number": 923,
+      "title": "[fix] normalize residual gradient accumulation by its actual length",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/923"
+    },
+    {
+      "number": 922,
+      "title": "[fix] preserve native attention and token configuration in Qwen exports",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/922"
+    },
+    {
+      "number": 921,
+      "title": "[fix] normalize MoE auxiliary load over all routed assignments",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/921"
+    },
+    {
+      "number": 920,
+      "title": "[fix] avoid recursively adding LoRA adapters to adapters",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/920"
+    },
+    {
+      "number": 919,
+      "title": "[fix] accumulate LoRA deltas before rounding merged weights",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/919"
+    },
+    {
+      "number": 918,
+      "title": "[fix] initialize LoRA adapters in their target layer dtype",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/918"
+    },
+    {
+      "number": 917,
+      "title": "[fix] reject LoRA checkpoints missing adapter matrices",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/917"
+    },
+    {
+      "number": 916,
+      "title": "[fix] bound top-k sampling by the model vocabulary size",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/916"
+    },
+    {
+      "number": 915,
+      "title": "[fix] honor stopping criteria in native token generation",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/915"
+    },
+    {
+      "number": 914,
+      "title": "[fix] stop generation on any configured EOS token",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/914"
+    },
+    {
+      "number": 913,
+      "title": "[perf] project only the final token logits during generation",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/913"
+    },
+    {
+      "number": 912,
+      "title": "[fix] ignore sampling temperature for greedy generation",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/912"
+    },
+    {
+      "number": 911,
+      "title": "[fix] keep generated return sequences grouped by prompt",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/911"
+    },
+    {
+      "number": 910,
+      "title": "[fix] retain fp32 precision for DPO sequence log probabilities",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/910"
+    },
+    {
+      "number": 909,
+      "title": "[fix] keep empty supervised distillation batches finite",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/909"
+    },
+    {
+      "number": 908,
+      "title": "[fix] resolve the conversion tokenizer relative to the script",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/908"
+    },
+    {
+      "number": 907,
+      "title": "[fix] accept boolean padding masks in manual attention",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/907"
+    },
+    {
+      "number": 906,
+      "title": "[fix] validate invalid generation requests before inference",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/906"
+    },
+    {
+      "number": 905,
+      "title": "[fix] keep synchronous inference off the API event loop",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/905"
+    }
+  ],
+  "current_fork_branches": [
+    {
+      "name": "fix/agent-history-tool-call-json",
+      "sha": "6093668f948045535d2ccb3b4711de40093b8eec"
+    },
+    {
+      "name": "fix/agent-ignore-thinking-tool-calls-20261123",
+      "sha": "c59fecb4c8082051721424c296430b8cf01208c5"
+    },
+    {
+      "name": "fix/agent-repeated-targets-20261130",
+      "sha": "0091f39da4c1cc1fcc4836a02cb48a5ddb4fb192"
+    },
+    {
+      "name": "fix/agent-scientific-notation-20261130",
+      "sha": "b868aaa723dca32bbe0be36dd3071cd1033e407a"
+    },
+    {
+      "name": "fix/agent-train-turn-endings",
+      "sha": "433cd5a94517a2b657827bbf7b1113340fd8d833"
+    },
+    {
+      "name": "fix/api-inference-event-loop",
+      "sha": "2de4dcb45e5262d9a69e9ad21e884667056b0cb9"
+    },
+    {
+      "name": "fix/api-length-finish",
+      "sha": "df771bfee76f08c5d1e0d264d47c5388205897bb"
+    },
+    {
+      "name": "fix/api-parameter-validation",
+      "sha": "955a15345c48e1439b8469874ba8e2ba55542270"
+    },
+    {
+      "name": "fix/api-text-content-parts",
+      "sha": "c38f380669795044ebc757e11f0257d3599b11bb"
+    },
+    {
+      "name": "fix/api-tool-arguments-json",
+      "sha": "2327805326f7964e61abe66236c98a51374eb9e8"
+    },
+    {
+      "name": "fix/attention-bool-mask",
+      "sha": "767dd65859f06e7ab9534771fae629c53dc3f2b2"
+    },
+    {
+      "name": "fix/causal-loss-fp32-reduction",
+      "sha": "8d4be333c4e418b879b39aa84931a929cceb5e7b"
+    },
+    {
+      "name": "fix/checkpoint-update-boundaries",
+      "sha": "1f3d49a1c2eeedb294e3c0018c5cdc1c5b51f559"
+    },
+    {
+      "name": "fix/consistent-unit-conversion-20261123",
+      "sha": "5f3454944ba35b2342bd6d45ff0eeab92edf5dee"
+    },
+    {
+      "name": "fix/conversion-complete-base",
+      "sha": "79085785a9d00b108f4051613e525c8980b99775"
+    },
+    {
+      "name": "fix/conversion-tokenizer-path",
+      "sha": "991d9f6ffbdb55ad591739282a5a73900b699f18"
+    },
+    {
+      "name": "fix/decode-single-token-sdpa",
+      "sha": "5b10cb055a9e744786b8b635362f310e9144e2d2"
+    },
+    {
+      "name": "fix/distillation-empty-supervision",
+      "sha": "141c830464bd4f6387c94380a01cb2fe920ae0af"
+    },
+    {
+      "name": "fix/distillation-release-teacher-logits-20261123",
+      "sha": "ac587db759c2cc9d794b20c4aef53dcc3d4bd4f5"
+    },
+    {
+      "name": "fix/distillation-router-loss",
+      "sha": "c00eb1bd32c34c41859f1879642dc64746a560a2"
+    },
+    {
+      "name": "fix/distillation-teacher-autocast",
+      "sha": "c39d8802e48dce97cdcd1551f304b33d3c293979"
+    },
+    {
+      "name": "fix/dpo-fp32-log-probs",
+      "sha": "45ff8d48d4613028e32276d3060df001ada9ec44"
+    },
+    {
+      "name": "fix/dpo-release-reference-logits",
+      "sha": "5ed7373aebe40eed74a6e812c835e69fd1e05545"
+    },
+    {
+      "name": "fix/dpo-truncated-preference-pairs-20261130",
+      "sha": "7ae650ce668dcacdb0f77f19dfe7ec6a4594431c"
+    },
+    {
+      "name": "fix/generation-batch-order",
+      "sha": "b5cf2e08c95ae3aa28b664d1a7faa78e56bbf838"
+    },
+    {
+      "name": "fix/generation-greedy-temperature",
+      "sha": "5f69faf966c964ce549b54e4525c3640e694cba2"
+    },
+    {
+      "name": "fix/generation-last-logits",
+      "sha": "32a8129292c649a886fce4d0976f1b9d3fda4f96"
+    },
+    {
+      "name": "fix/generation-multiple-eos",
+      "sha": "2be3b366aa842a751bd7a1cf8e2f974c6babfbff"
+    },
+    {
+      "name": "fix/generation-stopping-criteria",
+      "sha": "93092e5d87b3b09d0fd3944d5bc217fbaf60ffe0"
+    },
+    {
+      "name": "fix/generation-top-k-vocab",
+      "sha": "9038577dd5b7f3cf6e850f9de116c359df16f7da"
+    },
+    {
+      "name": "fix/load-checkpoint-on-cpu",
+      "sha": "afc2a224cbb689929c530ed21ebbb0edf9527a7a"
+    },
+    {
+      "name": "fix/lora-checkpoint-required-weights",
+      "sha": "690228a4b60ef9847b6fa0b7aac0adb30fd7ce50"
+    },
+    {
+      "name": "fix/lora-match-layer-dtype",
+      "sha": "e68970bc62a06bc359b03ac1895c3f1cdb184940"
+    },
+    {
+      "name": "fix/lora-merge-fp32",
+      "sha": "5240cc8133081c0a140c43f1b22a63133ed15d7e"
+    },
+    {
+      "name": "fix/lora-stable-injection",
+      "sha": "d7491ef7f4e277820a54d2edcfc76750a63d7400"
+    },
+    {
+      "name": "fix/mask-moe-router-aux-padding-20261124",
+      "sha": "5d2abd5a58e6ccf460c536691883806f225ecd78"
+    },
+    {
+      "name": "fix/moe-aux-topk-normalization",
+      "sha": "27dd0fec9271c64cd8f5b809659277f4477e98a9"
+    },
+    {
+      "name": "fix/moe-router-softmax-fp32",
+      "sha": "b3e2564b66187bc1b7c048451a0a0c57b5f688d6"
+    },
+    {
+      "name": "fix/ppo-preserve-prompt-tail-20261124",
+      "sha": "6515654a54d40bc26aeaedc7f9d271ed98c029c1"
+    },
+    {
+      "name": "fix/ppo-single-critic-norm",
+      "sha": "5240635fce0f0653ee4e2f8711857c90835a6b83"
+    },
+    {
+      "name": "fix/ppo-stop-at-kl-limit",
+      "sha": "0fc3dcce93f421e409606ff570cad242d4c466df"
+    },
+    {
+      "name": "fix/preserve-yarn-config-20261128",
+      "sha": "0988193896f170909d1f7580b4a25fe11a484440"
+    },
+    {
+      "name": "fix/qwen-export-config",
+      "sha": "23c7efa1ea9f1aa6fbf1d8a2270a9e7c690a09cd"
+    },
+    {
+      "name": "fix/repetition-mask-padding-20261127",
+      "sha": "2ec9246b32f97fd26a003b5938e9aa58ae15d0ff"
+    },
+    {
+      "name": "fix/residual-accumulation-scale",
+      "sha": "4fdb0609a5098d17cf3539d8454115058940fe75"
+    },
+    {
+      "name": "fix/sglang-rollout-integrity",
+      "sha": "b18b55af63d5e63bccc711cbca72a2e0dcbc06bf"
+    },
+    {
+      "name": "fix/stop-abandoned-stream-generation-20261123",
+      "sha": "e6973168b07bf2131c47e5eb83fcfcb36ad3edfd"
+    },
+    {
+      "name": "fix/tool-eval-budget",
+      "sha": "3fcad5be245721b76254f2efcab8edd4a2ee0afc"
+    },
+    {
+      "name": "fix/tool-requested-timezone",
+      "sha": "96d91603301c285d8b26263fd05fa1642ca610b2"
+    },
+    {
+      "name": "fix/web-generation-budget",
+      "sha": "c7f395c5e71b77b035641c66cc76b1f01b9a25c6"
+    },
+    {
+      "name": "fix/web-stream-generation-errors-20261124",
+      "sha": "6b7d6a003534f3f8047bd478ad396c08641f2f80"
+    },
+    {
+      "name": "fix/web-tool-history",
+      "sha": "6f5f3cec12152391737a2ba7a2fb52e5de5f255c"
+    },
+    {
+      "name": "master",
+      "sha": "2de2308d71750b44d56fd28cd8756239eee18957"
+    },
+    {
+      "name": "perf/amortize-native-kv-cache-growth-20261130b",
+      "sha": "26af01174bd73dda0bc7f46bd5fcc1bd97bbe97c"
+    },
+    {
+      "name": "perf/loss-only-supervised-projection-20261124",
+      "sha": "c1b5380bc35e822601718ae8b64ab1bada4d9779"
+    },
+    {
+      "name": "perf/reuse-rollout-token-logprobs-20261130b",
+      "sha": "c4e209b0461b2375debff92c5762b889257f80a9"
+    },
+    {
+      "name": "perf/rl-policy-logits-lifetime-20261130",
+      "sha": "cbd360cb6cb7b18bcf1a4ef871419cbc94bb3634"
+    },
+    {
+      "name": "perf/skip-moe-autograd-work-in-rollouts-20261130b",
+      "sha": "9f37d09a7373d5bb8a3ca4284959f11f85f1879c"
+    },
+    {
+      "name": "validation/20261130-agent-repeated",
+      "sha": "2201fe062e6149c5654b0966a64867380700dd92"
+    },
+    {
+      "name": "validation/20261130-agent-scientific",
+      "sha": "2edd42a1fe4e40bd1f6a50cffe0a0ef5e75baa93"
+    },
+    {
+      "name": "validation/20261130-dpo-truncation",
+      "sha": "b239f10e01754568fde3e90cd67deb94d62f591d"
+    },
+    {
+      "name": "validation/20261130-rl-logits",
+      "sha": "9c01d16b5702b52bec8368f01fdfba3cc79c6f1a"
+    },
+    {
+      "name": "validation/20261130b-kv-cache-growth",
+      "sha": "c519f8078a3a09ceb9ce9d4514ad169851c9d653"
+    },
+    {
+      "name": "validation/20261130b-moe-inference",
+      "sha": "e4bbb543e9c8c18e6145eeecfdbf78674ed29941"
+    },
+    {
+      "name": "validation/20261130b-rollout-logprobs",
+      "sha": "e96e40c07867a60352415f4cf32313ab405bf499"
+    },
+    {
+      "name": "verification/kv-cache-growth-20261130b",
+      "sha": "9cd645d4772c86e59201517fb0f3ae7f8eafddcb"
+    },
+    {
+      "name": "verification/minimind-20261120",
+      "sha": "a2a30a7a57fd52c62138690612b6405d137eb82d"
+    },
+    {
+      "name": "verification/moe-inference-20261130b",
+      "sha": "96153143c3d634818d05d4661c6217f72f10f0a8"
+    },
+    {
+      "name": "verification/rollout-logprobs-20261130b",
+      "sha": "3bc11da7f83d9c607e8aebe28dbf37f74da1d8e5"
+    }
+  ],
+  "searches": [
+    {
+      "query": "non-persistent",
+      "data": {
+        "total_count": 0,
+        "incomplete_results": false,
+        "items": [],
+        "search_type": "lexical"
+      }
+    },
+    {
+      "query": "init_weights",
+      "data": {
+        "total_count": 0,
+        "incomplete_results": false,
+        "items": [],
+        "search_type": "lexical"
+      }
+    },
+    {
+      "query": "NaN",
+      "data": {
+        "total_count": 8,
+        "incomplete_results": false,
+        "items": [
+          {
+            "url": "https://api.github.com/repos/jingyaogong/minimind/issues/888",
+            "repository_url": "https://api.github.com/repos/jingyaogong/minimind",
+            "labels_url": "https://api.github.com/repos/jingyaogong/minimind/issues/888/labels{/name}",
+            "comments_url": "https://api.github.com/repos/jingyaogong/minimind/issues/888/comments",
+            "events_url": "https://api.github.com/repos/jingyaogong/minimind/issues/888/events",
+            "html_url": "https://github.com/jingyaogong/minimind/pull/888",
+            "id": 5869443094,
+            "node_id": "PR_kwDOMbt5gM8AAAABIqLPbA",
+            "number": 888,
+            "title": "[fix] SFTDataset: keep assistant span when long prompt is truncated",
+            "user": {
+              "login": "uphome",
+              "id": 105217852,
+              "node_id": "U_kgDOBkV_PA",
+              "avatar_url": "https://avatars.githubusercontent.com/u/105217852?v=4",
+              "gravatar_id": "",
+              "url": "https://api.github.com/users/uphome",
+              "html_url": "https://github.com/uphome",
+              "followers_url": "https://api.github.com/users/uphome/followers",
+              "following_url": "https://api.github.com/users/uphome/following{/other_user}",
+              "gists_url": "https://api.github.com/users/uphome/gists{/gist_id}",
+              "starred_url": "https://api.github.com/users/uphome/starred{/owner}{/repo}",
+              "subscriptions_url": "https://api.github.com/users/uphome/subscriptions",
+              "organizations_url": "https://api.github.com/users/uphome/orgs",
+              "repos_url": "https://api.github.com/users/uphome/repos",
+              "events_url": "https://api.github.com/users/uphome/events{/privacy}",
+              "received_events_url": "https://api.github.com/users/uphome/received_events",
+              "type": "User",
+              "user_view_type": "public",
+              "site_admin": false
+            },
+            "labels": [],
+            "state": "open",
+            "locked": false,
+            "assignees": [],
+            "milestone": null,
+            "comments": 0,
+            "created_at": "2026-10-15T15:55:16Z",
+            "updated_at": "2026-10-15T15:55:16Z",
+            "closed_at": null,
+            "assignee": null,
+            "author_association": "CONTRIBUTOR",
+            "issue_field_values": [],
+            "type": null,
+            "active_lock_reason": null,
+            "draft": false,
+            "pull_request": {
+              "url": "https://api.github.com/repos/jingyaogong/minimind/pulls/888",
+              "html_url": "https://github.com/jingyaogong/minimind/pull/888",
+              "diff_url": "https://github.com/jingyaogong/minimind/pull/888.diff",
+              "patch_url": "https://github.com/jingyaogong/minimind/pull/888.patch",
+              "merged_at": null
+            },
+            "body": "### 问题\n\nFixes #887\n\n`SFTDataset` 渲染完整对话后从**右侧**硬截断（`input_ids[:max_length]`）：当 \"system+tools+user\" 前缀超过 `max_seq_len` 时，首个 `<|im_start|>assistant\\n` 标记被切掉/切残，`generate_labels` 搜不到 assistant 段，该样本 labels 全 `-100`——仍做完整前向/反向但不提供监督信号，且不报错、不影响 loss 曲线。\n\n以 `dataset/sft_t2t_mini.jsonl` + `max_seq_len=340`（蒸馏默认配置）**全量实测：17,821/905,718 = 1.97% 的样本标签全空**，其中 17,073 条是 tool-use 样本（占全部 tool 样本的 20.1%），详见 issue。\n\n### 修复\n\n仅当**首个 assistant 标记会被截掉/切残**时，左移截断窗口优先保留回复段；其余样本与修复前逐位一致：\n\n```python\ninput_ids = self.tokenizer(prompt).input_ids\nif len(input_ids) > self.max_length:\n    # 若右侧截断会把首个 assistant 头切掉/切残（导致 labels 全 -100、该样本无监督信号），\n    # 则改为左移窗口，优先保留回复段；注意 bos_pos+len(bos_id)==max_length 时回复恰好\n    # 从窗口边界开始、labels 全空，因此边界也需触发左移，条件取 >=\n    bos_pos = next((i for i in range(len(input_ids) - len(self.bos_id) + 1)\n                    if input_ids[i:i + len(self.bos_id)] == self.bos_id), None)\n    if bos_pos is not None and bos_pos + len(self.bos_id) >= self.max_length:\n        start = min(bos_pos, len(input_ids) - self.max_length)\n        input_ids = input_ids[start:start + self.max_length]\n    else:\n        input_ids = input_ids[:self.max_length]\n```\n\n### 验证\n\n| 项 | 结果 |\n|---|---|\n| **340 全量（905,718 条）** | 全空 **17,821 → 0**；监督 token 均值 248.2 → 250.9、最小值 **0 → 1** |\n| LoRA 线全量（`lora_medical.jsonl`，25,276 条） | 340 / 768 均 0 全空；修复前后均值逐项一致（272.0 / 315.7） |\n| 340 等距/随机抽样各 3000 | 47/3000 → **0/3000** |\n| 768 | 0/3000（不变） |\n| 新旧逐位对比（1500 条，同随机种子） | 1473 条原有监督样本**完全一致（0 回归）**；27 条旧全空样本被修复 |\n| 批量 | 200 个 batch（bs=32）无全空 batch |\n| 端到端冒烟 | `train_distillation.py` 连续 239 步，loss 有限、无 NaN |\n\n### 修复后的影响\n\n- **每 epoch 多出 17,821 条样本**（约 2%，其中 17,073 条为 tool 样本）真正参与监督学习，不再被静默丢弃；\n- 全量 905,718 条样本均获得监督信号（监督 token 最小值 **0 → 1**）；\n- 训练数据不再对\"长前缀 / tool-use\"样本系统性偏置，tool-call 数据不再被\"饿\"；\n- 该类空监督样本也是极端情况下蒸馏空 batch（NaN）的隐患来源，本修复从根源上消除这一隐患；\n- 正常样本输出与修复前逐位一致：既有训练曲线不变，属**纯收益修复**。\n\n### 备注\n\n- 该修改只影响**原先必然全空**的样本，正常样本的数据分布完全不变，对既有训练曲线回归风险最小；\n- 条件取 `>=`：首版实现用 `>`，在\"assistant 头恰好结束在窗口边界（回复第 1 个 token 落在窗口外）\"时仍会全空；全量回归发现 44 条此类临界样本，已一并覆盖；\n- 截断窗口起点可能落在前缀中间（如 tools JSON 内部），这是\"保回复\"的取舍；如需进一步保 tools schema 可另开 issue 讨论，本 PR 不涉及；\n- `SFTDataset` 被 `train_full_sft.py` / `train_distillation.py` / `train_lora.py` 共用，对本修复而言三者的行为都只可能\"从坏变好\"。",
+            "reactions": {
+              "url": "https://api.github.com/repos/jingyaogong/minimind/issues/888/reactions",
+              "total_count": 0,
+              "+1": 0,
+              "-1": 0,
+              "laugh": 0,
+              "hooray": 0,
+              "confused": 0,
+              "heart": 0,
+              "rocket": 0,
+              "eyes": 0
+            },
+            "timeline_url": "https://api.github.com/repos/jingyaogong/minimind/issues/888/timeline",
+            "performed_via_github_app": null,
+            "state_reason": null,
+            "score": 1
+          },
+          {
+            "url": "https://api.github.com/repos/jingyaogong/minimind/issues/844",
+            "repository_url": "https://api.github.com/repos/jingyaogong/minimind",
+            "labels_url": "https://api.github.com/repos/jingyaogong/minimind/issues/844/labels{/name}",
+            "comments_url": "https://api.github.com/repos/jingyaogong/minimind/issues/844/comments",
+            "events_url": "https://api.github.com/repos/jingyaogong/minimind/issues/844/events",
+            "html_url": "https://github.com/jingyaogong/minimind/pull/844",
+            "id": 5360502850,
+            "node_id": "PR_kwDOMbt5gM8AAAABCWYc2A",
+            "number": 844,
+            "title": "feat: add complete Apple Silicon MPS training support",
+            "user": {
+              "login": "CharlesCheung96",
+              "id": 61726649,
+              "node_id": "MDQ6VXNlcjYxNzI2NjQ5",
+              "avatar_url": "https://avatars.githubusercontent.com/u/61726649?v=4",
+              "gravatar_id": "",
+              "url": "https://api.github.com/users/CharlesCheung96",
+              "html_url": "https://github.com/CharlesCheung96",
+              "followers_url": "https://api.github.com/users/CharlesCheung96/followers",
+              "following_url": "https://api.github.com/users/CharlesCheung96/following{/other_user}",
+              "gists_url": "https://api.github.com/users/CharlesCheung96/gists{/gist_id}",
+              "starred_url": "https://api.github.com/users/CharlesCheung96/starred{/owner}{/repo}",
+              "subscriptions_url": "https://api.github.com/users/CharlesCheung96/subscriptions",
+              "organizations_url": "https://api.github.com/users/CharlesCheung96/orgs",
+              "repos_url": "https://api.github.com/users/CharlesCheung96/repos",
+              "events_url": "https://api.github.com/users/CharlesCheung96/events{/privacy}",
+              "received_events_url": "https://api.github.com/users/CharlesCheung96/received_events",
+              "type": "User",
+              "user_view_type": "public",
+              "site_admin": false
+            },
+            "labels": [],
+            "state": "open",
+            "locked": false,
+            "assignees": [],
+            "milestone": null,
+            "comments": 1,
+            "created_at": "2026-09-05T19:46:16Z",
+            "updated_at": "2026-09-16T13:13:35Z",
+            "closed_at": null,
+            "assignee": null,
+            "author_association": "NONE",
+            "issue_field_values": [],
+            "type": null,
+            "active_lock_reason": null,
+            "draft": false,
+            "pull_request": {
+              "url": "https://api.github.com/repos/jingyaogong/minimind/pulls/844",
+              "html_url": "https://github.com/jingyaogong/minimind/pull/844",
+              "diff_url": "https://github.com/jingyaogong/minimind/pull/844.diff",
+              "patch_url": "https://github.com/jingyaogong/minimind/pull/844.patch",
+              "merged_at": null
+            },
+            "body": "## Commit 范围\r\n\r\n1. `618b72d feat: add device-agnostic training utilities`\r\n   - 集中封装 CUDA / MPS / CPU 设备检测、校验、autocast、GradScaler、pinned memory 与缓存清理。\r\n   - MPS 使用单进程训练；误用 CUDA/NCCL DDP 时给出明确错误。\r\n   - `init_model` 和 `LMForRewardModel` 在省略 device 时自动选择 CUDA → MPS → CPU。\r\n\r\n2. `7b554a5 feat: enable MPS across training entrypoints`\r\n   - 适配 Pretrain、Full SFT、LoRA、DPO、Distillation、GRPO、PPO、Agent 共 8 个训练入口。\r\n   - 支持 float32 / float16 / bfloat16，并让 RL 训练路径使用正确的梯度缩放与 checkpoint 恢复。\r\n   - 推理入口同步支持自动选择 MPS。\r\n\r\n3. `791b515 test: cover MPS device and training paths`\r\n   - 增加设备选择、DDP 防误用、默认模型设备和三种 dtype 的真实 MPS 前向/反向/优化器测试。\r\n   - 增加 Pretrain / SFT 小型烟测数据和 64M MPS benchmark 脚本。\r\n\r\n4. `856a57c docs: document Apple Silicon MPS training`\r\n   - 补充 Apple Silicon 运行命令、dtype、CPU fallback、单进程限制和缓存行为说明。\r\n   - 忽略测试环境、checkpoint 与烟测输出。\r\n\r\n## 与相关 PR / Issue 的对比\r\n\r\n| 相关 PR / Issue | 已覆盖或已反馈 | 本 PR 补充 |\r\n|---|---|---|\r\n| #818 / #780 | 训练脚本自动选择 MPS、通用 autocast；#780 还覆盖推理、pinned memory、cache 和 CUDA seed 防护 | 集中设备抽象、DDP 防误用、设备/dtype 校验、MPS FP16 GradScaler、RL checkpoint、自动测试和 benchmark |\r\n| #852 / #856 | 同一问题簇：默认设备仍回退 CPU；#852 同时覆盖 Web Demo，并提示 macOS DataLoader 多进程兼容性 | 覆盖 Pretrain、Full SFT、LoRA、DPO、Distillation、GRPO、PPO、Agent 8 个训练入口及推理入口，并提供完整回归与长训证据 |\r\n| #323 / #196 / #200 / #236 / #306 / #703 | 历史上反复反馈 Apple Silicon 无法直接使用 GPU、需要手工指定 MPS、训练/SFT 慢或缺少统一支持；#323 仅处理 Pretrain 自动检测 | 将零散修补收敛为公共工具层和一致的训练接口，避免每个入口重复实现、重复踩坑 |\r\n| #446 | MPS 原生 PyTorch 推理曾受 scaled dot product attention 后端限制 | 本 PR 补齐推理设备选择和可重复烟测，但不把 PyTorch 后端缺陷误报为已修复 |\r\n| #843 | Pretrain/SFT 的 CUDA fused AdamW | 本 PR 不改变 optimizer 选择；后续可在 CUDA 路径独立叠加 fused AdamW，不影响 MPS |\r\n\r\n从 #196、#200、#236、#306 到 #703、#780、#818，再到近期新增的 #852、#856，macOS/MPS 支持问题已经持续分散到多个 issue 和 PR：默认设备回退 CPU、autocast/GradScaler 设备类型、训练与推理入口不一致、DDP/pinned memory/cache 以及 DataLoader 兼容性被反复发现。继续搁置会让同一类根因继续污染新的 issue/PR，也会增加重复实现、冲突和重复验证成本。\r\n\r\n建议尽快选择一套完整实现合并并关闭重复问题。本 PR 已覆盖 8 个训练入口、推理、测试和文档，并有 M4 Pro 上的端到端复现结果，可作为收敛 Mac 支持问题的基线。本次已 rebase 到最新 `master`，与基线无冲突。\r\n\r\n## 本地验证\r\n\r\n测试环境：Apple M4 Pro 24GB，PyTorch 2.14.0。\r\n\r\n- `python -m unittest discover -s tests -p test_device_utils.py`：6/6 通过。\r\n- `python -m compileall -q trainer model eval_llm.py tests`：通过。\r\n- 8 个训练入口的 `--help` 导入检查：全部通过。\r\n- Pretrain：MPS + bfloat16，0.53M 小模型，2 steps 端到端通过。\r\n- Full SFT：MPS + bfloat16，0.53M 小模型，2 steps 端到端通过。\r\n- 64M 短基准（batch=8, seq=340）：0.549 秒/step，约 4,958 tokens/s。\r\n- 64M 完整数据集长训（MPS + bfloat16，batch=8，seq=340，gradient accumulation=8）：\r\n  - 官方预训练数据 1,270,238 条，单轮 158,780 steps 已全部完成（100%）。\r\n  - 三个有效训练阶段累计 22 小时 36 分 36 秒（不含断电后的等待恢复时间）；平均 0.513 秒/step（117.0 steps/min），约 15.61 samples/s；按固定 seq=340 上限折算约 5,307 tokens/s。\r\n  - 有效 batch size 为 64，优化器平均每 4.10 秒更新一次。\r\n  - 每 1,000 steps 保存 checkpoint；最终 checkpoint 元数据为 `epoch=0, step=158780`，包含 91 个模型张量和 90 份优化器状态，已独立加载验证。\r\n  - loss 从 step 100 的 7.7784 降至最终 step 158,780 的 1.7523；全程只有正常 batch 波动，无 MPS、OOM、DataLoader 或 NaN/Inf 异常。\r\n  - 最终权重 `pretrain_mps_full_epoch_20260906_768.pth` 为 131.3 MiB，包含 91 个张量；键名及张量形状与最终 checkpoint 完全一致。\r\n- 最终权重推理烟测：\r\n  - `eval_llm.py --device mps --weight pretrain_mps_full_epoch_20260906 --max_new_tokens 64` 正常加载 63.91M 参数并完成生成。\r\n  - 提示词“人工智能的发展”成功续写 64 tokens，实测 28.68 tokens/s。\r\n\r\n## Review 邀请\r\n\r\n@ctrl-alt-del @shiguol 两位分别在 #818、#780 实现过 MPS 支持，欢迎重点 review autocast、GradScaler、DDP 和不同 Apple Silicon / PyTorch 版本兼容性。\r\n\r\n@Corey52HZ 你的 #852 与本 PR 解决同一类 MPS 训练问题，也欢迎一起对齐实现范围，避免后续重复维护。\r\n\r\n@SuperMeatBoys 你的 #843 与 Pretrain/SFT optimizer 初始化相邻，也欢迎确认 CUDA fused AdamW 后续与这套 device helper 的组合方式。\r\n\r\n## Coworker\r\n\r\nCo-Authored-By: GPT-6 <noreply@openai.com>",
+            "reactions": {
+              "url": "https://api.github.com/repos/jingyaogong/minimind/issues/844/reactions",
+              "total_count": 0,
+              "+1": 0,
+              "-1": 0,
+              "laugh": 0,
+              "hooray": 0,
+              "confused": 0,
+              "heart": 0,
+              "rocket": 0,
+              "eyes": 0
+            },
+            "timeline_url": "https://api.github.com/repos/jingyaogong/minimind/issues/844/timeline",
+            "performed_via_github_app": null,
+            "state_reason": null,
+            "score": 1
+          },
+          {
+            "url": "https://api.github.com/repos/jingyaogong/minimind/issues/906",
+            "repository_url": "https://api.github.com/repos/jingyaogong/minimind",
+            "labels_url": "https://api.github.com/repos/jingyaogong/minimind/issues/906/labels{/name}",
+            "comments_url": "https://api.github.com/repos/jingyaogong/minimind/issues/906/comments",
+            "events_url": "https://api.github.com/repos/jingyaogong/minimind/issues/906/events",
+            "html_url": "https://github.com/jingyaogong/minimind/pull/906",
+            "id": 6464513993,
+            "node_id": "PR_kwDOMbt5gM8AAAABQEyClg",
+            "number": 906,
+            "title": "[fix] validate invalid generation requests before inference",
+            "user": {
+              "login": "Afloat16",
+              "id": 132809511,
+              "node_id": "U_kgDOB-qDJw",
+              "avatar_url": "https://avatars.githubusercontent.com/u/132809511?v=4",
+              "gravatar_id": "",
+              "url": "https://api.github.com/users/Afloat16",
+              "html_url": "https://github.com/Afloat16",
+              "followers_url": "https://api.github.com/users/Afloat16/followers",
+              "following_url": "https://api.github.com/users/Afloat16/following{/other_user}",
+              "gists_url": "https://api.github.com/users/Afloat16/gists{/gist_id}",
+              "starred_url": "https://api.github.com/users/Afloat16/starred{/owner}{/repo}",
+              "subscriptions_url": "https://api.github.com/users/Afloat16/subscriptions",
+              "organizations_url": "https://api.github.com/users/Afloat16/orgs",
+              "repos_url": "https://api.github.com/users/Afloat16/repos",
+              "events_url": "https://api.github.com/users/Afloat16/events{/privacy}",
+              "received_events_url": "https://api.github.com/users/Afloat16/received_events",
+              "type": "User",
+              "user_view_type": "public",
+              "site_admin": false
+            },
+            "labels": [],
+            "state": "closed",
+            "locked": false,
+            "assignees": [],
+            "milestone": null,
+            "comments": 0,
+            "created_at": "2026-11-18T09:55:52Z",
+            "updated_at": "2026-11-18T14:57:59Z",
+            "closed_at": "2026-11-18T14:57:58Z",
+            "assignee": null,
+            "author_association": "NONE",
+            "issue_field_values": [],
+            "type": null,
+            "active_lock_reason": null,
+            "draft": false,
+            "pull_request": {
+              "url": "https://api.github.com/repos/jingyaogong/minimind/pulls/906",
+              "html_url": "https://github.com/jingyaogong/minimind/pull/906",
+              "diff_url": "https://github.com/jingyaogong/minimind/pull/906.diff",
+              "patch_url": "https://github.com/jingyaogong/minimind/pull/906.patch",
+              "merged_at": null
+            },
+            "body": "## Problem and change\n\nUnbounded generation fields currently reach inference: negative max_tokens silently produces empty output, and invalid sampling values can yield NaNs or a server error. Add Pydantic bounds, require at least one message, and reject nonfinite floats so invalid inputs receive HTTP 422 before accessing a model. Tests exercise the actual FastAPI endpoint without loading weights and retain valid boundary values.\n\n## Validation\n\n- Added CPU regression tests that fail on upstream `2de2308d7175` and pass with this change.\n- `OMP_NUM_THREADS=1 HF_HUB_OFFLINE=1 python -m unittest discover -s tests -p test_api_parameter_validation.py -v`\n- `git diff --check`\n\nEnvironment: Python 3.12, PyTorch 2.15.0+cpu, transformers 4.57.6. No pretrained model, external dataset, or GPU is required by these tests.",
+            "reactions": {
+              "url": "https://api.github.com/repos/jingyaogong/minimind/issues/906/reactions",
+              "total_count": 0,
+              "+1": 0,
+              "-1": 0,
+              "laugh": 0,
+              "hooray": 0,
+              "confused": 0,
+              "heart": 0,
+              "rocket": 0,
+              "eyes": 0
+            },
+            "timeline_url": "https://api.github.com/repos/jingyaogong/minimind/issues/906/timeline",
+            "performed_via_github_app": null,
+            "state_reason": null,
+            "score": 1
+          },
+          {
+            "url": "https://api.github.com/repos/jingyaogong/minimind/issues/945",
+            "repository_url": "https://api.github.com/repos/jingyaogong/minimind",
+            "labels_url": "https://api.github.com/repos/jingyaogong/minimind/issues/945/labels{/name}",
+            "comments_url": "https://api.github.com/repos/jingyaogong/minimind/issues/945/comments",
+            "events_url": "https://api.github.com/repos/jingyaogong/minimind/issues/945/events",
+            "html_url": "https://github.com/jingyaogong/minimind/pull/945",
+            "id": 6504245857,
+            "node_id": "PR_kwDOMbt5gM8AAAABQkyxPA",
+            "number": 945,
+            "title": "[fix] reject inconsistent SGLang rollout probabilities",
+            "user": {
+              "login": "Afloat16",
+              "id": 132809511,
+              "node_id": "U_kgDOB-qDJw",
+              "avatar_url": "https://avatars.githubusercontent.com/u/132809511?v=4",
+              "gravatar_id": "",
+              "url": "https://api.github.com/users/Afloat16",
+              "html_url": "https://github.com/Afloat16",
+              "followers_url": "https://api.github.com/users/Afloat16/followers",
+              "following_url": "https://api.github.com/users/Afloat16/following{/other_user}",
+              "gists_url": "https://api.github.com/users/Afloat16/gists{/gist_id}",
+              "starred_url": "https://api.github.com/users/Afloat16/starred{/owner}{/repo}",
+              "subscriptions_url": "https://api.github.com/users/Afloat16/subscriptions",
+              "organizations_url": "https://api.github.com/users/Afloat16/orgs",
+              "repos_url": "https://api.github.com/users/Afloat16/repos",
+              "events_url": "https://api.github.com/users/Afloat16/events{/privacy}",
+              "received_events_url": "https://api.github.com/users/Afloat16/received_events",
+              "type": "User",
+              "user_view_type": "public",
+              "site_admin": false
+            },
+            "labels": [],
+            "state": "closed",
+            "locked": false,
+            "assignees": [],
+            "milestone": null,
+            "comments": 0,
+            "created_at": "2026-11-20T03:39:43Z",
+            "updated_at": "2026-11-21T08:58:36Z",
+            "closed_at": "2026-11-21T08:58:36Z",
+            "assignee": null,
+            "author_association": "NONE",
+            "issue_field_values": [],
+            "type": null,
+            "active_lock_reason": null,
+            "draft": false,
+            "pull_request": {
+              "url": "https://api.github.com/repos/jingyaogong/minimind/pulls/945",
+              "html_url": "https://github.com/jingyaogong/minimind/pull/945",
+              "diff_url": "https://github.com/jingyaogong/minimind/pull/945.diff",
+              "patch_url": "https://github.com/jingyaogong/minimind/pull/945.patch",
+              "merged_at": null
+            },
+            "body": "## Problem\n\nThe SGLang rollout adapter silently fills missing behavior-policy log probabilities with zero and trims extra values. PPO and GRPO then compute importance ratios from fabricated or misaligned probabilities. Unexpected response batch sizes instead fail later with unrelated indexing or empty-sequence errors, and nonfinite log probabilities can enter training.\n\n## Change\n\nRequire one response per prompt, one finite numeric log probability per completion token, and reject malformed probability entries at the adapter boundary. Preserve valid probabilities and genuinely empty completions.\n\n## Validation\n\nExecuted the actual adapter against deterministic HTTP-response fixtures. Missing, extra, and NaN log probabilities are rejected instead of being accepted. Empty or oversized response batches raise clear RuntimeErrors instead of later ValueError/IndexError failures. Valid token/probability triples, scalar probability entries, and an empty completion preserve their expected outputs. These checks do not require or claim a live SGLang server run.\n\n[Regression checks and recorded results](https://github.com/Afloat16/minimind/tree/verification/minimind-20261120/contribution-validation/2026-11-20).\n",
+            "reactions": {
+              "url": "https://api.github.com/repos/jingyaogong/minimind/issues/945/reactions",
+              "total_count": 0,
+              "+1": 0,
+              "-1": 0,
+              "laugh": 0,
+              "hooray": 0,
+              "confused": 0,
+              "heart": 0,
+              "rocket": 0,
+              "eyes": 0
+            },
+            "timeline_url": "https://api.github.com/repos/jingyaogong/minimind/issues/945/timeline",
+            "performed_via_github_app": null,
+            "state_reason": null,
+            "score": 1
+          },
+          {
+            "url": "https://api.github.com/repos/jingyaogong/minimind/issues/910",
+            "repository_url": "https://api.github.com/repos/jingyaogong/minimind",
+            "labels_url": "https://api.github.com/repos/jingyaogong/minimind/issues/910/labels{/name}",
+            "comments_url": "https://api.github.com/repos/jingyaogong/minimind/issues/910/comments",
+            "events_url": "https://api.github.com/repos/jingyaogong/minimind/issues/910/events",
+            "html_url": "https://github.com/jingyaogong/minimind/pull/910",
+            "id": 6464546372,
+            "node_id": "PR_kwDOMbt5gM8AAAABQEztlQ",
+            "number": 910,
+            "title": "[fix] retain fp32 precision for DPO sequence log probabilities",
+            "user": {
+              "login": "Afloat16",
+              "id": 132809511,
+              "node_id": "U_kgDOB-qDJw",
+              "avatar_url": "https://avatars.githubusercontent.com/u/132809511?v=4",
+              "gravatar_id": "",
+              "url": "https://api.github.com/users/Afloat16",
+              "html_url": "https://github.com/Afloat16",
+              "followers_url": "https://api.github.com/users/Afloat16/followers",
+              "following_url": "https://api.github.com/users/Afloat16/following{/other_user}",
+              "gists_url": "https://api.github.com/users/Afloat16/gists{/gist_id}",
+              "starred_url": "https://api.github.com/users/Afloat16/starred{/owner}{/repo}",
+              "subscriptions_url": "https://api.github.com/users/Afloat16/subscriptions",
+              "organizations_url": "https://api.github.com/users/Afloat16/orgs",
+              "repos_url": "https://api.github.com/users/Afloat16/repos",
+              "events_url": "https://api.github.com/users/Afloat16/events{/privacy}",
+              "received_events_url": "https://api.github.com/users/Afloat16/received_events",
+              "type": "User",
+              "user_view_type": "public",
+              "site_admin": false
+            },
+            "labels": [],
+            "state": "closed",
+            "locked": false,
+            "assignees": [],
+            "milestone": null,
+            "comments": 0,
+            "created_at": "2026-11-18T09:57:41Z",
+            "updated_at": "2026-11-18T14:58:04Z",
+            "closed_at": "2026-11-18T14:58:04Z",
+            "assignee": null,
+            "author_association": "NONE",
+            "issue_field_values": [],
+            "type": null,
+            "active_lock_reason": null,
+            "draft": false,
+            "pull_request": {
+              "url": "https://api.github.com/repos/jingyaogong/minimind/pulls/910",
+              "html_url": "https://github.com/jingyaogong/minimind/pull/910",
+              "diff_url": "https://github.com/jingyaogong/minimind/pull/910.diff",
+              "patch_url": "https://github.com/jingyaogong/minimind/pull/910.patch",
+              "merged_at": null
+            },
+            "body": "## Problem and change\n\nDPO subtracts sums of token log probabilities. In float16, a long low-probability sequence can overflow the sum to -inf, making the preference difference and training loss NaN; bf16 also loses resolution. Compute log_softmax in fp32 and explicitly accumulate sequence scores in fp32. Tests reproduce fp16 overflow at 4096 tokens, require finite gradients, and compare bf16 inputs with the fp32 reference.\n\n## Validation\n\n- Added CPU regression tests that fail on upstream `2de2308d7175` and pass with this change.\n- `OMP_NUM_THREADS=1 HF_HUB_OFFLINE=1 python -m unittest discover -s tests -p test_dpo_fp32_log_probs.py -v`\n- `git diff --check`\n\nEnvironment: Python 3.12, PyTorch 2.15.0+cpu, transformers 4.57.6. No pretrained model, external dataset, or GPU is required by these tests.",
+            "reactions": {
+              "url": "https://api.github.com/repos/jingyaogong/minimind/issues/910/reactions",
+              "total_count": 0,
+              "+1": 0,
+              "-1": 0,
+              "laugh": 0,
+              "hooray": 0,
+              "confused": 0,
+              "heart": 0,
+              "rocket": 0,
+              "eyes": 0
+            },
+            "timeline_url": "https://api.github.com/repos/jingyaogong/minimind/issues/910/timeline",
+            "performed_via_github_app": null,
+            "state_reason": null,
+            "score": 1
+          },
+          {
+            "url": "https://api.github.com/repos/jingyaogong/minimind/issues/909",
+            "repository_url": "https://api.github.com/repos/jingyaogong/minimind",
+            "labels_url": "https://api.github.com/repos/jingyaogong/minimind/issues/909/labels{/name}",
+            "comments_url": "https://api.github.com/repos/jingyaogong/minimind/issues/909/comments",
+            "events_url": "https://api.github.com/repos/jingyaogong/minimind/issues/909/events",
+            "html_url": "https://github.com/jingyaogong/minimind/pull/909",
+            "id": 6464544334,
+            "node_id": "PR_kwDOMbt5gM8AAAABQEzmug",
+            "number": 909,
+            "title": "[fix] keep empty supervised distillation batches finite",
+            "user": {
+              "login": "Afloat16",
+              "id": 132809511,
+              "node_id": "U_kgDOB-qDJw",
+              "avatar_url": "https://avatars.githubusercontent.com/u/132809511?v=4",
+              "gravatar_id": "",
+              "url": "https://api.github.com/users/Afloat16",
+              "html_url": "https://github.com/Afloat16",
+              "followers_url": "https://api.github.com/users/Afloat16/followers",
+              "following_url": "https://api.github.com/users/Afloat16/following{/other_user}",
+              "gists_url": "https://api.github.com/users/Afloat16/gists{/gist_id}",
+              "starred_url": "https://api.github.com/users/Afloat16/starred{/owner}{/repo}",
+              "subscriptions_url": "https://api.github.com/users/Afloat16/subscriptions",
+              "organizations_url": "https://api.github.com/users/Afloat16/orgs",
+              "repos_url": "https://api.github.com/users/Afloat16/repos",
+              "events_url": "https://api.github.com/users/Afloat16/events{/privacy}",
+              "received_events_url": "https://api.github.com/users/Afloat16/received_events",
+              "type": "User",
+              "user_view_type": "public",
+              "site_admin": false
+            },
+            "labels": [],
+            "state": "closed",
+            "locked": false,
+            "assignees": [],
+            "milestone": null,
+            "comments": 0,
+            "created_at": "2026-11-18T09:57:35Z",
+            "updated_at": "2026-11-18T14:55:57Z",
+            "closed_at": "2026-11-18T14:55:57Z",
+            "assignee": null,
+            "author_association": "NONE",
+            "issue_field_values": [],
+            "type": null,
+            "active_lock_reason": null,
+            "draft": false,
+            "pull_request": {
+              "url": "https://api.github.com/repos/jingyaogong/minimind/pulls/909",
+              "html_url": "https://github.com/jingyaogong/minimind/pull/909",
+              "diff_url": "https://github.com/jingyaogong/minimind/pull/909.diff",
+              "patch_url": "https://github.com/jingyaogong/minimind/pull/909.patch",
+              "merged_at": "2026-11-18T14:55:57Z"
+            },
+            "body": "## Problem and change\n\nWhen truncation leaves no supervised assistant tokens, train_epoch passes empty [0,vocab] tensors to the batchmean KL loss. KL divides by a zero batch size and poisons the update with NaN. Return a differentiable zero only for that empty batchmean case, retaining all nonempty behavior and the student autograd connection. Tests use all-ignored labels and verify zero finite gradients.\n\n## Validation\n\n- Added CPU regression tests that fail on upstream `2de2308d7175` and pass with this change.\n- `OMP_NUM_THREADS=1 HF_HUB_OFFLINE=1 python -m unittest discover -s tests -p test_distillation_empty_supervision.py -v`\n- `git diff --check`\n\nEnvironment: Python 3.12, PyTorch 2.15.0+cpu, transformers 4.57.6. No pretrained model, external dataset, or GPU is required by these tests.",
+            "reactions": {
+              "url": "https://api.github.com/repos/jingyaogong/minimind/issues/909/reactions",
+              "total_count": 0,
+              "+1": 0,
+              "-1": 0,
+              "laugh": 0,
+              "hooray": 0,
+              "confused": 0,
+              "heart": 0,
+              "rocket": 0,
+              "eyes": 0
+            },
+            "timeline_url": "https://api.github.com/repos/jingyaogong/minimind/issues/909/timeline",
+            "performed_via_github_app": null,
+            "state_reason": null,
+            "score": 1
+          },
+          {
+            "url": "https://api.github.com/repos/jingyaogong/minimind/issues/863",
+            "repository_url": "https://api.github.com/repos/jingyaogong/minimind",
+            "labels_url": "https://api.github.com/repos/jingyaogong/minimind/issues/863/labels{/name}",
+            "comments_url": "https://api.github.com/repos/jingyaogong/minimind/issues/863/comments",
+            "events_url": "https://api.github.com/repos/jingyaogong/minimind/issues/863/events",
+            "html_url": "https://github.com/jingyaogong/minimind/pull/863",
+            "id": 5515605460,
+            "node_id": "PR_kwDOMbt5gM8AAAABER8k4g",
+            "number": 863,
+            "title": "[fix] float16 下 attention mask 的 -1e9 溢出成 -inf，导致整条序列输出 NaN",
+            "user": {
+              "login": "Linxiushen",
+              "id": 142557582,
+              "node_id": "U_kgDOCH9Bjg",
+              "avatar_url": "https://avatars.githubusercontent.com/u/142557582?v=4",
+              "gravatar_id": "",
+              "url": "https://api.github.com/users/Linxiushen",
+              "html_url": "https://github.com/Linxiushen",
+              "followers_url": "https://api.github.com/users/Linxiushen/followers",
+              "following_url": "https://api.github.com/users/Linxiushen/following{/other_user}",
+              "gists_url": "https://api.github.com/users/Linxiushen/gists{/gist_id}",
+              "starred_url": "https://api.github.com/users/Linxiushen/starred{/owner}{/repo}",
+              "subscriptions_url": "https://api.github.com/users/Linxiushen/subscriptions",
+              "organizations_url": "https://api.github.com/users/Linxiushen/orgs",
+              "repos_url": "https://api.github.com/users/Linxiushen/repos",
+              "events_url": "https://api.github.com/users/Linxiushen/events{/privacy}",
+              "received_events_url": "https://api.github.com/users/Linxiushen/received_events",
+              "type": "User",
+              "user_view_type": "public",
+              "site_admin": false
+            },
+            "labels": [],
+            "state": "closed",
+            "locked": false,
+            "assignees": [],
+            "milestone": null,
+            "comments": 0,
+            "created_at": "2026-09-20T03:50:33Z",
+            "updated_at": "2026-09-20T11:49:23Z",
+            "closed_at": "2026-09-20T11:49:23Z",
+            "assignee": null,
+            "author_association": "CONTRIBUTOR",
+            "issue_field_values": [],
+            "type": null,
+            "active_lock_reason": null,
+            "draft": false,
+            "pull_request": {
+              "url": "https://api.github.com/repos/jingyaogong/minimind/pulls/863",
+              "html_url": "https://github.com/jingyaogong/minimind/pull/863",
+              "diff_url": "https://github.com/jingyaogong/minimind/pull/863.diff",
+              "patch_url": "https://github.com/jingyaogong/minimind/pull/863.patch",
+              "merged_at": "2026-09-20T11:49:23Z"
+            },
+            "body": "## 问题\n\n`model/model_minimind.py` 第 128-131 行，`Attention.forward` 在 flash SDPA 关闭时走的手写 softmax 分支：\n\n```python\nscores = (xq @ xk.transpose(-2, -1)) / math.sqrt(self.head_dim)\nif self.is_causal: scores[:, :, :, -seq_len:] += torch.full(..., float(\"-inf\"), ...).triu(1)\nif attention_mask is not None: scores += (1.0 - attention_mask.unsqueeze(1).unsqueeze(2)) * -1e9\noutput = self.attn_dropout(F.softmax(scores.float(), dim=-1).type_as(xq)) @ xv\n```\n\n`scores` 的 dtype 跟随 `xq`/`xk`。float16 下它是 float16，而：\n\n```\ntorch.finfo(torch.float16).min = -65504.0\n```\n\n把硬编码的 `-1e9` 累加进 float16 张量会**饱和成 `-inf`**，而不是一个很大的有限负数：\n\n```python\n>>> t = torch.zeros(3, dtype=torch.float16)\n>>> t += torch.tensor([0.0, -1e9, -1e9], dtype=torch.float32)\ntensor([0., -inf, -inf], dtype=torch.float16)\n>>> torch.softmax(torch.tensor([float('-inf')]*4), 0)\ntensor([nan, nan, nan, nan])\n```\n\n当某个 query 在因果范围内可见的 key **全部**被 mask 掉时（左 padding 必然出现这种行），这一行 score 全是 `-inf`，softmax 得到 NaN。而且 NaN 不会停在 padding 位置：下一层里该位置的 K/V 投影也是 NaN，任何因果上能看到它的有效 query 在做 softmax 归一化时整行都被污染。\n\n`.float()` 加在 `F.softmax(scores.float(), ...)` 那一刻**已经太晚** —— 溢出发生在它之前的那次 `+=`。\n\n## 复现\n\n```python\nimport copy, torch\nfrom model.model_minimind import MiniMindConfig, MiniMindForCausalLM\ntorch.manual_seed(0)\ncfg = MiniMindConfig(hidden_size=64, num_hidden_layers=2, num_attention_heads=8,\n                     num_key_value_heads=4, intermediate_size=128, vocab_size=64,\n                     max_position_embeddings=64)\nmaster = MiniMindForCausalLM(cfg).eval()\nids = torch.randint(3, 64, (2, 6))\nam = torch.ones(2, 6, dtype=torch.long); am[1, :2] = 0   # 样本1 左 padding\n\nfor dt in (torch.float32, torch.bfloat16, torch.float16):\n    m = copy.deepcopy(master).to(dt)           # 每次从 fp32 母本转，避免链式降精度\n    with torch.no_grad(): out = m(input_ids=ids, attention_mask=am)\n    print(dt, torch.isnan(out.logits).any().item())\n```\n\n修复前：\n\n| padding | float32 | bfloat16 | float16 |\n|---|---|---|---|\n| **左 padding** | ok | ok | **NaN** |\n| 右 padding | ok | ok | ok |\n| 无 padding（走 SDPA 快路径） | ok | ok | ok |\n\n只有「float16 + 左 padding」触发。NaN 覆盖样本 1 的**全部 6 个位置**，包括 `mask=1` 的第 2-5 位。\n\n反证：单独把第 130 行的 `* -1e9` 改成 `* -1e4`（float16 可表示），其余一字不动 → NaN 消失。确认唯一根因就是这个常量溢出。\n\n## 为什么这条路径在真实训练里可达\n\n`--dtype float16` 是 9 个训练脚本显式支持的选项（用 `args.dtype == 'float16'` 控制 GradScaler），而 `trainer/train_grpo.py`：\n\n```python\n75:  ..., padding_side=\"left\", add_special_tokens=False).to(args.device)\n92:  full_mask = (outputs != tokenizer.pad_token_id).long()\n101: res = model(outputs, attention_mask=full_mask)\n```\n\n左 padding 的 mask 直接喂进前向。配上 `--dtype float16` 就必然命中，policy 的 logits 变 NaN，梯度也是 NaN —— 训练静默失效。\n\n现象是「莫名其妙 loss 变 NaN」，很容易被误诊为学习率或数据问题（现有 issue 里几例 NaN 都被归因为调小学习率 / MoE aux_loss 权重 / DDP 配置）。而受影响的恰好是显存受限、最需要 fp16 的用户。\n\n## 改动\n\n```diff\n-            scores = (xq @ xk.transpose(-2, -1)) / math.sqrt(self.head_dim)\n+            scores = (xq @ xk.transpose(-2, -1)).float() / math.sqrt(self.head_dim)\n             if self.is_causal: scores[:, :, :, -seq_len:] += torch.full(...).triu(1)\n             if attention_mask is not None: scores += (1.0 - attention_mask...) * -1e9\n-            output = self.attn_dropout(F.softmax(scores.float(), dim=-1).type_as(xq)) @ xv\n+            output = self.attn_dropout(F.softmax(scores, dim=-1).type_as(xq)) @ xv\n```\n\n把 float32 提升从「softmax 前一刻」提前到「加 mask 之前」，让两次加法都在 float32 的动态范围里完成。净增 0 行（把原来的 `.float()` 挪了个位置）。\n\n## 兼容性\n\n- **fp32 路径逐位等价**：原实现在 fp32 下 `.float()` 本就是 no-op\n- **bf16 不受影响**：bf16 动态范围与 fp32 相同，`-1e9` 从来不会溢出\n- 修复后 fp16 与 fp32 参考的差异：未 padding 行 `max|Δ| = 4.53e-04`（fp16 精度范围内）\n- 修复后三种 dtype × 三种 padding 共 9 种组合全部无 NaN\n\n---\n\n*本 PR 在 AI 辅助下完成；上述复现、padding 侧别矩阵、`-1e4` 反证与 `train_grpo.py` 可达路径核验均为本人在 `cc312c1` 上实测。*",
+            "reactions": {
+              "url": "https://api.github.com/repos/jingyaogong/minimind/issues/863/reactions",
+              "total_count": 0,
+              "+1": 0,
+              "-1": 0,
+              "laugh": 0,
+              "hooray": 0,
+              "confused": 0,
+              "heart": 0,
+              "rocket": 0,
+              "eyes": 0
+            },
+            "timeline_url": "https://api.github.com/repos/jingyaogong/minimind/issues/863/timeline",
+            "performed_via_github_app": null,
+            "state_reason": null,
+            "score": 1
+          },
+          {
+            "url": "https://api.github.com/repos/jingyaogong/minimind/issues/899",
+            "repository_url": "https://api.github.com/repos/jingyaogong/minimind",
+            "labels_url": "https://api.github.com/repos/jingyaogong/minimind/issues/899/labels{/name}",
+            "comments_url": "https://api.github.com/repos/jingyaogong/minimind/issues/899/comments",
+            "events_url": "https://api.github.com/repos/jingyaogong/minimind/issues/899/events",
+            "html_url": "https://github.com/jingyaogong/minimind/pull/899",
+            "id": 6182601237,
+            "node_id": "PR_kwDOMbt5gM8AAAABMjQoUA",
+            "number": 899,
+            "title": "[fix] LoRA: add alpha/rank scaling with backward-compatible persistence",
+            "user": {
+              "login": "uphome",
+              "id": 105217852,
+              "node_id": "U_kgDOBkV_PA",
+              "avatar_url": "https://avatars.githubusercontent.com/u/105217852?v=4",
+              "gravatar_id": "",
+              "url": "https://api.github.com/users/uphome",
+              "html_url": "https://github.com/uphome",
+              "followers_url": "https://api.github.com/users/uphome/followers",
+              "following_url": "https://api.github.com/users/uphome/following{/other_user}",
+              "gists_url": "https://api.github.com/users/uphome/gists{/gist_id}",
+              "starred_url": "https://api.github.com/users/uphome/starred{/owner}{/repo}",
+              "subscriptions_url": "https://api.github.com/users/uphome/subscriptions",
+              "organizations_url": "https://api.github.com/users/uphome/orgs",
+              "repos_url": "https://api.github.com/users/uphome/repos",
+              "events_url": "https://api.github.com/users/uphome/events{/privacy}",
+              "received_events_url": "https://api.github.com/users/uphome/received_events",
+              "type": "User",
+              "user_view_type": "public",
+              "site_admin": false
+            },
+            "labels": [],
+            "state": "closed",
+            "locked": false,
+            "assignees": [],
+            "milestone": null,
+            "comments": 0,
+            "created_at": "2026-11-03T12:30:15Z",
+            "updated_at": "2026-11-18T06:04:16Z",
+            "closed_at": "2026-11-18T06:04:16Z",
+            "assignee": null,
+            "author_association": "CONTRIBUTOR",
+            "issue_field_values": [],
+            "type": null,
+            "active_lock_reason": null,
+            "draft": false,
+            "pull_request": {
+              "url": "https://api.github.com/repos/jingyaogong/minimind/pulls/899",
+              "html_url": "https://github.com/jingyaogong/minimind/pull/899",
+              "diff_url": "https://github.com/jingyaogong/minimind/pull/899.diff",
+              "patch_url": "https://github.com/jingyaogong/minimind/pull/899.patch",
+              "merged_at": "2026-11-18T06:04:16Z"
+            },
+            "body": "### 问题\n\nFixes #898\n\n当前 LoRA 前向没有标准 LoRA 的 `α/r` 缩放（等价于 `α=r`）：`LoRA.forward = B(A(x))`，`apply_lora/lora_alpha` 不存在，`save/load/merge` 也不携带 scaling。\n\n在 #894 合入 `--lora_rank` 之后，rank 可以配置，但**有效更新尺度仍与 rank 耦合**（实测同 lr 下初始 `‖∂L/∂B‖`：rank 4/8/16/32 = 0.0274/0.0374/0.0557/0.0846，≈√r），rank 消融与超参迁移受影响。详见 issue。\n\n> 说明：`alpha/r` 是标准 LoRA 的尺度约定，本 PR 把它补齐；它**不是严格的 lr-rank 解耦保证**——AdamW 下 per-parameter 自适应会抵消大部分梯度尺度差异（见 issue §2.3 实测）。严格的 rank 消融仍需固定 alpha + 每 rank 做 lr 扫描或控制/报告更新尺度。\n\n### 修复\n\n- `LoRA(..., lora_alpha=None)`：`scaling = (rank if lora_alpha is None else lora_alpha) / rank`；\n- `forward` 乘 `scaling`；\n- `scaling` 注册为 buffer 并随 `state_dict` 持久化；\n- `save_lora`：权重存 half、buffer 存 float32；\n- `load_lora`：`strict=False`，旧 checkpoint 缺 `scaling` 时默认 1；\n- `merge_lora`：合并时乘 `scaling`；\n- `train_lora.py`：新增 `--lora_alpha`（默认 `None` = rank）。\n\n```python\n# model/model_lora.py\nclass LoRA(nn.Module):\n    def __init__(self, in_features, out_features, rank, lora_alpha=None):\n        super().__init__()\n        self.rank = rank\n        scaling = (rank if lora_alpha is None else lora_alpha) / rank\n        self.register_buffer(\"scaling\", torch.tensor(scaling, dtype=torch.float32))\n        ...\n    def forward(self, x):\n        return self.B(self.A(x)) * self.scaling\n```\n\n### 与 #577 的区别\n\n#577 是同一方向的尝试，但被关闭（未合并），原因可归纳为三点，本 PR 逐一规避：\n\n1. **默认行为**：#577 默认 `alpha=16, rank=8` → `scaling=2`，会静默改变所有用户的训练行为；本 PR 默认 `lora_alpha=None` → `scaling=1`，**逐位不变**；\n2. **全链路**：#577 只改 forward/CLI，`save/load/merge` 仍按 scaling=1，训练与合并会不一致；本 PR 覆盖 save/load/merge，并兼容旧 checkpoint；\n3. **无无关改动**：#577 夹带 `.vscode/settings.json`；本 PR 只动 LoRA 相关代码。\n\n### 验证\n\n| 项 | 结果 |\n|---|---|\n| 默认 `lora_alpha=None` | ✅ `scaling=1`；`forward == B(A(x))` **逐位一致** |\n| `lora_alpha=2*rank` | ✅ 低秩分支输出 **2×** |\n| save → load → forward | ✅ `scaling` 保留；float32 原值保存**逐位一致**；half 保存（原有行为）max diff **1.6e-5** |\n| 旧 checkpoint（无 `scaling`） | ✅ 可加载，`scaling=1` |\n| merge 一致性（`alpha≠rank`） | ✅ Toy：max diff **1.3e-4**（half） |\n| 完整模型 save → load（rank=8, alpha=16） | ✅ 48 个 key（16 模块 × A/B/scaling）；load 后 `scaling={2.0}`；max\\|logits diff\\| **2.0e-4**（half） |\n| 完整模型 merge | ✅ missing=0 / unexpected=0；max\\|logits diff\\| **2.9e-3**（half） |\n| CLI | ✅ `train_lora.py --help` 出现 `--lora_alpha`（`--lora_rank` 仍可用） |\n| 端到端冒烟（原配置） | ✅ `--lora_rank 16 --lora_alpha 32`：LoRA **0.393M（0.61%）**，约 **3140 步**，loss 有限、**0 条 nan/error** |\n\n> 数值差异均来自 `save_lora` 原本的 half 精度保存；float32 原值保存时逐位一致。\n\n### 范围外\n\n- 方阵判据 / target modules（#300/#657 已说明是刻意策略）；\n- dropout、冻结策略、merge 不可逆语义。\n\n### 备注\n\n- `alpha/r` 的定位是**标准语义 + 尺度缓解**，不是严格 lr-rank 解耦；默认 `lora_alpha=None` 时行为与旧版逐位一致。",
+            "reactions": {
+              "url": "https://api.github.com/repos/jingyaogong/minimind/issues/899/reactions",
+              "total_count": 0,
+              "+1": 0,
+              "-1": 0,
+              "laugh": 0,
+              "hooray": 0,
+              "confused": 0,
+              "heart": 0,
+              "rocket": 0,
+              "eyes": 0
+            },
+            "timeline_url": "https://api.github.com/repos/jingyaogong/minimind/issues/899/timeline",
+            "performed_via_github_app": null,
+            "state_reason": null,
+            "score": 1
+          }
+        ],
+        "search_type": "lexical"
+      }
+    }
+  ],
+  "related_pull_requests": [
+    {
+      "number": 803,
+      "status": "closed",
+      "implementation": "Manually called warmup_rope checks freqs_cos.numel()==0; it removes the existing forward guard but has no automatic loading hook. Normal-shaped uninitialized empty_like storage has numel 1024 (128x8) or 32768 (4096x8), so this guard cannot detect it.",
+      "separation": "No removal of the forward guard in this source. Reinitialize only uninitialized buffers through the loader lifecycle; preserve already initialized/persistent checkpoint buffers."
+    },
+    {
+      "number": 452,
+      "status": "closed",
+      "implementation": "PR head and base both 3f1a7cc25b19a861cd1bd6ed313be526b9ecdaf8, 0 changed files; body proposes dynamic context length."
+    },
+    {
+      "number": 855,
+      "implementation": "DDP broadcast-buffer changes in trainer files, no model initialization hook."
+    },
+    {
+      "number": 844,
+      "implementation": "MPS trainer support, no model initialization hook."
+    },
+    {
+      "number": 863,
+      "implementation": "FP32 attention score masking to avoid float16 overflow; no RoPE-buffer loading changes."
+    },
+    {
+      "number": 965,
+      "implementation": "MPS support in trainer files; no automatic RoPE initialization."
+    }
+  ],
+  "historical_rope_guard_commit": "1718e9a44dad4f17ac12adc1afddfa31d9c61bb5",
+  "upstream_commits_checked": 457,
+  "fork_branches_checked": 69,
+  "fork_model_variants": 20,
+  "automatic_rope_init_hooks_found": 0,
+  "source_files_checked": "model/model_minimind.py across every fork branch and full upstream history",
+  "capacity": {
+    "open_prs": 0,
+    "limit": 20,
+    "reserved_old_source_items": 4,
+    "reserved_new_source_items_including_this": 4
+  },
+  "duplicate_found": false
+}

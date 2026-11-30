@@ -1,0 +1,83 @@
+name: Verify RoPE checkpoint initialization
+on:
+  push:
+    branches: [validation/20261130b-rope-loading]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checkpoint-roundtrip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - transformers: "4.57.6"
+            torch: "2.6.0"
+          - transformers: "5.22.2"
+            torch: "2.15.0"
+    env:
+      HF_HUB_OFFLINE: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 0520868f8649cd8f31c046788b0559c9c3bb5238
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          path: _validation_tools
+          sparse-checkout: .github/validation/rope-loading
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install torch==${{ matrix.torch }} --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install transformers==${{ matrix.transformers }} numpy==1.26.4 pytest==9.2.0
+      - name: Check original checkpoint loading behavior
+        shell: bash
+        env:
+          TRANSFORMERS_VERSION: ${{ matrix.transformers }}
+        run: |
+          git show 96de8920ad12d888fb5c1c8ab4a42065f4c2ed98:model/model_minimind.py > model/model_minimind.py
+          set +e
+          python -m pytest -q tests/test_rope_initialization.py > before.log 2>&1
+          result=$?
+          set -e
+          cat before.log
+          git restore model/model_minimind.py
+          if [[ "$TRANSFORMERS_VERSION" == 5.* ]]; then
+            test "$result" -eq 1
+            python -c "from pathlib import Path; s=Path('before.log').read_text(); assert 'FAILED tests/test_rope_initialization.py::test_checkpoint_roundtrip' in s"
+          else
+            test "$result" -eq 0
+          fi
+      - name: Verify ordinary and YaRN FP32/BF16 loading and existing buffer preservation
+        run: python -m pytest -q tests/test_rope_initialization.py | tee after.log
+      - name: Repeat eight real checkpoint loads without allocator modification
+        run: |
+          cpu=$(python -c 'import os; print(min(os.sched_getaffinity(0)))')
+          python _validation_tools/.github/validation/rope-loading/verify_minimind_rope_loading.py --root . --output roundtrip.json --cpu "$cpu"
+          python -c "import json; x=json.load(open('roundtrip.json')); assert len(x['loads'])==8 and all(r['cos_before_correct'] and r['sin_before_correct'] and r['logits_bitwise_equal'] and r['logits_finite'] for r in x['loads'])"
+      - name: Check exact source and syntax
+        run: |
+          test "$(git rev-parse HEAD)" = 0520868f8649cd8f31c046788b0559c9c3bb5238
+          git diff --exit-code
+          git diff HEAD^ --check
+          python -m compileall -q model/model_minimind.py tests/test_rope_initialization.py
+          python -m pip freeze
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rope-loading-${{ matrix.transformers }}
+          path: |
+            before.log
+            after.log
+            roundtrip.json

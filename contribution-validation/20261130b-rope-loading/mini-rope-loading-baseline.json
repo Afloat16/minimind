@@ -1,0 +1,94 @@
+{
+  "torch": "2.15.0+cpu",
+  "transformers": "5.22.2",
+  "loads": [
+    {
+      "iteration": 0,
+      "first_cos_before_forward": 0.0,
+      "cos_before_correct": false,
+      "sin_before_correct": false,
+      "cos_after_correct": true,
+      "sin_after_correct": true,
+      "logits_bitwise_equal": true,
+      "logits_max_difference": 0.0,
+      "logits_finite": true
+    },
+    {
+      "iteration": 1,
+      "first_cos_before_forward": 1.1658803223182478e-41,
+      "cos_before_correct": false,
+      "sin_before_correct": false,
+      "cos_after_correct": false,
+      "sin_after_correct": false,
+      "logits_bitwise_equal": false,
+      "logits_max_difference": NaN,
+      "logits_finite": false
+    },
+    {
+      "iteration": 2,
+      "first_cos_before_forward": -0.3142213821411133,
+      "cos_before_correct": false,
+      "sin_before_correct": false,
+      "cos_after_correct": false,
+      "sin_after_correct": false,
+      "logits_bitwise_equal": false,
+      "logits_max_difference": NaN,
+      "logits_finite": false
+    },
+    {
+      "iteration": 3,
+      "first_cos_before_forward": 1.1658803223182478e-41,
+      "cos_before_correct": false,
+      "sin_before_correct": false,
+      "cos_after_correct": false,
+      "sin_after_correct": false,
+      "logits_bitwise_equal": false,
+      "logits_max_difference": NaN,
+      "logits_finite": false
+    },
+    {
+      "iteration": 4,
+      "first_cos_before_forward": -0.31421947479248047,
+      "cos_before_correct": false,
+      "sin_before_correct": false,
+      "cos_after_correct": false,
+      "sin_after_correct": false,
+      "logits_bitwise_equal": false,
+      "logits_max_difference": NaN,
+      "logits_finite": false
+    },
+    {
+      "iteration": 5,
+      "first_cos_before_forward": -0.31421947479248047,
+      "cos_before_correct": false,
+      "sin_before_correct": false,
+      "cos_after_correct": false,
+      "sin_after_correct": false,
+      "logits_bitwise_equal": false,
+      "logits_max_difference": NaN,
+      "logits_finite": false
+    },
+    {
+      "iteration": 6,
+      "first_cos_before_forward": 0.0,
+      "cos_before_correct": false,
+      "sin_before_correct": false,
+      "cos_after_correct": true,
+      "sin_after_correct": true,
+      "logits_bitwise_equal": true,
+      "logits_max_difference": 0.0,
+      "logits_finite": true
+    },
+    {
+      "iteration": 7,
+      "first_cos_before_forward": NaN,
+      "cos_before_correct": false,
+      "sin_before_correct": false,
+      "cos_after_correct": false,
+      "sin_after_correct": false,
+      "logits_bitwise_equal": false,
+      "logits_max_difference": NaN,
+      "logits_finite": false
+    }
+  ]
+}

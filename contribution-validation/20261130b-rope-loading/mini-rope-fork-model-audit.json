@@ -1,0 +1,761 @@
+[
+  {
+    "ref": "afloat/fix/agent-history-tool-call-json",
+    "sha": "6093668f948045535d2ccb3b4711de40093b8eec",
+    "model_available": true,
+    "model_sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/agent-ignore-thinking-tool-calls-20261123",
+    "sha": "c59fecb4c8082051721424c296430b8cf01208c5",
+    "model_available": true,
+    "model_sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/agent-repeated-targets-20261130",
+    "sha": "0091f39da4c1cc1fcc4836a02cb48a5ddb4fb192",
+    "model_available": true,
+    "model_sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/agent-scientific-notation-20261130",
+    "sha": "b868aaa723dca32bbe0be36dd3071cd1033e407a",
+    "model_available": true,
+    "model_sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/agent-train-turn-endings",
+    "sha": "433cd5a94517a2b657827bbf7b1113340fd8d833",
+    "model_available": true,
+    "model_sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/api-inference-event-loop",
+    "sha": "2de4dcb45e5262d9a69e9ad21e884667056b0cb9",
+    "model_available": true,
+    "model_sha256": "548f1203282dccb3be43227b11463f469b976afbab614df52828bdd246c3786f",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/api-length-finish",
+    "sha": "df771bfee76f08c5d1e0d264d47c5388205897bb",
+    "model_available": true,
+    "model_sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/api-parameter-validation",
+    "sha": "955a15345c48e1439b8469874ba8e2ba55542270",
+    "model_available": true,
+    "model_sha256": "548f1203282dccb3be43227b11463f469b976afbab614df52828bdd246c3786f",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/api-text-content-parts",
+    "sha": "c38f380669795044ebc757e11f0257d3599b11bb",
+    "model_available": true,
+    "model_sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/api-tool-arguments-json",
+    "sha": "2327805326f7964e61abe66236c98a51374eb9e8",
+    "model_available": true,
+    "model_sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/attention-bool-mask",
+    "sha": "767dd65859f06e7ab9534771fae629c53dc3f2b2",
+    "model_available": true,
+    "model_sha256": "b680baf6e030fc843eab7ca52735e21a3e865e124156fb64d094e8d879327b0f",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/causal-loss-fp32-reduction",
+    "sha": "8d4be333c4e418b879b39aa84931a929cceb5e7b",
+    "model_available": true,
+    "model_sha256": "415ae1b2db1bfc93e0f7254054dab3a2f8a4f33afb9fd8df1fce8409614084f9",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/checkpoint-update-boundaries",
+    "sha": "1f3d49a1c2eeedb294e3c0018c5cdc1c5b51f559",
+    "model_available": true,
+    "model_sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/consistent-unit-conversion-20261123",
+    "sha": "5f3454944ba35b2342bd6d45ff0eeab92edf5dee",
+    "model_available": true,
+    "model_sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/conversion-complete-base",
+    "sha": "79085785a9d00b108f4051613e525c8980b99775",
+    "model_available": true,
+    "model_sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/conversion-tokenizer-path",
+    "sha": "991d9f6ffbdb55ad591739282a5a73900b699f18",
+    "model_available": true,
+    "model_sha256": "548f1203282dccb3be43227b11463f469b976afbab614df52828bdd246c3786f",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/decode-single-token-sdpa",
+    "sha": "5b10cb055a9e744786b8b635362f310e9144e2d2",
+    "model_available": true,
+    "model_sha256": "b1a709e8bc8199d20fcc6d47c3ad0a9d7dbc7b4387f82c67fb183c670f7fe8f3",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/distillation-empty-supervision",
+    "sha": "141c830464bd4f6387c94380a01cb2fe920ae0af",
+    "model_available": true,
+    "model_sha256": "548f1203282dccb3be43227b11463f469b976afbab614df52828bdd246c3786f",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/distillation-release-teacher-logits-20261123",
+    "sha": "ac587db759c2cc9d794b20c4aef53dcc3d4bd4f5",
+    "model_available": true,
+    "model_sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/distillation-router-loss",
+    "sha": "c00eb1bd32c34c41859f1879642dc64746a560a2",
+    "model_available": true,
+    "model_sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/distillation-teacher-autocast",
+    "sha": "c39d8802e48dce97cdcd1551f304b33d3c293979",
+    "model_available": true,
+    "model_sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/dpo-fp32-log-probs",
+    "sha": "45ff8d48d4613028e32276d3060df001ada9ec44",
+    "model_available": true,
+    "model_sha256": "548f1203282dccb3be43227b11463f469b976afbab614df52828bdd246c3786f",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/dpo-release-reference-logits",
+    "sha": "5ed7373aebe40eed74a6e812c835e69fd1e05545",
+    "model_available": true,
+    "model_sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/dpo-truncated-preference-pairs-20261130",
+    "sha": "7ae650ce668dcacdb0f77f19dfe7ec6a4594431c",
+    "model_available": true,
+    "model_sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/generation-batch-order",
+    "sha": "b5cf2e08c95ae3aa28b664d1a7faa78e56bbf838",
+    "model_available": true,
+    "model_sha256": "8a5b8f34d83bc5ebdb681b2b39cd06a0edd031d266895fd05402ad62e3c448f4",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/generation-greedy-temperature",
+    "sha": "5f69faf966c964ce549b54e4525c3640e694cba2",
+    "model_available": true,
+    "model_sha256": "ca91db560d94ca872a5d8c7523beadb23a1d7ad26b610014dd346a8df3b77b12",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/generation-last-logits",
+    "sha": "32a8129292c649a886fce4d0976f1b9d3fda4f96",
+    "model_available": true,
+    "model_sha256": "b9ee23912b177029cf5132b6b35e383ff29f54a42edc441f2954b93e23918992",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/generation-multiple-eos",
+    "sha": "2be3b366aa842a751bd7a1cf8e2f974c6babfbff",
+    "model_available": true,
+    "model_sha256": "0d7e7d77a4af18f84b536560e59107d2f8957d3ec46849a815a5e3ef0b46de77",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/generation-stopping-criteria",
+    "sha": "93092e5d87b3b09d0fd3944d5bc217fbaf60ffe0",
+    "model_available": true,
+    "model_sha256": "4e3a2929df80a78e40c3a717dac7bc9a28fb71d41ad06a8af5ed029077527088",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/generation-top-k-vocab",
+    "sha": "9038577dd5b7f3cf6e850f9de116c359df16f7da",
+    "model_available": true,
+    "model_sha256": "3a84988e9b8a41ff1bc5d11a9375d45f3fae75f4f0d13bde5f77a9b1bbb4a953",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/load-checkpoint-on-cpu",
+    "sha": "afc2a224cbb689929c530ed21ebbb0edf9527a7a",
+    "model_available": true,
+    "model_sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/lora-checkpoint-required-weights",
+    "sha": "690228a4b60ef9847b6fa0b7aac0adb30fd7ce50",
+    "model_available": true,
+    "model_sha256": "548f1203282dccb3be43227b11463f469b976afbab614df52828bdd246c3786f",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/lora-match-layer-dtype",
+    "sha": "e68970bc62a06bc359b03ac1895c3f1cdb184940",
+    "model_available": true,
+    "model_sha256": "548f1203282dccb3be43227b11463f469b976afbab614df52828bdd246c3786f",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/lora-merge-fp32",
+    "sha": "5240cc8133081c0a140c43f1b22a63133ed15d7e",
+    "model_available": true,
+    "model_sha256": "548f1203282dccb3be43227b11463f469b976afbab614df52828bdd246c3786f",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/lora-stable-injection",
+    "sha": "d7491ef7f4e277820a54d2edcfc76750a63d7400",
+    "model_available": true,
+    "model_sha256": "548f1203282dccb3be43227b11463f469b976afbab614df52828bdd246c3786f",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/mask-moe-router-aux-padding-20261124",
+    "sha": "5d2abd5a58e6ccf460c536691883806f225ecd78",
+    "model_available": true,
+    "model_sha256": "4361aa4d0f1625cfbf80cf4c0a36b9618b6709949d0ef01528333dfd124ad614",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/moe-aux-topk-normalization",
+    "sha": "27dd0fec9271c64cd8f5b809659277f4477e98a9",
+    "model_available": true,
+    "model_sha256": "e656211585d2a9f827eb6dd8a7d9ea24ecf5dbf42e340998637086941991840c",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/moe-router-softmax-fp32",
+    "sha": "b3e2564b66187bc1b7c048451a0a0c57b5f688d6",
+    "model_available": true,
+    "model_sha256": "6a559ba6e3889eb86c8e61eaa9c69f56ce3cd67e2ef3f50d2000782726513642",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/ppo-preserve-prompt-tail-20261124",
+    "sha": "6515654a54d40bc26aeaedc7f9d271ed98c029c1",
+    "model_available": true,
+    "model_sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/ppo-single-critic-norm",
+    "sha": "5240635fce0f0653ee4e2f8711857c90835a6b83",
+    "model_available": true,
+    "model_sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/ppo-stop-at-kl-limit",
+    "sha": "0fc3dcce93f421e409606ff570cad242d4c466df",
+    "model_available": true,
+    "model_sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/preserve-yarn-config-20261128",
+    "sha": "0988193896f170909d1f7580b4a25fe11a484440",
+    "model_available": true,
+    "model_sha256": "29416652f427c321013029b967f677158d613700fdf933edbd1a41a47977fdb6",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/qwen-export-config",
+    "sha": "23c7efa1ea9f1aa6fbf1d8a2270a9e7c690a09cd",
+    "model_available": true,
+    "model_sha256": "548f1203282dccb3be43227b11463f469b976afbab614df52828bdd246c3786f",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/repetition-mask-padding-20261127",
+    "sha": "2ec9246b32f97fd26a003b5938e9aa58ae15d0ff",
+    "model_available": true,
+    "model_sha256": "dd926eacc99b5dedefa03c4db6fde93b878c9f18088315aae48ac6f4ccc2739d",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/residual-accumulation-scale",
+    "sha": "4fdb0609a5098d17cf3539d8454115058940fe75",
+    "model_available": true,
+    "model_sha256": "548f1203282dccb3be43227b11463f469b976afbab614df52828bdd246c3786f",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/sglang-rollout-integrity",
+    "sha": "b18b55af63d5e63bccc711cbca72a2e0dcbc06bf",
+    "model_available": true,
+    "model_sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/stop-abandoned-stream-generation-20261123",
+    "sha": "e6973168b07bf2131c47e5eb83fcfcb36ad3edfd",
+    "model_available": true,
+    "model_sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/tool-eval-budget",
+    "sha": "3fcad5be245721b76254f2efcab8edd4a2ee0afc",
+    "model_available": true,
+    "model_sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/tool-requested-timezone",
+    "sha": "96d91603301c285d8b26263fd05fa1642ca610b2",
+    "model_available": true,
+    "model_sha256": "548f1203282dccb3be43227b11463f469b976afbab614df52828bdd246c3786f",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/web-generation-budget",
+    "sha": "c7f395c5e71b77b035641c66cc76b1f01b9a25c6",
+    "model_available": true,
+    "model_sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/web-stream-generation-errors-20261124",
+    "sha": "6b7d6a003534f3f8047bd478ad396c08641f2f80",
+    "model_available": true,
+    "model_sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/fix/web-tool-history",
+    "sha": "6f5f3cec12152391737a2ba7a2fb52e5de5f255c",
+    "model_available": true,
+    "model_sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/master",
+    "sha": "2de2308d71750b44d56fd28cd8756239eee18957",
+    "model_available": true,
+    "model_sha256": "548f1203282dccb3be43227b11463f469b976afbab614df52828bdd246c3786f",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/perf/amortize-native-kv-cache-growth-20261130b",
+    "sha": "26af01174bd73dda0bc7f46bd5fcc1bd97bbe97c",
+    "model_available": true,
+    "model_sha256": "5abbc5ddf171d477535f8d959df88dd78d52fea865e67afd64f6897c347afe86",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/perf/loss-only-supervised-projection-20261124",
+    "sha": "c1b5380bc35e822601718ae8b64ab1bada4d9779",
+    "model_available": true,
+    "model_sha256": "beb1c0927e1bc21ebbe5ab43bf3032982715192fb61b51cc49f6c348076d7dbb",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/perf/reuse-rollout-token-logprobs-20261130b",
+    "sha": "c4e209b0461b2375debff92c5762b889257f80a9",
+    "model_available": true,
+    "model_sha256": "83c197a2fbcd0031309b87eb25664094b3486b33122284b43c25a8f6edf527d3",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/perf/rl-policy-logits-lifetime-20261130",
+    "sha": "cbd360cb6cb7b18bcf1a4ef871419cbc94bb3634",
+    "model_available": true,
+    "model_sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/perf/skip-moe-autograd-work-in-rollouts-20261130b",
+    "sha": "9f37d09a7373d5bb8a3ca4284959f11f85f1879c",
+    "model_available": true,
+    "model_sha256": "9bac6573caf52d27d41b2da15b84acc9b20b294ccb74482283cf631b131715bb",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/validation/20261130-agent-repeated",
+    "sha": "2201fe062e6149c5654b0966a64867380700dd92",
+    "model_available": true,
+    "model_sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/validation/20261130-agent-scientific",
+    "sha": "2edd42a1fe4e40bd1f6a50cffe0a0ef5e75baa93",
+    "model_available": true,
+    "model_sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/validation/20261130-dpo-truncation",
+    "sha": "b239f10e01754568fde3e90cd67deb94d62f591d",
+    "model_available": true,
+    "model_sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/validation/20261130-rl-logits",
+    "sha": "9c01d16b5702b52bec8368f01fdfba3cc79c6f1a",
+    "model_available": true,
+    "model_sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/validation/20261130b-kv-cache-growth",
+    "sha": "c519f8078a3a09ceb9ce9d4514ad169851c9d653",
+    "model_available": true,
+    "model_sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/validation/20261130b-moe-inference",
+    "sha": "e4bbb543e9c8c18e6145eeecfdbf78674ed29941",
+    "model_available": true,
+    "model_sha256": "9bac6573caf52d27d41b2da15b84acc9b20b294ccb74482283cf631b131715bb",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/validation/20261130b-rollout-logprobs",
+    "sha": "e96e40c07867a60352415f4cf32313ab405bf499",
+    "model_available": true,
+    "model_sha256": "83c197a2fbcd0031309b87eb25664094b3486b33122284b43c25a8f6edf527d3",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/verification/kv-cache-growth-20261130b",
+    "sha": "9cd645d4772c86e59201517fb0f3ae7f8eafddcb",
+    "model_available": true,
+    "model_sha256": "5abbc5ddf171d477535f8d959df88dd78d52fea865e67afd64f6897c347afe86",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/verification/minimind-20261120",
+    "sha": "a2a30a7a57fd52c62138690612b6405d137eb82d",
+    "model_available": true,
+    "model_sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/verification/moe-inference-20261130b",
+    "sha": "96153143c3d634818d05d4661c6217f72f10f0a8",
+    "model_available": true,
+    "model_sha256": "9bac6573caf52d27d41b2da15b84acc9b20b294ccb74482283cf631b131715bb",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  },
+  {
+    "ref": "afloat/verification/rollout-logprobs-20261130b",
+    "sha": "3bc11da7f83d9c607e8aebe28dbf37f74da1d8e5",
+    "model_available": true,
+    "model_sha256": "83c197a2fbcd0031309b87eb25664094b3486b33122284b43c25a8f6edf527d3",
+    "initialization_hooks": [],
+    "rope_buffer_lines": [
+      "self.register_buffer(\"freqs_cos\", freqs_cos, persistent=False)",
+      "if self.freqs_cos[0, 0] == 0:"
+    ]
+  }
+]

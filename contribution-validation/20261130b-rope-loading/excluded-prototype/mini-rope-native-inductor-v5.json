@@ -1,0 +1,35 @@
+{
+  "torch": "2.15.0+cpu",
+  "transformers": "5.22.2",
+  "backend": "inductor",
+  "fullgraph": true,
+  "cpu_affinity": [
+    3
+  ],
+  "source_sha256": "732756a13bbc147f669ed62dba3d7818bab333ac81142a1e8a04af754b48d8c5",
+  "variants": {
+    "before": {
+      "graph_count": 3,
+      "graph_break_count": 2,
+      "break_reasons": [
+        "GraphCompileReason(reason='generic_jump TensorVariable()', user_stack=[<FrameSummary file /workspace/scratch/bca8d20cf45d/more_new/minimind-kv-baseline-model.py, line 221 in forward>], graph_break=True)"
+      ],
+      "fullgraph_error": "Data-dependent branching\n  Explanation: Detected data-dependent branching (e.g. `if my_tensor.sum() > 0:`). Dynamo does not support tracing dynamic control flow.\n\n      The branch condition involves a tensor computed as follows:\n        # File \"/workspace/scratch/bca8d20cf45d/more_new/minimind-kv-baseline-model.py\", line 221, in forward, code: if self.freqs_cos[0, 0] == 0:\n        l_self_modules_model_buffers_freqs_cos_: graph input (L_self_modules_model_buffers_freqs_cos_)\n    \n        # File \"/workspace/scratch/bca8d20cf45d/more_new/minimind-kv-baseline-model.py\", line 221, in forward, code: if self.freqs_cos[0, 0] == 0:\n        getitem = getitem(l_self_modules_model_buffers_freqs_cos_, (0, 0))\n    \n        # File \"/workspace/scratch/bca8d20cf45d/more_new/minimind-kv-baseline-model.py\", line 221, in forward, code: if self.freqs_cos[0, 0] == 0:\n        eq = eq(getitem, 0)\n    \n  Hint: For the common pattern `if tensor_cond: x = transform(x)` (e.g. clamping inf/nan values), consider making the code branchless by always applying the transform. Operations like torch.clamp, torch.nan_to_num, and torch.where are typically no-ops on well-behaved inputs and compile without graph breaks.\n  Hint: This graph break is fundamental - it is unlikely that Dynamo will ever be able to trace through your code. Consider finding a workaround.\n  Hint: Use `torch.cond` to express dynamic control flow.\n\n  Developer debug context: attempted to jump with TensorVariable()\n\n For more details about this graph break, please visit: https://meta-pytorch.github.io/compile-graph-break-site/gb/gb0170.html\n\nfrom user code:\n   File \"/workspace/scratch/bca8d20cf45d/more_new/minimind-kv-baseline-model.py\", line 251, in forward\n    hidden_states, past_key_values, aux_loss = self.model(input_ids, attention_mask, past_key_values, use_cache, **kwargs)\n                                               ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/bca8d20cf45d/more_new/minimind-kv-baseline-model.py\", line 221, in forward\n    if self.freqs_cos[0, 0] == 0:\n       ^^^^^^^^^^^^^^^^^^^^^^^^^\n\nSet TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS=\"+dynamo\"\n",
+      "fullgraph_succeeded": false,
+      "compile_and_first_backward_wall_s": 0.09965224100051273,
+      "max_process_rss_kib": 465756
+    },
+    "after": {
+      "graph_count": 1,
+      "graph_break_count": 0,
+      "break_reasons": [],
+      "fullgraph_succeeded": true,
+      "logits_max_difference": 1.1920928955078125e-07,
+      "loss_difference": 4.76837158203125e-07,
+      "gradient_max_difference": 4.470348358154297e-08,
+      "parameter_gradients_checked": 24,
+      "compile_and_first_backward_wall_s": 56.385273361000145,
+      "max_process_rss_kib": 546280
+    }
+  }
+}

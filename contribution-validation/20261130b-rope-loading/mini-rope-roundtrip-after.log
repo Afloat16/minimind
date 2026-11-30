@@ -1,0 +1,37 @@
+/workspace/scratch/bca8d20cf45d/st-py/lib/python3.12/site-packages/transformers/configuration_utils.py:723: FutureWarning: `rope_scaling` is deprecated and will be removed in a future version. Set `rope_parameters` instead, with `rope_type` and `rope_theta` included.
+  warnings.warn(
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 308.34it/s]
+
+Loading weights:   0%|          | 0/24 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 24/24 [00:00<00:00, 29017.96it/s]
+{"iteration": 0, "first_cos_before_forward": 1.0, "cos_before_correct": true, "sin_before_correct": true, "cos_after_correct": true, "sin_after_correct": true, "logits_bitwise_equal": true, "logits_max_difference": 0.0, "logits_finite": true}
+
+Loading weights:   0%|          | 0/24 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 24/24 [00:00<00:00, 37588.98it/s]
+{"iteration": 1, "first_cos_before_forward": 1.0, "cos_before_correct": true, "sin_before_correct": true, "cos_after_correct": true, "sin_after_correct": true, "logits_bitwise_equal": true, "logits_max_difference": 0.0, "logits_finite": true}
+
+Loading weights:   0%|          | 0/24 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 24/24 [00:00<00:00, 21964.50it/s]
+{"iteration": 2, "first_cos_before_forward": 1.0, "cos_before_correct": true, "sin_before_correct": true, "cos_after_correct": true, "sin_after_correct": true, "logits_bitwise_equal": true, "logits_max_difference": 0.0, "logits_finite": true}
+
+Loading weights:   0%|          | 0/24 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 24/24 [00:00<00:00, 34332.64it/s]
+{"iteration": 3, "first_cos_before_forward": 1.0, "cos_before_correct": true, "sin_before_correct": true, "cos_after_correct": true, "sin_after_correct": true, "logits_bitwise_equal": true, "logits_max_difference": 0.0, "logits_finite": true}
+
+Loading weights:   0%|          | 0/24 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 24/24 [00:00<00:00, 17688.16it/s]
+{"iteration": 4, "first_cos_before_forward": 1.0, "cos_before_correct": true, "sin_before_correct": true, "cos_after_correct": true, "sin_after_correct": true, "logits_bitwise_equal": true, "logits_max_difference": 0.0, "logits_finite": true}
+
+Loading weights:   0%|          | 0/24 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 24/24 [00:00<00:00, 21336.01it/s]
+{"iteration": 5, "first_cos_before_forward": 1.0, "cos_before_correct": true, "sin_before_correct": true, "cos_after_correct": true, "sin_after_correct": true, "logits_bitwise_equal": true, "logits_max_difference": 0.0, "logits_finite": true}
+
+Loading weights:   0%|          | 0/24 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 24/24 [00:00<00:00, 37241.32it/s]
+{"iteration": 6, "first_cos_before_forward": 1.0, "cos_before_correct": true, "sin_before_correct": true, "cos_after_correct": true, "sin_after_correct": true, "logits_bitwise_equal": true, "logits_max_difference": 0.0, "logits_finite": true}
+
+Loading weights:   0%|          | 0/24 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 24/24 [00:00<00:00, 11823.27it/s]
+{"iteration": 7, "first_cos_before_forward": 1.0, "cos_before_correct": true, "sin_before_correct": true, "cos_after_correct": true, "sin_after_correct": true, "logits_bitwise_equal": true, "logits_max_difference": 0.0, "logits_finite": true}

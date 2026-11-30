@@ -1,0 +1,593 @@
+FFFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+____ test_checkpoint_roundtrip_initializes_nonpersistent_rope[dtype0-False] ____
+
+tmp_path = PosixPath('/workspace/scratch/bca8d20cf45d/more_new/minimind-rope/pytest-of-agent/pytest-0/test_checkpoint_roundtrip_init0')
+yarn = False, dtype = torch.float32
+
+    @pytest.mark.parametrize('yarn', [False, True])
+    @pytest.mark.parametrize('dtype', [torch.float32, torch.bfloat16])
+    def test_checkpoint_roundtrip_initializes_nonpersistent_rope(tmp_path, yarn, dtype):
+        original = make_model(yarn)
+        original.save_pretrained(tmp_path)
+        loaded = MiniMindForCausalLM.from_pretrained(tmp_path, dtype=dtype, local_files_only=True).eval()
+        cosine, sine = precompute_freqs_cis(dim=loaded.config.head_dim,
+                                          end=loaded.config.max_position_embeddings,
+                                          rope_base=loaded.config.rope_theta,
+                                          rope_scaling=loaded.config.rope_scaling)
+>       torch.testing.assert_close(loaded.model.freqs_cos, cosine.to(loaded.model.freqs_cos), rtol=0, atol=0)
+E       AssertionError: Tensor-likes are not equal!
+E       
+E       Mismatched elements: 1024 / 1024 (100.0%)
+E       Greatest absolute difference: nan at index (15, 7)
+E       Greatest relative difference: nan at index (15, 7)
+
+tests/test_rope_initialization.py:31: AssertionError
+----------------------------- Captured stderr call -----------------------------
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 271.23it/s]
+
+Loading weights:   0%|          | 0/24 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 24/24 [00:00<00:00, 17284.22it/s]
+____ test_checkpoint_roundtrip_initializes_nonpersistent_rope[dtype0-True] _____
+
+tmp_path = PosixPath('/workspace/scratch/bca8d20cf45d/more_new/minimind-rope/pytest-of-agent/pytest-0/test_checkpoint_roundtrip_init1')
+yarn = True, dtype = torch.float32
+
+    @pytest.mark.parametrize('yarn', [False, True])
+    @pytest.mark.parametrize('dtype', [torch.float32, torch.bfloat16])
+    def test_checkpoint_roundtrip_initializes_nonpersistent_rope(tmp_path, yarn, dtype):
+        original = make_model(yarn)
+        original.save_pretrained(tmp_path)
+        loaded = MiniMindForCausalLM.from_pretrained(tmp_path, dtype=dtype, local_files_only=True).eval()
+        cosine, sine = precompute_freqs_cis(dim=loaded.config.head_dim,
+                                          end=loaded.config.max_position_embeddings,
+                                          rope_base=loaded.config.rope_theta,
+                                          rope_scaling=loaded.config.rope_scaling)
+>       torch.testing.assert_close(loaded.model.freqs_cos, cosine.to(loaded.model.freqs_cos), rtol=0, atol=0)
+E       AssertionError: Tensor-likes are not equal!
+E       
+E       Mismatched elements: 32768 / 32768 (100.0%)
+E       Greatest absolute difference: 1.8378205719217635e+37 at index (45, 7)
+E       Greatest relative difference: 1.5420527395247051e+38 at index (58, 4)
+
+tests/test_rope_initialization.py:31: AssertionError
+----------------------------- Captured stderr call -----------------------------
+[transformers] The explicitly set RoPE scaling factor (config.rope_parameters['factor'] = 16) does not match the ratio implicitly set by other parameters (implicit factor = post-yarn context length / pre-yarn context length = config.max_position_embeddings / config.rope_parameters['original_max_position_embeddings'] = 2.0). Using the explicit factor (16) in YaRN. This may cause unexpected behaviour in model usage, please correct the 'original_max_position_embeddings' fields in the model config.
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 568.72it/s]
+
+Loading weights:   0%|          | 0/24 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 24/24 [00:00<00:00, 20962.79it/s]
+------------------------------ Captured log call -------------------------------
+WARNING  transformers.modeling_rope_utils:logging.py:340 The explicitly set RoPE scaling factor (config.rope_parameters['factor'] = 16) does not match the ratio implicitly set by other parameters (implicit factor = post-yarn context length / pre-yarn context length = config.max_position_embeddings / config.rope_parameters['original_max_position_embeddings'] = 2.0). Using the explicit factor (16) in YaRN. This may cause unexpected behaviour in model usage, please correct the 'original_max_position_embeddings' fields in the model config.
+____ test_checkpoint_roundtrip_initializes_nonpersistent_rope[dtype1-False] ____
+
+tmp_path = PosixPath('/workspace/scratch/bca8d20cf45d/more_new/minimind-rope/pytest-of-agent/pytest-0/test_checkpoint_roundtrip_init2')
+yarn = False, dtype = torch.bfloat16
+
+    @pytest.mark.parametrize('yarn', [False, True])
+    @pytest.mark.parametrize('dtype', [torch.float32, torch.bfloat16])
+    def test_checkpoint_roundtrip_initializes_nonpersistent_rope(tmp_path, yarn, dtype):
+        original = make_model(yarn)
+        original.save_pretrained(tmp_path)
+        loaded = MiniMindForCausalLM.from_pretrained(tmp_path, dtype=dtype, local_files_only=True).eval()
+        cosine, sine = precompute_freqs_cis(dim=loaded.config.head_dim,
+                                          end=loaded.config.max_position_embeddings,
+                                          rope_base=loaded.config.rope_theta,
+                                          rope_scaling=loaded.config.rope_scaling)
+>       torch.testing.assert_close(loaded.model.freqs_cos, cosine.to(loaded.model.freqs_cos), rtol=0, atol=0)
+E       AssertionError: Tensor-likes are not equal!
+E       
+E       Mismatched elements: 1024 / 1024 (100.0%)
+E       Greatest absolute difference: nan at index (86, 5)
+E       Greatest relative difference: nan at index (86, 5)
+
+tests/test_rope_initialization.py:31: AssertionError
+----------------------------- Captured stderr call -----------------------------
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 599.36it/s]
+
+Loading weights:   0%|          | 0/24 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 24/24 [00:00<00:00, 19298.94it/s]
+____ test_checkpoint_roundtrip_initializes_nonpersistent_rope[dtype1-True] _____
+
+tmp_path = PosixPath('/workspace/scratch/bca8d20cf45d/more_new/minimind-rope/pytest-of-agent/pytest-0/test_checkpoint_roundtrip_init3')
+yarn = True, dtype = torch.bfloat16
+
+    @pytest.mark.parametrize('yarn', [False, True])
+    @pytest.mark.parametrize('dtype', [torch.float32, torch.bfloat16])
+    def test_checkpoint_roundtrip_initializes_nonpersistent_rope(tmp_path, yarn, dtype):
+        original = make_model(yarn)
+        original.save_pretrained(tmp_path)
+        loaded = MiniMindForCausalLM.from_pretrained(tmp_path, dtype=dtype, local_files_only=True).eval()
+        cosine, sine = precompute_freqs_cis(dim=loaded.config.head_dim,
+                                          end=loaded.config.max_position_embeddings,
+                                          rope_base=loaded.config.rope_theta,
+                                          rope_scaling=loaded.config.rope_scaling)
+>       torch.testing.assert_close(loaded.model.freqs_cos, cosine.to(loaded.model.freqs_cos), rtol=0, atol=0)
+E       AssertionError: Tensor-likes are not equal!
+E       
+E       Mismatched elements: 32768 / 32768 (100.0%)
+E       Greatest absolute difference: 1.8378205719217635e+37 at index (45, 7)
+E       Greatest relative difference: 1.5420527395247051e+38 at index (58, 4)
+
+tests/test_rope_initialization.py:31: AssertionError
+----------------------------- Captured stderr call -----------------------------
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 761.49it/s]
+
+Loading weights:   0%|          | 0/24 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 24/24 [00:00<00:00, 30963.79it/s]
+_________ test_dense_forward_can_be_compiled_as_one_full_graph[False] __________
+
+with_labels = False
+
+    @pytest.mark.parametrize('with_labels', [False, True])
+    def test_dense_forward_can_be_compiled_as_one_full_graph(with_labels):
+        model = make_model()
+        reference = copy.deepcopy(model)
+        tokens = torch.arange(24).reshape(2, 12)
+        labels = tokens if with_labels else None
+        compiled = torch.compile(model, backend='eager', fullgraph=True)
+        expected = reference(tokens, labels=labels)
+>       actual = compiled(tokens, labels=labels)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rope_initialization.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../lerobot-py/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py:563: in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../lerobot-py/lib/python3.12/site-packages/torch/nn/modules/module.py:1787: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../lerobot-py/lib/python3.12/site-packages/torch/nn/modules/module.py:1798: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = (tensor([[ 0,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11],
+        [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]]),)
+kwargs = {'labels': None}
+
+    @functools.wraps(fn)
+    def compile_wrapper(*args: Any, **kwargs: Any) -> Any:
+        # NB: function calls here could change global state (e.g. random state)
+        # and that can result in different behavior between eager and compiled!
+        # In particular, we don't have control over internal functions like justknobs_check
+        # called in _maybe_set_eval_frame.
+        # Unlike in eval_frame_cpp.cpp/convert_frame.py, we don't attempt to restore global state
+        # due to additional overhead costs.
+        prior = set_eval_frame(None)
+        prior_error_on_nested_compile: bool | None = None
+        fullgraph_count_enabled = False
+        # Fake propagation and AOT metadata collection execute user
+        # subclass code under active fake/functional modes. Nested compile
+        # must run the original function in those regions.  Still honor
+        # explicit/internal requests to compile during FX tracing: HOP export
+        # depends on its internal compile to preserve HOPs, and some tests
+        # intentionally enable force_compile_during_fx_trace to get nested
+        # subgraphs.
+        if (
+            _is_eager_on_nested_compile()
+            and not config.force_compile_during_fx_trace
+        ):
+            from torch._higher_order_ops.utils import _in_hop_compile
+    
+            if not _in_hop_compile():
+                try:
+                    return fn(*args, **kwargs)
+                finally:
+                    _maybe_set_eval_frame(prior)
+    
+        if self.fullgraph:
+            prior_error_on_nested_compile = set_fullgraph_error_on_nested_compile(
+                torch._dynamo.config.error_on_dynamo_callback_in_fullgraph_compiled_code
+            )
+            if not self.export:
+                fullgraph_count_enabled = set_fullgraph_compiled_frame_count(0) < 0
+                if fullgraph_count_enabled:
+                    reset_skip_reasons()
+        try:
+            # We shouldn't compile inside kernel invocation.
+            if tracing_context := torch._guards.TracingContext.try_get():
+                if (
+                    tracing_context.fake_mode is not None
+                    and tracing_context.fake_mode.in_kernel_invocation
+                ):
+                    return fn(*args, **kwargs)
+            # Skip nested compile during export (but not HOP internal compile)
+            # Only skip if there's an active TracingContext (nested), not for top-level export
+            if (
+                torch.compiler.is_exporting()
+                and not config.force_compile_during_fx_trace
+            ):
+                from torch._higher_order_ops.utils import _in_hop_compile
+    
+                if not _in_hop_compile():
+                    if torch._guards.TracingContext.try_get() is not None:
+                        return fn(*args, **kwargs)
+            # Skip nested compile - just inline the function
+            if (
+                is_fx_symbolic_tracing()
+                and not config.force_compile_during_fx_trace
+            ):
+                if config.error_on_nested_fx_trace:
+                    raise RuntimeError(
+                        "Detected that you are using FX to symbolically trace "
+                        "a dynamo-optimized function. This is not supported at the moment."
+                    )
+                else:
+                    return fn(*args, **kwargs)
+    
+            if is_jit_tracing():
+                raise RuntimeError(
+                    "Detected that you are using FX to torch.jit.trace "
+                    "a dynamo-optimized function. This is not supported at the moment."
+                )
+    
+            cleanups = [enter() for enter in self.enter_exit_hooks]
+            prior_skip_guard_eval_unsafe = set_skip_guard_eval_unsafe(
+                _is_skip_guard_eval_unsafe_stance()
+            )
+            prior_isolate_recompiles_id = set_eval_frame_isolate_recompiles_id(
+                self._isolate_recompiles_id
+            )
+            prior_error_on_graph_break = None
+            if not self.fullgraph and self.error_on_graph_break is not None:
+                current_error_on_graph_break = _get_error_on_graph_break()
+                if current_error_on_graph_break != self.error_on_graph_break:
+                    prior_error_on_graph_break = current_error_on_graph_break
+                    _set_error_on_graph_break(self.error_on_graph_break)
+    
+            # Ensure that if an assertion occurs after graph pushes
+            # something onto the DynamicLayerStack then we pop it off (the
+            # constructed graph code isn't guarded with try/finally).
+            #
+            # This used to be a context but putting a `with` here is a noticeable
+            # perf regression (#126293)
+            saved_dynamic_layer_stack_depth = (
+                torch._C._functorch.get_dynamic_layer_stack_depth()
+            )
+    
+            _maybe_set_eval_frame(_callback_from_stance(callback))
+    
+            # Snapshot the local dispatch key set onto a C++ thread-local
+            # stack so it can be restored after the compiled call, matching
+            # the old _ForceDispatchKeyGuard behavior. Keeping the snapshot
+            # in C++ avoids constructing pybind11 DispatchKeySet /
+            # context-manager instances on every compiled call. The restore
+            # runs in the outer finally below (after the inner finally, i.e.
+            # after pop_dynamic_layer_stack) so the save/restore stack stays
+            # balanced even if the inner finally itself raises (e.g. the
+            # fullgraph "found no compiled frames" error).
+            torch._C._dynamo_save_local_dispatch_key_set()
+            try:
+                call_succeeded = False
+                try:
+                    result = fn(*args, **kwargs)
+                    call_succeeded = True
+                except (Unsupported, UncapturedHigherOrderOpError, UserError) as e:
+                    if config.verbose:
+                        raise
+                    # strip internal tracebacks from causes
+                    cur_exn: BaseException = e
+                    while cur_exn.__cause__ is not None:
+                        cur_exn.__cause__.with_traceback(None)
+                        cur_exn = cur_exn.__cause__
+    
+>                   raise e.with_traceback(
+                        None
+                    ) from e.__cause__  # User compiler error
+E                   torch._dynamo.exc.Unsupported: Data-dependent branching
+E                     Explanation: Detected data-dependent branching (e.g. `if my_tensor.sum() > 0:`). Dynamo does not support tracing dynamic control flow.
+E                   
+E                         The branch condition involves a tensor computed as follows:
+E                           # File "/workspace/scratch/bca8d20cf45d/more_new/minimind-rope/model/model_minimind.py", line 221, in forward, code: if self.freqs_cos[0, 0] == 0:
+E                           l_self_modules_model_buffers_freqs_cos_: graph input (L_self_modules_model_buffers_freqs_cos_)
+E                       
+E                           # File "/workspace/scratch/bca8d20cf45d/more_new/minimind-rope/model/model_minimind.py", line 221, in forward, code: if self.freqs_cos[0, 0] == 0:
+E                           getitem = getitem(l_self_modules_model_buffers_freqs_cos_, (0, 0))
+E                       
+E                           # File "/workspace/scratch/bca8d20cf45d/more_new/minimind-rope/model/model_minimind.py", line 221, in forward, code: if self.freqs_cos[0, 0] == 0:
+E                           eq = eq(getitem, 0)
+E                       
+E                     Hint: For the common pattern `if tensor_cond: x = transform(x)` (e.g. clamping inf/nan values), consider making the code branchless by always applying the transform. Operations like torch.clamp, torch.nan_to_num, and torch.where are typically no-ops on well-behaved inputs and compile without graph breaks.
+E                     Hint: This graph break is fundamental - it is unlikely that Dynamo will ever be able to trace through your code. Consider finding a workaround.
+E                     Hint: Use `torch.cond` to express dynamic control flow.
+E                   
+E                     Developer debug context: attempted to jump with TensorVariable()
+E                   
+E                    For more details about this graph break, please visit: https://meta-pytorch.github.io/compile-graph-break-site/gb/gb0170.html
+E                   
+E                   from user code:
+E                      File "/workspace/scratch/bca8d20cf45d/more_new/minimind-rope/model/model_minimind.py", line 251, in forward
+E                       hidden_states, past_key_values, aux_loss = self.model(input_ids, attention_mask, past_key_values, use_cache, **kwargs)
+E                                                                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                     File "/workspace/scratch/bca8d20cf45d/more_new/minimind-rope/model/model_minimind.py", line 221, in forward
+E                       if self.freqs_cos[0, 0] == 0:
+E                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   
+E                   Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+
+../../lerobot-py/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py:1276: Unsupported
+------------------------------ Captured log call -------------------------------
+DEBUG    torch.__trace:utils.py:2473 
+DEBUG    torch.__trace:utils.py:2473 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:convert_frame.py:309 
+DEBUG    torch.__trace:utils.py:2473 
+DEBUG    torch.__trace:utils.py:2473 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:utils.py:2473 
+DEBUG    torch.__trace:utils.py:2473 
+DEBUG    torch.__trace:convert_frame.py:2201 
+DEBUG    torch.__trace:utils.py:2473 
+DEBUG    torch.__trace:utils.py:2473 
+DEBUG    torch.__trace:utils.py:2473 
+DEBUG    torch.__trace:utils.py:2132 
+DEBUG    torch.__trace:utils.py:2473
+__________ test_dense_forward_can_be_compiled_as_one_full_graph[True] __________
+
+with_labels = True
+
+    @pytest.mark.parametrize('with_labels', [False, True])
+    def test_dense_forward_can_be_compiled_as_one_full_graph(with_labels):
+        model = make_model()
+        reference = copy.deepcopy(model)
+        tokens = torch.arange(24).reshape(2, 12)
+        labels = tokens if with_labels else None
+        compiled = torch.compile(model, backend='eager', fullgraph=True)
+        expected = reference(tokens, labels=labels)
+>       actual = compiled(tokens, labels=labels)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rope_initialization.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../lerobot-py/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py:563: in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../lerobot-py/lib/python3.12/site-packages/torch/nn/modules/module.py:1787: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../lerobot-py/lib/python3.12/site-packages/torch/nn/modules/module.py:1798: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = (tensor([[ 0,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11],
+        [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]]),)
+kwargs = {'labels': tensor([[ 0,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11],
+        [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]])}
+
+    @functools.wraps(fn)
+    def compile_wrapper(*args: Any, **kwargs: Any) -> Any:
+        # NB: function calls here could change global state (e.g. random state)
+        # and that can result in different behavior between eager and compiled!
+        # In particular, we don't have control over internal functions like justknobs_check
+        # called in _maybe_set_eval_frame.
+        # Unlike in eval_frame_cpp.cpp/convert_frame.py, we don't attempt to restore global state
+        # due to additional overhead costs.
+        prior = set_eval_frame(None)
+        prior_error_on_nested_compile: bool | None = None
+        fullgraph_count_enabled = False
+        # Fake propagation and AOT metadata collection execute user
+        # subclass code under active fake/functional modes. Nested compile
+        # must run the original function in those regions.  Still honor
+        # explicit/internal requests to compile during FX tracing: HOP export
+        # depends on its internal compile to preserve HOPs, and some tests
+        # intentionally enable force_compile_during_fx_trace to get nested
+        # subgraphs.
+        if (
+            _is_eager_on_nested_compile()
+            and not config.force_compile_during_fx_trace
+        ):
+            from torch._higher_order_ops.utils import _in_hop_compile
+    
+            if not _in_hop_compile():
+                try:
+                    return fn(*args, **kwargs)
+                finally:
+                    _maybe_set_eval_frame(prior)
+    
+        if self.fullgraph:
+            prior_error_on_nested_compile = set_fullgraph_error_on_nested_compile(
+                torch._dynamo.config.error_on_dynamo_callback_in_fullgraph_compiled_code
+            )
+            if not self.export:
+                fullgraph_count_enabled = set_fullgraph_compiled_frame_count(0) < 0
+                if fullgraph_count_enabled:
+                    reset_skip_reasons()
+        try:
+            # We shouldn't compile inside kernel invocation.
+            if tracing_context := torch._guards.TracingContext.try_get():
+                if (
+                    tracing_context.fake_mode is not None
+                    and tracing_context.fake_mode.in_kernel_invocation
+                ):
+                    return fn(*args, **kwargs)
+            # Skip nested compile during export (but not HOP internal compile)
+            # Only skip if there's an active TracingContext (nested), not for top-level export
+            if (
+                torch.compiler.is_exporting()
+                and not config.force_compile_during_fx_trace
+            ):
+                from torch._higher_order_ops.utils import _in_hop_compile
+    
+                if not _in_hop_compile():
+                    if torch._guards.TracingContext.try_get() is not None:
+                        return fn(*args, **kwargs)
+            # Skip nested compile - just inline the function
+            if (
+                is_fx_symbolic_tracing()
+                and not config.force_compile_during_fx_trace
+            ):
+                if config.error_on_nested_fx_trace:
+                    raise RuntimeError(
+                        "Detected that you are using FX to symbolically trace "
+                        "a dynamo-optimized function. This is not supported at the moment."
+                    )
+                else:
+                    return fn(*args, **kwargs)
+    
+            if is_jit_tracing():
+                raise RuntimeError(
+                    "Detected that you are using FX to torch.jit.trace "
+                    "a dynamo-optimized function. This is not supported at the moment."
+                )
+    
+            cleanups = [enter() for enter in self.enter_exit_hooks]
+            prior_skip_guard_eval_unsafe = set_skip_guard_eval_unsafe(
+                _is_skip_guard_eval_unsafe_stance()
+            )
+            prior_isolate_recompiles_id = set_eval_frame_isolate_recompiles_id(
+                self._isolate_recompiles_id
+            )
+            prior_error_on_graph_break = None
+            if not self.fullgraph and self.error_on_graph_break is not None:
+                current_error_on_graph_break = _get_error_on_graph_break()
+                if current_error_on_graph_break != self.error_on_graph_break:
+                    prior_error_on_graph_break = current_error_on_graph_break
+                    _set_error_on_graph_break(self.error_on_graph_break)
+    
+            # Ensure that if an assertion occurs after graph pushes
+            # something onto the DynamicLayerStack then we pop it off (the
+            # constructed graph code isn't guarded with try/finally).
+            #
+            # This used to be a context but putting a `with` here is a noticeable
+            # perf regression (#126293)
+            saved_dynamic_layer_stack_depth = (
+                torch._C._functorch.get_dynamic_layer_stack_depth()
+            )
+    
+            _maybe_set_eval_frame(_callback_from_stance(callback))
+    
+            # Snapshot the local dispatch key set onto a C++ thread-local
+            # stack so it can be restored after the compiled call, matching
+            # the old _ForceDispatchKeyGuard behavior. Keeping the snapshot
+            # in C++ avoids constructing pybind11 DispatchKeySet /
+            # context-manager instances on every compiled call. The restore
+            # runs in the outer finally below (after the inner finally, i.e.
+            # after pop_dynamic_layer_stack) so the save/restore stack stays
+            # balanced even if the inner finally itself raises (e.g. the
+            # fullgraph "found no compiled frames" error).
+            torch._C._dynamo_save_local_dispatch_key_set()
+            try:
+                call_succeeded = False
+                try:
+                    result = fn(*args, **kwargs)
+                    call_succeeded = True
+                except (Unsupported, UncapturedHigherOrderOpError, UserError) as e:
+                    if config.verbose:
+                        raise
+                    # strip internal tracebacks from causes
+                    cur_exn: BaseException = e
+                    while cur_exn.__cause__ is not None:
+                        cur_exn.__cause__.with_traceback(None)
+                        cur_exn = cur_exn.__cause__
+    
+>                   raise e.with_traceback(
+                        None
+                    ) from e.__cause__  # User compiler error
+E                   torch._dynamo.exc.Unsupported: Data-dependent branching
+E                     Explanation: Detected data-dependent branching (e.g. `if my_tensor.sum() > 0:`). Dynamo does not support tracing dynamic control flow.
+E                   
+E                         The branch condition involves a tensor computed as follows:
+E                           # File "/workspace/scratch/bca8d20cf45d/more_new/minimind-rope/model/model_minimind.py", line 221, in forward, code: if self.freqs_cos[0, 0] == 0:
+E                           l_self_modules_model_buffers_freqs_cos_: graph input (L_self_modules_model_buffers_freqs_cos_)
+E                       
+E                           # File "/workspace/scratch/bca8d20cf45d/more_new/minimind-rope/model/model_minimind.py", line 221, in forward, code: if self.freqs_cos[0, 0] == 0:
+E                           getitem = getitem(l_self_modules_model_buffers_freqs_cos_, (0, 0))
+E                       
+E                           # File "/workspace/scratch/bca8d20cf45d/more_new/minimind-rope/model/model_minimind.py", line 221, in forward, code: if self.freqs_cos[0, 0] == 0:
+E                           eq = eq(getitem, 0)
+E                       
+E                     Hint: For the common pattern `if tensor_cond: x = transform(x)` (e.g. clamping inf/nan values), consider making the code branchless by always applying the transform. Operations like torch.clamp, torch.nan_to_num, and torch.where are typically no-ops on well-behaved inputs and compile without graph breaks.
+E                     Hint: This graph break is fundamental - it is unlikely that Dynamo will ever be able to trace through your code. Consider finding a workaround.
+E                     Hint: Use `torch.cond` to express dynamic control flow.
+E                   
+E                     Developer debug context: attempted to jump with TensorVariable()
+E                   
+E                    For more details about this graph break, please visit: https://meta-pytorch.github.io/compile-graph-break-site/gb/gb0170.html
+E                   
+E                   from user code:
+E                      File "/workspace/scratch/bca8d20cf45d/more_new/minimind-rope/model/model_minimind.py", line 251, in forward
+E                       hidden_states, past_key_values, aux_loss = self.model(input_ids, attention_mask, past_key_values, use_cache, **kwargs)
+E                                                                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                     File "/workspace/scratch/bca8d20cf45d/more_new/minimind-rope/model/model_minimind.py", line 221, in forward
+E                       if self.freqs_cos[0, 0] == 0:
+E                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   
+E                   Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+
+../../lerobot-py/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py:1276: Unsupported
+------------------------------ Captured log call -------------------------------
+DEBUG    torch.__trace:utils.py:2473 
+DEBUG    torch.__trace:utils.py:2473 
+DEBUG    torch.__trace:convert_frame.py:309 
+DEBUG    torch.__trace:utils.py:2473 
+DEBUG    torch.__trace:utils.py:2473 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:meta_utils.py:298 
+DEBUG    torch.__trace:meta_utils.py:537 
+DEBUG    torch.__trace:meta_utils.py:2385 
+DEBUG    torch.__trace:utils.py:2473 
+DEBUG    torch.__trace:utils.py:2473 
+DEBUG    torch.__trace:convert_frame.py:2201 
+DEBUG    torch.__trace:utils.py:2473 
+DEBUG    torch.__trace:utils.py:2473 
+DEBUG    torch.__trace:utils.py:2473 
+DEBUG    torch.__trace:utils.py:2132 
+DEBUG    torch.__trace:utils.py:2473
+=============================== warnings summary ===============================
+tests/test_rope_initialization.py::test_checkpoint_roundtrip_initializes_nonpersistent_rope[dtype0-False]
+tests/test_rope_initialization.py::test_checkpoint_roundtrip_initializes_nonpersistent_rope[dtype0-True]
+tests/test_rope_initialization.py::test_checkpoint_roundtrip_initializes_nonpersistent_rope[dtype1-False]
+tests/test_rope_initialization.py::test_checkpoint_roundtrip_initializes_nonpersistent_rope[dtype1-True]
+tests/test_rope_initialization.py::test_dense_forward_can_be_compiled_as_one_full_graph[False]
+tests/test_rope_initialization.py::test_dense_forward_can_be_compiled_as_one_full_graph[True]
+  /workspace/scratch/bca8d20cf45d/st-py/lib/python3.12/site-packages/transformers/configuration_utils.py:723: FutureWarning: `rope_scaling` is deprecated and will be removed in a future version. Set `rope_parameters` instead, with `rope_type` and `rope_theta` included.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_rope_initialization.py::test_checkpoint_roundtrip_initializes_nonpersistent_rope[dtype0-False]
+FAILED tests/test_rope_initialization.py::test_checkpoint_roundtrip_initializes_nonpersistent_rope[dtype0-True]
+FAILED tests/test_rope_initialization.py::test_checkpoint_roundtrip_initializes_nonpersistent_rope[dtype1-False]
+FAILED tests/test_rope_initialization.py::test_checkpoint_roundtrip_initializes_nonpersistent_rope[dtype1-True]
+FAILED tests/test_rope_initialization.py::test_dense_forward_can_be_compiled_as_one_full_graph[False]
+FAILED tests/test_rope_initialization.py::test_dense_forward_can_be_compiled_as_one_full_graph[True]
+6 failed, 6 warnings in 16.78s
