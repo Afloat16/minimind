@@ -1,0 +1,59 @@
+name: Verify MoE inference gradient bookkeeping
+on:
+  push:
+    branches: [validation/20261130b-moe-inference]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cpu-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HF_HUB_OFFLINE: "1"
+      HF_DATASETS_OFFLINE: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 9f37d09a7373d5bb8a3ca4284959f11f85f1879c
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          path: _validation_tools
+          sparse-checkout: .github/validation/verify_moe_native_training.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install transformers==4.57.6 datasets==3.6.0 numpy==1.26.4 pandas==2.2.3 pyarrow==19.0.1
+      - name: Prove the original rollout repeats gradient-only router work
+        shell: bash
+        run: |
+          git show 96de8920ad12d888fb5c1c8ab4a42065f4c2ed98:model/model_minimind.py > "$RUNNER_TEMP/original_model.py"
+          cp "$RUNNER_TEMP/original_model.py" model/model_minimind.py
+          set +e
+          PYTHONPATH=tests python -m unittest test_moe_inference_grad_work.MoEInferenceTests.test_native_rollout_evaluates_each_router_once_per_forward > "$RUNNER_TEMP/before.log" 2>&1
+          result=$?
+          set -e
+          cat "$RUNNER_TEMP/before.log"
+          git restore model/model_minimind.py
+          test "$result" -eq 1
+          python -c "from pathlib import Path; import os; s=Path(os.environ['RUNNER_TEMP']+'/before.log').read_text(); assert 'Lists differ: [14, 14] != [7, 7]' in s"
+      - name: Verify output equivalence and training gradient connectivity
+        run: python -m unittest discover -s tests -p test_moe_inference_grad_work.py -v
+      - name: Compare complete native GRPO and CISPO training updates
+        run: python _validation_tools/.github/validation/verify_moe_native_training.py --baseline-model "$RUNNER_TEMP/original_model.py" --output "$RUNNER_TEMP/native-training.json"
+      - name: Check exact source and dependency versions
+        run: |
+          test "$(git rev-parse HEAD)" = 9f37d09a7373d5bb8a3ca4284959f11f85f1879c
+          git diff --exit-code
+          git diff HEAD^ --check
+          python -m compileall -q model/model_minimind.py tests/test_moe_inference_grad_work.py
+          python -m pip freeze
