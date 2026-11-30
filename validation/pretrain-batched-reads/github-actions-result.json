@@ -1,0 +1,71 @@
+{
+  "run_id": 46362613239,
+  "url": "https://github.com/Afloat16/minimind/actions/runs/46362613239",
+  "status": "completed",
+  "conclusion": "success",
+  "validation_commit": "16bf26dbd096a589f430826960c96bd710b1f8d9",
+  "source_commit": "b9ea5fef91e1bf140c4b490942956d43bcd1ae20",
+  "job_id": 141660956131,
+  "job_url": "https://github.com/Afloat16/minimind/actions/runs/46362613239/job/141660956131",
+  "steps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/setup-python@v6",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run python -m pip install transformers==4.57.6 datasets==3.6.0 numpy==1.26.4 pandas==2.2.3 pyarrow==19.0.1",
+      "conclusion": "success"
+    },
+    {
+      "name": "Verify the baseline makes eight tokenizer calls for three batches",
+      "conclusion": "success"
+    },
+    {
+      "name": "Verify default multiworker collation and exact training updates",
+      "conclusion": "success"
+    },
+    {
+      "name": "Check exact source and dependency versions",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/upload-artifact@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/setup-python@v6",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "conclusion": "success"
+    }
+  ],
+  "baseline": {
+    "tests": 6,
+    "failed": 1,
+    "passed": 5,
+    "reason": "AssertionError: 8 != 3 tokenizer calls"
+  },
+  "candidate": {
+    "tests": 6,
+    "passed": 6,
+    "includes": "Native default 2-worker DataLoader tensor collation and identical MiniMind SGD updates"
+  }
+}

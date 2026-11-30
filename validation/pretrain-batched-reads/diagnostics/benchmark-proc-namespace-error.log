@@ -1,0 +1,15 @@
+{"max_length": 128, "batch_size": 32, "rows": 1367, "output_sha256": "ef3e01590c6f87b9be55f17a7ef5d22c5c750b79a4f2d73ea71b2d055bb346e4", "medians": {"baseline": {"elapsed_seconds": 1.0928494079998927, "cpu_seconds": 1.0661812569999993, "peak_rss_bytes": 487174144.0}, "candidate": {"elapsed_seconds": 0.5870290484999714, "cpu_seconds": 0.5870383050000001, "peak_rss_bytes": 487176192.0}}, "elapsed_reduction_percent": 46.28454348762121}
+{"max_length": 128, "batch_size": 64, "rows": 1367, "output_sha256": "81603048f46c26bbb811869a395129420a7867f7337c653a5d264cd846999a46", "medians": {"baseline": {"elapsed_seconds": 0.8014798344993324, "cpu_seconds": 0.8014909695000014, "peak_rss_bytes": 488337408.0}, "candidate": {"elapsed_seconds": 0.5154885100000683, "cpu_seconds": 0.4972043804999995, "peak_rss_bytes": 488339456.0}}, "elapsed_reduction_percent": 35.682909561650646}
+{"max_length": 512, "batch_size": 32, "rows": 1367, "output_sha256": "4f8c43632973065b1b063a9a4f1e2b3d0af23d9b9a9d83d62719cf9229b1731b", "medians": {"baseline": {"elapsed_seconds": 0.9147849560013128, "cpu_seconds": 0.9002211655000014, "peak_rss_bytes": 488390656.0}, "candidate": {"elapsed_seconds": 0.5162712394994742, "cpu_seconds": 0.5162412550000006, "peak_rss_bytes": 488390656.0}}, "elapsed_reduction_percent": 43.56365000183352}
+{"max_length": 512, "batch_size": 64, "rows": 1367, "output_sha256": "d515a7abed44d3cab3cb8aedb964c6da826caa918b3f99c40a1f822a55a674eb", "medians": {"baseline": {"elapsed_seconds": 0.9396660500005964, "cpu_seconds": 0.9162592834999987, "peak_rss_bytes": 490000384.0}, "candidate": {"elapsed_seconds": 0.46181519550191297, "cpu_seconds": 0.4617781134999994, "peak_rss_bytes": 490000384.0}}, "elapsed_reduction_percent": 50.85326372048667}
+Traceback (most recent call last):
+  File "/workspace/scratch/bca8d20cf45d/systems_new/evidence/minimind-pretrain-benchmark.py", line 112, in <module>
+    report['remaining_children'] = Path(f'/proc/self/task/{os.getpid()}/children').read_text().split()
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/proc/self/task/5/children'

@@ -1,0 +1,609 @@
+{
+  "repository": "jingyaogong/minimind",
+  "base_sha": "96de8920ad12d888fb5c1c8ab4a42065f4c2ed98",
+  "source_sha": "b9ea5fef91e1bf140c4b490942956d43bcd1ae20",
+  "source_tree": "25e5442ff9c23a69d9dc9cab3dda2d1b1e930c71",
+  "branch": "perf/batched-pretrain-data-loading-20261130b",
+  "author_history": [
+    {
+      "number": 946,
+      "title": "[fix] train generated turn endings in multi-turn agent rollouts",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/946"
+    },
+    {
+      "number": 945,
+      "title": "[fix] reject inconsistent SGLang rollout probabilities",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/945"
+    },
+    {
+      "number": 944,
+      "title": "[fix] stop PPO updates after the synchronized KL limit",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/944"
+    },
+    {
+      "number": 943,
+      "title": "[fix] apply the PPO critic final normalization once",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/943"
+    },
+    {
+      "number": 942,
+      "title": "[fix] preserve OpenAI text content parts in API prompts",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/942"
+    },
+    {
+      "number": 941,
+      "title": "[fix] serialize tool arguments exactly once in API responses",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/941"
+    },
+    {
+      "number": 940,
+      "title": "[fix] reject incomplete base weights during model export",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/940"
+    },
+    {
+      "number": 939,
+      "title": "[fix] report length-limited API completions accurately",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/939"
+    },
+    {
+      "number": 938,
+      "title": "[fix] bound tool evaluation generation and call rounds",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/938"
+    },
+    {
+      "number": 937,
+      "title": "[fix] apply the web output budget to native generation",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/937"
+    },
+    {
+      "number": 936,
+      "title": "[fix] preserve complete tool history in the web demo",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/936"
+    },
+    {
+      "number": 935,
+      "title": "[fix] defer periodic checkpoints until gradient accumulation completes",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/935"
+    },
+    {
+      "number": 934,
+      "title": "[perf] release DPO reference logits before the policy forward",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/934"
+    },
+    {
+      "number": 933,
+      "title": "[perf] stage native checkpoints on CPU before loading model weights",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/933"
+    },
+    {
+      "number": 932,
+      "title": "[fix] apply the configured autocast to the distillation teacher",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/932"
+    },
+    {
+      "number": 931,
+      "title": "[fix] keep MoE routing regularization independent of distillation alpha",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/931"
+    },
+    {
+      "number": 930,
+      "title": "[fix] decode serialized tool calls in agent training history",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/930"
+    },
+    {
+      "number": 929,
+      "title": "[fix] keep MoE routing probabilities in float32",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/929"
+    },
+    {
+      "number": 928,
+      "title": "[fix] reduce half-precision causal loss in float32",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/928"
+    },
+    {
+      "number": 927,
+      "title": "[perf] enable SDPA for single-token cached decoding",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/927"
+    },
+    {
+      "number": 924,
+      "title": "[fix] honor the timezone selected for current-time tools",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/924"
+    },
+    {
+      "number": 923,
+      "title": "[fix] normalize residual gradient accumulation by its actual length",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/923"
+    },
+    {
+      "number": 922,
+      "title": "[fix] preserve native attention and token configuration in Qwen exports",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/922"
+    },
+    {
+      "number": 921,
+      "title": "[fix] normalize MoE auxiliary load over all routed assignments",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/921"
+    },
+    {
+      "number": 920,
+      "title": "[fix] avoid recursively adding LoRA adapters to adapters",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/920"
+    },
+    {
+      "number": 919,
+      "title": "[fix] accumulate LoRA deltas before rounding merged weights",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/919"
+    },
+    {
+      "number": 918,
+      "title": "[fix] initialize LoRA adapters in their target layer dtype",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/918"
+    },
+    {
+      "number": 917,
+      "title": "[fix] reject LoRA checkpoints missing adapter matrices",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/917"
+    },
+    {
+      "number": 916,
+      "title": "[fix] bound top-k sampling by the model vocabulary size",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/916"
+    },
+    {
+      "number": 915,
+      "title": "[fix] honor stopping criteria in native token generation",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/915"
+    },
+    {
+      "number": 914,
+      "title": "[fix] stop generation on any configured EOS token",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/914"
+    },
+    {
+      "number": 913,
+      "title": "[perf] project only the final token logits during generation",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/913"
+    },
+    {
+      "number": 912,
+      "title": "[fix] ignore sampling temperature for greedy generation",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/912"
+    },
+    {
+      "number": 911,
+      "title": "[fix] keep generated return sequences grouped by prompt",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/911"
+    },
+    {
+      "number": 910,
+      "title": "[fix] retain fp32 precision for DPO sequence log probabilities",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/910"
+    },
+    {
+      "number": 909,
+      "title": "[fix] keep empty supervised distillation batches finite",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/909"
+    },
+    {
+      "number": 908,
+      "title": "[fix] resolve the conversion tokenizer relative to the script",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/908"
+    },
+    {
+      "number": 907,
+      "title": "[fix] accept boolean padding masks in manual attention",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/907"
+    },
+    {
+      "number": 906,
+      "title": "[fix] validate invalid generation requests before inference",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/906"
+    },
+    {
+      "number": 905,
+      "title": "[fix] keep synchronous inference off the API event loop",
+      "state": "closed",
+      "url": "https://github.com/jingyaogong/minimind/pull/905"
+    }
+  ],
+  "author_open": 0,
+  "cap": 20,
+  "previous_batch_reserved": 4,
+  "current_batch_existing": 4,
+  "new_candidate": 1,
+  "fork_branches_before_source": 72,
+  "local_fork_file_audit": "minimind-pretrain-fork-audit.json",
+  "additional_fork_file_audit": [
+    {
+      "branch": "validation/20261130b-rope-loading",
+      "sha": "519b1879ffad0bec69d52b8c48e15305fafc8ae6",
+      "matches_rope_source": true,
+      "batch_present": false
+    },
+    {
+      "branch": "verification/rope-loading-20261130b",
+      "sha": "626f9322b551b7080b369bda9016b3301532b598",
+      "matches_rope_source": true,
+      "batch_present": false
+    },
+    {
+      "branch": "base",
+      "sha": "96de8920ad12d888fb5c1c8ab4a42065f4c2ed98",
+      "matches_rope_source": true,
+      "batch_present": false
+    }
+  ],
+  "upstream_searches": [
+    {
+      "query": "repo:jingyaogong/minimind is:pr \"__getitems__\"",
+      "total": 0
+    },
+    {
+      "key": "mini_core_audit_1",
+      "items": [
+        {
+          "number": 968,
+          "title": "docs: clarify that rlaif and agent_rl are alternative third-stage paths",
+          "state": "open",
+          "url": "https://github.com/jingyaogong/minimind/pull/968"
+        },
+        {
+          "number": 965,
+          "title": "feat: Apple Silicon (Mac MPS) 训练与推理适配——让 72k⭐ 项目跑进每一台 Mac",
+          "state": "open",
+          "url": "https://github.com/jingyaogong/minimind/pull/965"
+        },
+        {
+          "number": 960,
+          "title": "[fix] align warmup learning rates with one-based training steps",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/960"
+        },
+        {
+          "number": 959,
+          "title": "feat: add agent skills plugin marketplace",
+          "state": "open",
+          "url": "https://github.com/jingyaogong/minimind/pull/959"
+        },
+        {
+          "number": 950,
+          "title": "[fix] rep_penalty 对中日韩文本逐字切分，修复中文复读不被惩罚 (#810)",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/950"
+        },
+        {
+          "number": 949,
+          "title": "Keep PyArrow compatible with pinned NumPy 1.26",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/949"
+        },
+        {
+          "number": 948,
+          "title": "[fix] requirements.txt 锁定 pyarrow==25.0.1，修复 numpy==1.26.4 下 import datasets 报错",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/948"
+        },
+        {
+          "number": 930,
+          "title": "[fix] decode serialized tool calls in agent training history",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/930"
+        },
+        {
+          "number": 928,
+          "title": "[fix] reduce half-precision causal loss in float32",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/928"
+        },
+        {
+          "number": 927,
+          "title": "[perf] enable SDPA for single-token cached decoding",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/927"
+        },
+        {
+          "number": 925,
+          "title": "Add CPU/Windows fallbacks and hardware-based dtype auto-detection",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/925"
+        },
+        {
+          "number": 924,
+          "title": "[fix] honor the timezone selected for current-time tools",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/924"
+        },
+        {
+          "number": 923,
+          "title": "[fix] normalize residual gradient accumulation by its actual length",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/923"
+        },
+        {
+          "number": 922,
+          "title": "[fix] preserve native attention and token configuration in Qwen exports",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/922"
+        },
+        {
+          "number": 921,
+          "title": "[fix] normalize MoE auxiliary load over all routed assignments",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/921"
+        },
+        {
+          "number": 920,
+          "title": "[fix] avoid recursively adding LoRA adapters to adapters",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/920"
+        },
+        {
+          "number": 919,
+          "title": "[fix] accumulate LoRA deltas before rounding merged weights",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/919"
+        },
+        {
+          "number": 918,
+          "title": "[fix] initialize LoRA adapters in their target layer dtype",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/918"
+        },
+        {
+          "number": 917,
+          "title": "[fix] reject LoRA checkpoints missing adapter matrices",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/917"
+        },
+        {
+          "number": 916,
+          "title": "[fix] bound top-k sampling by the model vocabulary size",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/916"
+        },
+        {
+          "number": 915,
+          "title": "[fix] honor stopping criteria in native token generation",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/915"
+        },
+        {
+          "number": 914,
+          "title": "[fix] stop generation on any configured EOS token",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/914"
+        },
+        {
+          "number": 913,
+          "title": "[perf] project only the final token logits during generation",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/913"
+        },
+        {
+          "number": 912,
+          "title": "[fix] ignore sampling temperature for greedy generation",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/912"
+        },
+        {
+          "number": 911,
+          "title": "[fix] keep generated return sequences grouped by prompt",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/911"
+        },
+        {
+          "number": 910,
+          "title": "[fix] retain fp32 precision for DPO sequence log probabilities",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/910"
+        },
+        {
+          "number": 909,
+          "title": "[fix] keep empty supervised distillation batches finite",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/909"
+        },
+        {
+          "number": 908,
+          "title": "[fix] resolve the conversion tokenizer relative to the script",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/908"
+        },
+        {
+          "number": 907,
+          "title": "[fix] accept boolean padding masks in manual attention",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/907"
+        },
+        {
+          "number": 906,
+          "title": "[fix] validate invalid generation requests before inference",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/906"
+        },
+        {
+          "number": 905,
+          "title": "[fix] keep synchronous inference off the API event loop",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/905"
+        },
+        {
+          "number": 894,
+          "title": "feat(lora): make LoRA rank configurable in train_lora.py and eval_llm.py",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/894"
+        },
+        {
+          "number": 888,
+          "title": "[fix] SFTDataset: keep assistant span when long prompt is truncated",
+          "state": "open",
+          "url": "https://github.com/jingyaogong/minimind/pull/888"
+        },
+        {
+          "number": 871,
+          "title": "feat: add multi-turn tool-use on-policy distillation",
+          "state": "open",
+          "url": "https://github.com/jingyaogong/minimind/pull/871"
+        },
+        {
+          "number": 865,
+          "title": "[fix] requirements.txt 缺 fastapi/uvicorn，按 README 跑 serve_openai_api.py 直接崩",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/865"
+        },
+        {
+          "number": 861,
+          "title": "[fix] PretrainDataset 按 token id 屏蔽 padding，会误伤正文里字面的 <|endoftext|>",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/861"
+        },
+        {
+          "number": 860,
+          "title": "[fix] train_tokenizer 读预训练语料时产出 0 条文本，静默训出空词表",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/860"
+        },
+        {
+          "number": 844,
+          "title": "feat: add complete Apple Silicon MPS training support",
+          "state": "open",
+          "url": "https://github.com/jingyaogong/minimind/pull/844"
+        },
+        {
+          "number": 840,
+          "title": "docs: state the measurement resolution of the objective benchmark table",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/840"
+        },
+        {
+          "number": 833,
+          "title": "docs: 完善中英双语数据集指南 / expand bilingual dataset guide",
+          "state": "open",
+          "url": "https://github.com/jingyaogong/minimind/pull/833"
+        },
+        {
+          "number": 829,
+          "title": "[fix] keep DPO preference-pair think formatting aligned",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/829"
+        },
+        {
+          "number": 815,
+          "title": "[docs] add beginner-friendly learning tutorial (docs/)",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/815"
+        },
+        {
+          "number": 811,
+          "title": "feat: 增加通用 On-Policy Distillation（GKD / OPD）训练器",
+          "state": "open",
+          "url": "https://github.com/jingyaogong/minimind/pull/811"
+        },
+        {
+          "number": 621,
+          "title": "Fix DPO loss_mask boundary (include first assistant token)",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/621"
+        },
+        {
+          "number": 591,
+          "title": "refactor: optimize tensor wrapping in lm_dataset.py",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/591"
+        },
+        {
+          "number": 534,
+          "title": "[feat] Support Minimind retrieval-augmented generation (RAG)",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/534"
+        },
+        {
+          "number": 524,
+          "title": "[feat] Add Training Web UI",
+          "state": "open",
+          "url": "https://github.com/jingyaogong/minimind/pull/524"
+        },
+        {
+          "number": 503,
+          "title": "Stabilize full SFT",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/503"
+        },
+        {
+          "number": 315,
+          "title": "移除构建输入文本时在开头和末尾重复添加的<s>和</s>",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/315"
+        },
+        {
+          "number": 240,
+          "title": "增加可选的MLA支持、修复模型内部精度一致，优化代码add mla, fix model dtype, improve codes",
+          "state": "open",
+          "url": "https://github.com/jingyaogong/minimind/pull/240"
+        },
+        {
+          "number": 214,
+          "title": "[feat] add interactive notebook",
+          "state": "open",
+          "url": "https://github.com/jingyaogong/minimind/pull/214"
+        },
+        {
+          "number": 42,
+          "title": "修复了data_process.py文件的bug",
+          "state": "closed",
+          "url": "https://github.com/jingyaogong/minimind/pull/42"
+        }
+      ]
+    },
+    {
+      "key": "mini_core_audit_3",
+      "items": []
+    }
+  ],
+  "scope": "Only PretrainDataset batched Arrow reads and native fast-tokenizer calls; no SFT/DPO random preprocessing changes.",
+  "rejected_duplicates": [
+    "LoRA 917,918,919,920",
+    "MoE reverse conversion 870",
+    "existing fix/stop-abandoned-stream-generation-20261123"
+  ]
+}

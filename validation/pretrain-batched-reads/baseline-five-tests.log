@@ -1,0 +1,33 @@
+test_batch_preserves_truncation_and_padding (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_batch_preserves_truncation_and_padding) ... 
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 7 examples [00:00, 2222.23 examples/s]
+ok
+test_custom_scalar_paths_are_preserved (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_custom_scalar_paths_are_preserved) ... 
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 7 examples [00:00, 3632.78 examples/s]
+ok
+test_dataloader_encodes_each_batch_once (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_dataloader_encodes_each_batch_once) ... 
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 7 examples [00:00, 5110.55 examples/s]
+FAIL
+test_empty_batch_does_not_read_or_tokenize (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_empty_batch_does_not_read_or_tokenize) ... 
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 7 examples [00:00, 5708.76 examples/s]
+ok
+test_pretraining_update_is_identical (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_pretraining_update_is_identical) ... 
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 7 examples [00:00, 5178.15 examples/s]
+ok
+
+======================================================================
+FAIL: test_dataloader_encodes_each_batch_once (test_pretrain_batch_loading.PretrainBatchLoadingTests.test_dataloader_encodes_each_batch_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/bca8d20cf45d/systems_new/minimind-batch/tests/test_pretrain_batch_loading.py", line 96, in test_dataloader_encodes_each_batch_once
+    self.assertEqual(encode.call_count, len(batches))
+AssertionError: 8 != 3
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.413s
+
+FAILED (failures=1)

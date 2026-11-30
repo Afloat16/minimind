@@ -1,0 +1,24 @@
+{
+  "source_commit": "b9ea5fef91e1bf140c4b490942956d43bcd1ae20",
+  "source_tree": "25e5442ff9c23a69d9dc9cab3dda2d1b1e930c71",
+  "base_commit": "96de8920ad12d888fb5c1c8ab4a42065f4c2ed98",
+  "files": {
+    "dataset/lm_dataset.py": "8484fa394d52b2816ee0145a8dd012098d9361daeb1930dc3490be2f71955990",
+    "tests/test_pretrain_batch_loading.py": "76a68efcb55cd9420be707fbac6720f616d45cf95c42a58df4810c86431847f8"
+  },
+  "local_candidate_tests": {
+    "passed": 5,
+    "native_worker_attempt": "AF_UNIX PermissionError, interrupted exit 130"
+  },
+  "local_baseline_tests": {
+    "passed": 4,
+    "failed": 1,
+    "reason": "8 != 3 tokenizer calls"
+  },
+  "source_checks": [
+    "git diff HEAD^ --check passed",
+    "python -m compileall passed",
+    "GitHub Actions exact source test passed"
+  ],
+  "benchmark_candidate_state": "Uncommitted patch at base HEAD when measured; source content SHA256 matches published commit."
+}

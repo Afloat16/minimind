@@ -1,0 +1,18 @@
+{
+  "source": "https://huggingface.co/datasets/jingyaogong/minimind_dataset/resolve/main/pretrain_t2t_mini.jsonl",
+  "status": 206,
+  "content_range": "bytes 0-1048575/1241043656",
+  "repo_commit": "312afb4f76391145c6902f765bb51691c09a12f5",
+  "prefix_bytes": 1048576,
+  "complete_records": 1367,
+  "file_bytes": 1048269,
+  "sha256": "c93702b69a4942802e58bca5c4dcae1d9358590c504a62426efb5ed97e0162e3",
+  "first_record_keys": [
+    "text"
+  ],
+  "pinned_source": "https://huggingface.co/datasets/jingyaogong/minimind_dataset/resolve/312afb4f76391145c6902f765bb51691c09a12f5/pretrain_t2t_mini.jsonl",
+  "dataset_license": [
+    "apache-2.0",
+    "cc-by-nc-2.0"
+  ]
+}
