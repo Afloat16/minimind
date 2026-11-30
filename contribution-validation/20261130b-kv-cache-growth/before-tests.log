@@ -1,0 +1,62 @@
+FF.......                                                                [100%]
+=================================== FAILURES ===================================
+_____ test_native_decode_reuses_capacity_and_matches_full_forward[dtype0] ______
+
+dtype = torch.float32
+
+    @pytest.mark.parametrize('dtype', [torch.float32, torch.bfloat16])
+    def test_native_decode_reuses_capacity_and_matches_full_forward(dtype):
+        model = make_model(dtype)
+        prompt = torch.arange(8).reshape(2, 4) % 64
+        caches, logits = [], []
+        cache_hook = model.model.layers[0].self_attn.register_forward_hook(lambda module, args, output: caches.append(output[1]))
+        logit_hook = model.lm_head.register_forward_hook(lambda module, args, output: logits.append(output.clone()))
+        tokens = model.generate(prompt, max_new_tokens=13, do_sample=False, eos_token_id=None)
+        cache_hook.remove()
+        logit_hook.remove()
+        storage = {key.untyped_storage().data_ptr() for key, value in caches}
+        with torch.inference_mode():
+            for index, end in enumerate(range(4, 17)):
+                assert caches[index][0].shape[1] == end
+                expected = model(tokens[:, :end]).logits[:, -1]
+                torch.testing.assert_close(logits[index][:, -1], expected,
+                                           rtol=1e-4 if dtype == torch.float32 else 1e-2,
+                                           atol=1e-5 if dtype == torch.float32 else 2e-3)
+>       assert len(storage) <= 3, f'Copied the full cache into {len(storage)} separate allocations'
+E       AssertionError: Copied the full cache into 13 separate allocations
+E       assert 13 <= 3
+E        +  where 13 = len({440636480, 440969664, 440971840, 441505472, 441506560, 441535808, ...})
+
+tests/test_inference_kv_cache_growth.py:39: AssertionError
+_____ test_native_decode_reuses_capacity_and_matches_full_forward[dtype1] ______
+
+dtype = torch.bfloat16
+
+    @pytest.mark.parametrize('dtype', [torch.float32, torch.bfloat16])
+    def test_native_decode_reuses_capacity_and_matches_full_forward(dtype):
+        model = make_model(dtype)
+        prompt = torch.arange(8).reshape(2, 4) % 64
+        caches, logits = [], []
+        cache_hook = model.model.layers[0].self_attn.register_forward_hook(lambda module, args, output: caches.append(output[1]))
+        logit_hook = model.lm_head.register_forward_hook(lambda module, args, output: logits.append(output.clone()))
+        tokens = model.generate(prompt, max_new_tokens=13, do_sample=False, eos_token_id=None)
+        cache_hook.remove()
+        logit_hook.remove()
+        storage = {key.untyped_storage().data_ptr() for key, value in caches}
+        with torch.inference_mode():
+            for index, end in enumerate(range(4, 17)):
+                assert caches[index][0].shape[1] == end
+                expected = model(tokens[:, :end]).logits[:, -1]
+                torch.testing.assert_close(logits[index][:, -1], expected,
+                                           rtol=1e-4 if dtype == torch.float32 else 1e-2,
+                                           atol=1e-5 if dtype == torch.float32 else 2e-3)
+>       assert len(storage) <= 3, f'Copied the full cache into {len(storage)} separate allocations'
+E       AssertionError: Copied the full cache into 13 separate allocations
+E       assert 13 <= 3
+E        +  where 13 = len({433289216, 435625984, 435918400, 441102016, 441367168, 441482752, ...})
+
+tests/test_inference_kv_cache_growth.py:39: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_inference_kv_cache_growth.py::test_native_decode_reuses_capacity_and_matches_full_forward[dtype0]
+FAILED tests/test_inference_kv_cache_growth.py::test_native_decode_reuses_capacity_and_matches_full_forward[dtype1]
+2 failed, 7 passed in 15.90s

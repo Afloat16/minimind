@@ -1,0 +1,98 @@
+{
+  "batch": 4,
+  "prompt_tokens": 128,
+  "completion_tokens": 512,
+  "layers": 2,
+  "hidden": 128,
+  "note": "Instrumentation counts real dispatched operations; timings are deliberately not reported.",
+  "variants": {
+    "before": {
+      "cache_cat_operations": 2044,
+      "cache_cat_allocated_bytes": 803733504,
+      "capacity_allocations": 0,
+      "capacity_allocated_bytes": 0,
+      "capacity_allocation_shapes": []
+    },
+    "after": {
+      "cache_cat_operations": 0,
+      "cache_cat_allocated_bytes": 0,
+      "capacity_allocations": 12,
+      "capacity_allocated_bytes": 5763072,
+      "capacity_allocation_shapes": [
+        [
+          4,
+          256,
+          4,
+          16
+        ],
+        [
+          4,
+          256,
+          4,
+          16
+        ],
+        [
+          4,
+          256,
+          4,
+          16
+        ],
+        [
+          4,
+          256,
+          4,
+          16
+        ],
+        [
+          4,
+          512,
+          4,
+          16
+        ],
+        [
+          4,
+          512,
+          4,
+          16
+        ],
+        [
+          4,
+          512,
+          4,
+          16
+        ],
+        [
+          4,
+          512,
+          4,
+          16
+        ],
+        [
+          4,
+          639,
+          4,
+          16
+        ],
+        [
+          4,
+          639,
+          4,
+          16
+        ],
+        [
+          4,
+          639,
+          4,
+          16
+        ],
+        [
+          4,
+          639,
+          4,
+          16
+        ]
+      ]
+    }
+  },
+  "outputs_and_cache_bitwise_equal": true
+}

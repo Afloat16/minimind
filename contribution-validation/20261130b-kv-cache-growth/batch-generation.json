@@ -1,0 +1,138 @@
+{
+  "case": "batch",
+  "hidden": 128,
+  "layers": 2,
+  "batch": 4,
+  "prompt_tokens": 128,
+  "completion_tokens": 512,
+  "parameters": 1262272,
+  "cpu_affinity": [
+    7
+  ],
+  "threads": 1,
+  "interop_threads": 1,
+  "torch": "2.6.0+cpu",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "head": "96de8920ad12d888fb5c1c8ab4a42065f4c2ed98",
+  "model_source_sha256": "5abbc5ddf171d477535f8d959df88dd78d52fea865e67afd64f6897c347afe86",
+  "baseline_sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+  "order": [
+    "before",
+    "after",
+    "after",
+    "before",
+    "before",
+    "after",
+    "after",
+    "before"
+  ],
+  "samples": [
+    {
+      "variant": "before",
+      "cpu_s": 2.822511499999999,
+      "wall_s": 2.8835633149992645,
+      "output_sha256": "61438e38073743d696cbe1da976ebb1c9679a3ea5f5a3f0e22c55866a5f7b2d8",
+      "cache_sha256": "5b971f30493c57f3f2bb1440418cfd47717786ebc6575dac01e62b05897933d9",
+      "cache_live_tensor_bytes": 2617344,
+      "cache_storage_bytes": 2617344
+    },
+    {
+      "variant": "after",
+      "cpu_s": 2.6630915700000006,
+      "wall_s": 2.6855622739985847,
+      "output_sha256": "61438e38073743d696cbe1da976ebb1c9679a3ea5f5a3f0e22c55866a5f7b2d8",
+      "cache_sha256": "5b971f30493c57f3f2bb1440418cfd47717786ebc6575dac01e62b05897933d9",
+      "cache_live_tensor_bytes": 2617344,
+      "cache_storage_bytes": 2617344
+    },
+    {
+      "variant": "after",
+      "cpu_s": 2.5448208910000005,
+      "wall_s": 2.5661538100011967,
+      "output_sha256": "61438e38073743d696cbe1da976ebb1c9679a3ea5f5a3f0e22c55866a5f7b2d8",
+      "cache_sha256": "5b971f30493c57f3f2bb1440418cfd47717786ebc6575dac01e62b05897933d9",
+      "cache_live_tensor_bytes": 2617344,
+      "cache_storage_bytes": 2617344
+    },
+    {
+      "variant": "before",
+      "cpu_s": 2.6026211160000017,
+      "wall_s": 2.631872794998344,
+      "output_sha256": "61438e38073743d696cbe1da976ebb1c9679a3ea5f5a3f0e22c55866a5f7b2d8",
+      "cache_sha256": "5b971f30493c57f3f2bb1440418cfd47717786ebc6575dac01e62b05897933d9",
+      "cache_live_tensor_bytes": 2617344,
+      "cache_storage_bytes": 2617344
+    },
+    {
+      "variant": "before",
+      "cpu_s": 2.687186673000003,
+      "wall_s": 2.7362421929992706,
+      "output_sha256": "61438e38073743d696cbe1da976ebb1c9679a3ea5f5a3f0e22c55866a5f7b2d8",
+      "cache_sha256": "5b971f30493c57f3f2bb1440418cfd47717786ebc6575dac01e62b05897933d9",
+      "cache_live_tensor_bytes": 2617344,
+      "cache_storage_bytes": 2617344
+    },
+    {
+      "variant": "after",
+      "cpu_s": 2.5527586579999983,
+      "wall_s": 2.5907118560007802,
+      "output_sha256": "61438e38073743d696cbe1da976ebb1c9679a3ea5f5a3f0e22c55866a5f7b2d8",
+      "cache_sha256": "5b971f30493c57f3f2bb1440418cfd47717786ebc6575dac01e62b05897933d9",
+      "cache_live_tensor_bytes": 2617344,
+      "cache_storage_bytes": 2617344
+    },
+    {
+      "variant": "after",
+      "cpu_s": 2.5251188850000013,
+      "wall_s": 2.5484440729997004,
+      "output_sha256": "61438e38073743d696cbe1da976ebb1c9679a3ea5f5a3f0e22c55866a5f7b2d8",
+      "cache_sha256": "5b971f30493c57f3f2bb1440418cfd47717786ebc6575dac01e62b05897933d9",
+      "cache_live_tensor_bytes": 2617344,
+      "cache_storage_bytes": 2617344
+    },
+    {
+      "variant": "before",
+      "cpu_s": 2.490658566000004,
+      "wall_s": 2.5108204430016485,
+      "output_sha256": "61438e38073743d696cbe1da976ebb1c9679a3ea5f5a3f0e22c55866a5f7b2d8",
+      "cache_sha256": "5b971f30493c57f3f2bb1440418cfd47717786ebc6575dac01e62b05897933d9",
+      "cache_live_tensor_bytes": 2617344,
+      "cache_storage_bytes": 2617344
+    }
+  ],
+  "warmups": [
+    {
+      "variant": "before",
+      "cpu_s": 2.6816766030000005,
+      "wall_s": 2.7266958430009254,
+      "output_sha256": "61438e38073743d696cbe1da976ebb1c9679a3ea5f5a3f0e22c55866a5f7b2d8",
+      "cache_sha256": "5b971f30493c57f3f2bb1440418cfd47717786ebc6575dac01e62b05897933d9",
+      "cache_live_tensor_bytes": 2617344,
+      "cache_storage_bytes": 2617344
+    },
+    {
+      "variant": "after",
+      "cpu_s": 2.5721304289999996,
+      "wall_s": 2.5944415309986653,
+      "output_sha256": "61438e38073743d696cbe1da976ebb1c9679a3ea5f5a3f0e22c55866a5f7b2d8",
+      "cache_sha256": "5b971f30493c57f3f2bb1440418cfd47717786ebc6575dac01e62b05897933d9",
+      "cache_live_tensor_bytes": 2617344,
+      "cache_storage_bytes": 2617344
+    }
+  ],
+  "medians": {
+    "before": {
+      "cpu_s": 2.6449038945000023,
+      "wall_s": 2.6840574939988073,
+      "cache_live_tensor_bytes": 2617344.0,
+      "cache_storage_bytes": 2617344.0
+    },
+    "after": {
+      "cpu_s": 2.5487897744999994,
+      "wall_s": 2.5784328330009885,
+      "cache_live_tensor_bytes": 2617344.0,
+      "cache_storage_bytes": 2617344.0
+    }
+  }
+}

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/bca8d20cf45d/more_new/validate_kv_native_training.py", line 136, in <module>
+    main()
+  File "/workspace/scratch/bca8d20cf45d/more_new/validate_kv_native_training.py", line 91, in main
+    assert before['metrics'] == after['metrics'], (before['metrics'], after['metrics'])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ({'reward': 0.14130434393882751, 'kl_ref': 0.0, 'advantages_std': 1.154184341430664, 'advantages_mean': 0.0, 'policy_loss': 0.0, 'avg_response_len': 6.0, 'learning_rate': 1.5e-05}, {'reward': 0.14130434393882751, 'kl_ref': 0.0, 'advantages_std': 1.154184341430664, 'advantages_mean': 0.0, 'policy_loss': 0.0010271579958498478, 'avg_response_len': 6.0, 'learning_rate': 1.5e-05})
