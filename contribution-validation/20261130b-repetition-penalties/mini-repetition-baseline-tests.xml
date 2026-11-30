@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="10" time="6.028" timestamp="2026-11-29T22:08:34.101939-08:00" hostname="4571051d6e2c"><testcase classname="more_new.minimind-repetition.tests.test_generation_repetition_penalty" name="test_native_generation_applies_each_history_token_once[dtype0-index_dtype0-1.1-True]" time="0.035" /><testcase classname="more_new.minimind-repetition.tests.test_generation_repetition_penalty" name="test_native_generation_applies_each_history_token_once[dtype1-index_dtype1-1.1-True]" time="0.022" /><testcase classname="more_new.minimind-repetition.tests.test_generation_repetition_penalty" name="test_native_generation_applies_each_history_token_once[dtype2-index_dtype2-2.0-True]" time="0.066" /><testcase classname="more_new.minimind-repetition.tests.test_generation_repetition_penalty" name="test_native_generation_applies_each_history_token_once[dtype3-index_dtype3-0.7-True]" time="0.021" /><testcase classname="more_new.minimind-repetition.tests.test_generation_repetition_penalty" name="test_native_generation_applies_each_history_token_once[dtype4-index_dtype4-1.0-True]" time="0.019" /><testcase classname="more_new.minimind-repetition.tests.test_generation_repetition_penalty" name="test_native_generation_applies_each_history_token_once[dtype5-index_dtype5-1.1-False]" time="0.013" /><testcase classname="more_new.minimind-repetition.tests.test_generation_repetition_penalty" name="test_native_generation_applies_each_history_token_once[dtype6-index_dtype6-1.1-False]" time="0.020" /><testcase classname="more_new.minimind-repetition.tests.test_generation_repetition_penalty" name="test_masked_multi_return_matches_independent_sequences[False-1]" time="0.033" /><testcase classname="more_new.minimind-repetition.tests.test_generation_repetition_penalty" name="test_masked_multi_return_matches_independent_sequences[True-3]" time="0.040" /><testcase classname="more_new.minimind-repetition.tests.test_generation_repetition_penalty" name="test_repetition_penalty_does_not_sort_each_sample_per_token" time="0.051"><failure message="AssertionError: Generation must not sort every sample's full history at every token&#10;assert 64 &lt;= 8&#10; +  where 64 = &lt;test_generation_repetition_penalty.test_repetition_penalty_does_not_sort_each_sample_per_token.&lt;locals&gt;.CountSorts object at 0x7fd6c58c0230&gt;.calls">def test_repetition_penalty_does_not_sort_each_sample_per_token():
+        class CountSorts(TorchDispatchMode):
+            def __init__(self):
+                self.calls = 0
+    
+            def __torch_dispatch__(self, func, types, args=(), kwargs=None):
+                if func == torch.ops.aten._unique2.default:
+                    self.calls += 1
+                return func(*args, **(kwargs or {}))
+    
+        model = make_model()
+        inputs = torch.arange(24).remainder(12).repeat(8, 1)
+        counter = CountSorts()
+        with counter:
+            result = model.generate(inputs, max_new_tokens=8, do_sample=False,
+                                    eos_token_id=None, repetition_penalty=1.1)
+        assert result.shape == (8, 32)
+&gt;       assert counter.calls &lt;= 8, "Generation must not sort every sample's full history at every token"
+E       AssertionError: Generation must not sort every sample's full history at every token
+E       assert 64 &lt;= 8
+E        +  where 64 = &lt;test_generation_repetition_penalty.test_repetition_penalty_does_not_sort_each_sample_per_token.&lt;locals&gt;.CountSorts object at 0x7fd6c58c0230&gt;.calls
+
+more_new/minimind-repetition/tests/test_generation_repetition_penalty.py:100: AssertionError</failure></testcase></testsuite></testsuites>

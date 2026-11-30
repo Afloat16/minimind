@@ -1,0 +1,699 @@
+﻿2026-11-30T06:28:07.2770025Z Current runner version: '2.338.2'
+2026-11-30T06:28:07.2807045Z ##[group]Runner Image Provisioner
+2026-11-30T06:28:07.2808336Z Hosted Compute Agent
+2026-11-30T06:28:07.2809634Z Version: 20261111.635
+2026-11-30T06:28:07.2810749Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T06:28:07.2812189Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T06:28:07.2813484Z Worker ID: {d2ca231c-574f-477e-ae7b-d47fc8b4d2ef}
+2026-11-30T06:28:07.2814874Z Region: eastus
+2026-11-30T06:28:07.2815862Z Cloud: Azure
+2026-11-30T06:28:07.2816837Z ##[endgroup]
+2026-11-30T06:28:07.2819827Z ##[group]Operating System
+2026-11-30T06:28:07.2820965Z Ubuntu
+2026-11-30T06:28:07.2822039Z 26.04.1
+2026-11-30T06:28:07.2823014Z LTS
+2026-11-30T06:28:07.2824058Z ##[endgroup]
+2026-11-30T06:28:07.2824958Z ##[group]Runner Image
+2026-11-30T06:28:07.2826070Z Image: ubuntu-26.04
+2026-11-30T06:28:07.2827034Z Version: 20261122.9.1
+2026-11-30T06:28:07.2829522Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-30T06:28:07.2832336Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-30T06:28:07.2834210Z ##[endgroup]
+2026-11-30T06:28:07.2836309Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T06:28:07.2839460Z Contents: read
+2026-11-30T06:28:07.2840552Z Metadata: read
+2026-11-30T06:28:07.2841485Z ##[endgroup]
+2026-11-30T06:28:07.2845277Z Secret source: Actions
+2026-11-30T06:28:07.2846905Z Cache mode: write
+2026-11-30T06:28:07.2848638Z Prepare workflow directory
+2026-11-30T06:28:07.3445953Z Prepare all required actions
+2026-11-30T06:28:07.3541987Z Getting action download info
+2026-11-30T06:28:07.5153129Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-11-30T06:28:07.6781125Z Download action repository 'actions/setup-python@v6' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+2026-11-30T06:28:07.7534733Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-11-30T06:28:07.9978043Z Complete job name: native-generation (4.57.6, 2.6.0)
+2026-11-30T06:28:08.0820383Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-11-30T06:28:08.0821824Z with:
+2026-11-30T06:28:08.0822328Z   ref: 977d9194262ffc6f14b0dc33ec9ab0dec4a03368
+2026-11-30T06:28:08.0822934Z   fetch-depth: 2
+2026-11-30T06:28:08.0823389Z   persist-credentials: false
+2026-11-30T06:28:08.0823918Z   repository: Afloat16/minimind
+2026-11-30T06:28:08.0827851Z   token: ***
+2026-11-30T06:28:08.0828292Z   ssh-strict: true
+2026-11-30T06:28:08.0828910Z   ssh-user: git
+2026-11-30T06:28:08.0829341Z   clean: true
+2026-11-30T06:28:08.0829791Z   sparse-checkout-cone-mode: true
+2026-11-30T06:28:08.0830321Z   fetch-tags: false
+2026-11-30T06:28:08.0830757Z   show-progress: true
+2026-11-30T06:28:08.0831231Z   lfs: false
+2026-11-30T06:28:08.0831642Z   submodules: false
+2026-11-30T06:28:08.0832090Z   set-safe-directory: true
+2026-11-30T06:28:08.0832684Z   allow-unsafe-pr-checkout: false
+2026-11-30T06:28:08.0833510Z env:
+2026-11-30T06:28:08.0833928Z   HF_HUB_OFFLINE: 1
+2026-11-30T06:28:08.0834429Z   OMP_NUM_THREADS: 1
+2026-11-30T06:28:08.0834887Z   MKL_NUM_THREADS: 1
+2026-11-30T06:28:08.0835345Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T06:28:08.0835844Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T06:28:08.0836394Z ##[endgroup]
+2026-11-30T06:28:08.6971310Z Syncing repository: Afloat16/minimind
+2026-11-30T06:28:08.6973989Z ##[group]Getting Git version info
+2026-11-30T06:28:08.6975154Z Working directory is '/home/runner/work/minimind/minimind'
+2026-11-30T06:28:08.6976985Z [command]/usr/bin/git version
+2026-11-30T06:28:08.6986353Z git version 2.56.1
+2026-11-30T06:28:08.7019283Z ##[endgroup]
+2026-11-30T06:28:08.7037293Z Temporarily overriding HOME='/home/runner/work/_temp/1af4a167-2423-4fbe-9237-30fa680d0e3c' before making global git config changes
+2026-11-30T06:28:08.7041644Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T06:28:08.7045761Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/minimind/minimind
+2026-11-30T06:28:08.7131657Z Deleting the contents of '/home/runner/work/minimind/minimind'
+2026-11-30T06:28:08.7135763Z ##[group]Determining repository object format
+2026-11-30T06:28:08.7139408Z ##[endgroup]
+2026-11-30T06:28:08.7142251Z ##[group]Initializing the repository
+2026-11-30T06:28:08.7144744Z [command]/usr/bin/git init /home/runner/work/minimind/minimind
+2026-11-30T06:28:08.7421064Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T06:28:08.7424118Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T06:28:08.7426511Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T06:28:08.7429133Z hint: call:
+2026-11-30T06:28:08.7430271Z hint:
+2026-11-30T06:28:08.7431727Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T06:28:08.7433652Z hint:
+2026-11-30T06:28:08.7435330Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T06:28:08.7439294Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T06:28:08.7442424Z hint:
+2026-11-30T06:28:08.7444229Z hint: 	git branch -m <name>
+2026-11-30T06:28:08.7446163Z hint:
+2026-11-30T06:28:08.7448846Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T06:28:08.7452956Z Initialized empty Git repository in /home/runner/work/minimind/minimind/.git/
+2026-11-30T06:28:08.7459596Z [command]/usr/bin/git remote add origin https://github.com/Afloat16/minimind
+2026-11-30T06:28:08.7538208Z ##[endgroup]
+2026-11-30T06:28:08.7541018Z ##[group]Disabling automatic garbage collection
+2026-11-30T06:28:08.7542942Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T06:28:08.7584511Z ##[endgroup]
+2026-11-30T06:28:08.7586277Z ##[group]Setting up auth
+2026-11-30T06:28:08.7587819Z Removing SSH command configuration
+2026-11-30T06:28:08.7602144Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T06:28:08.7640245Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T06:28:08.8145402Z Removing HTTP extra header
+2026-11-30T06:28:08.8151817Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T06:28:08.8186628Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T06:28:08.8458398Z Removing includeIf entries pointing to credentials config files
+2026-11-30T06:28:08.8463627Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T06:28:08.8507349Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T06:28:08.8807461Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-1ce0e8f6-7ce2-4ebc-b71a-6152db52baf3.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T06:28:08.8857570Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/minimind/minimind/.git.path /home/runner/work/_temp/git-credentials-1ce0e8f6-7ce2-4ebc-b71a-6152db52baf3.config
+2026-11-30T06:28:08.8895280Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/minimind/minimind/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-1ce0e8f6-7ce2-4ebc-b71a-6152db52baf3.config
+2026-11-30T06:28:08.8935292Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-1ce0e8f6-7ce2-4ebc-b71a-6152db52baf3.config
+2026-11-30T06:28:08.8973804Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-1ce0e8f6-7ce2-4ebc-b71a-6152db52baf3.config
+2026-11-30T06:28:08.9006691Z ##[endgroup]
+2026-11-30T06:28:08.9009796Z ##[group]Fetching the repository
+2026-11-30T06:28:08.9015453Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=2 origin 977d9194262ffc6f14b0dc33ec9ab0dec4a03368
+2026-11-30T06:28:09.6110475Z From https://github.com/Afloat16/minimind
+2026-11-30T06:28:09.6111766Z  * branch            977d9194262ffc6f14b0dc33ec9ab0dec4a03368 -> FETCH_HEAD
+2026-11-30T06:28:09.6120571Z [command]/usr/bin/git rev-parse --verify --quiet 977d9194262ffc6f14b0dc33ec9ab0dec4a03368^{object}
+2026-11-30T06:28:09.6199670Z 977d9194262ffc6f14b0dc33ec9ab0dec4a03368
+2026-11-30T06:28:09.6201168Z ##[endgroup]
+2026-11-30T06:28:09.6201670Z ##[group]Determining the checkout info
+2026-11-30T06:28:09.6202184Z ##[endgroup]
+2026-11-30T06:28:09.6202580Z [command]/usr/bin/git sparse-checkout disable
+2026-11-30T06:28:09.6230915Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-30T06:28:09.6268098Z ##[group]Checking out the ref
+2026-11-30T06:28:09.6272558Z [command]/usr/bin/git checkout --progress --force 977d9194262ffc6f14b0dc33ec9ab0dec4a03368
+2026-11-30T06:28:09.6911228Z Note: switching to '977d9194262ffc6f14b0dc33ec9ab0dec4a03368'.
+2026-11-30T06:28:09.6911653Z 
+2026-11-30T06:28:09.6911924Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-30T06:28:09.6912536Z changes and commit them, and you can discard any commits you make in this
+2026-11-30T06:28:09.6913144Z state without impacting any branches by switching back to a branch.
+2026-11-30T06:28:09.6913452Z 
+2026-11-30T06:28:09.6913683Z If you want to create a new branch to retain commits you create, you may
+2026-11-30T06:28:09.6914208Z do so (now or later) by using -c with the switch command. Example:
+2026-11-30T06:28:09.6914521Z 
+2026-11-30T06:28:09.6914661Z   git switch -c <new-branch-name>
+2026-11-30T06:28:09.6914939Z 
+2026-11-30T06:28:09.6915139Z Or undo this operation with:
+2026-11-30T06:28:09.6915334Z 
+2026-11-30T06:28:09.6915452Z   git switch -
+2026-11-30T06:28:09.6916197Z 
+2026-11-30T06:28:09.6916515Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-30T06:28:09.6916980Z 
+2026-11-30T06:28:09.6917261Z HEAD is now at 977d919 perf: apply native repetition penalties in a batched gather
+2026-11-30T06:28:09.6922595Z ##[endgroup]
+2026-11-30T06:28:09.6976502Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T06:28:09.7005343Z 977d9194262ffc6f14b0dc33ec9ab0dec4a03368
+2026-11-30T06:28:09.7014363Z ##[group]Removing auth
+2026-11-30T06:28:09.7014922Z Removing SSH command configuration
+2026-11-30T06:28:09.7018176Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T06:28:09.7052981Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T06:28:09.7335823Z Removing HTTP extra header
+2026-11-30T06:28:09.7340895Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T06:28:09.7376326Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T06:28:09.7653100Z Removing includeIf entries pointing to credentials config files
+2026-11-30T06:28:09.7656496Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T06:28:09.7684363Z includeif.gitdir:/home/runner/work/minimind/minimind/.git.path
+2026-11-30T06:28:09.7685315Z includeif.gitdir:/home/runner/work/minimind/minimind/.git/worktrees/*.path
+2026-11-30T06:28:09.7685855Z includeif.gitdir:/github/workspace/.git.path
+2026-11-30T06:28:09.7686311Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-30T06:28:09.7697514Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/minimind/minimind/.git.path
+2026-11-30T06:28:09.7726443Z /home/runner/work/_temp/git-credentials-1ce0e8f6-7ce2-4ebc-b71a-6152db52baf3.config
+2026-11-30T06:28:09.7736980Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/minimind/minimind/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-1ce0e8f6\-7ce2\-4ebc\-b71a\-6152db52baf3\.config
+2026-11-30T06:28:09.7773620Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/minimind/minimind/.git/worktrees/*.path
+2026-11-30T06:28:09.7803596Z /home/runner/work/_temp/git-credentials-1ce0e8f6-7ce2-4ebc-b71a-6152db52baf3.config
+2026-11-30T06:28:09.7812815Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/minimind/minimind/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-1ce0e8f6\-7ce2\-4ebc\-b71a\-6152db52baf3\.config
+2026-11-30T06:28:09.7851674Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-30T06:28:09.7876993Z /github/runner_temp/git-credentials-1ce0e8f6-7ce2-4ebc-b71a-6152db52baf3.config
+2026-11-30T06:28:09.7885558Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-1ce0e8f6\-7ce2\-4ebc\-b71a\-6152db52baf3\.config
+2026-11-30T06:28:09.7922637Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-30T06:28:09.7946766Z /github/runner_temp/git-credentials-1ce0e8f6-7ce2-4ebc-b71a-6152db52baf3.config
+2026-11-30T06:28:09.7954493Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-1ce0e8f6\-7ce2\-4ebc\-b71a\-6152db52baf3\.config
+2026-11-30T06:28:09.8010360Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T06:28:09.8293870Z Removing credentials config '/home/runner/work/_temp/git-credentials-1ce0e8f6-7ce2-4ebc-b71a-6152db52baf3.config'
+2026-11-30T06:28:09.8305604Z ##[endgroup]
+2026-11-30T06:28:09.8569215Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-11-30T06:28:09.8569650Z with:
+2026-11-30T06:28:09.8569897Z   ref: 736f46053fa936e2619439d3cb35cdbba2f56fa0
+2026-11-30T06:28:09.8570208Z   path: _validation_tools
+2026-11-30T06:28:09.8570487Z   sparse-checkout: .github/validation/repetition
+2026-11-30T06:28:09.8570817Z   sparse-checkout-cone-mode: false
+2026-11-30T06:28:09.8571099Z   persist-credentials: false
+2026-11-30T06:28:09.8571354Z   repository: Afloat16/minimind
+2026-11-30T06:28:09.8573740Z   token: ***
+2026-11-30T06:28:09.8573946Z   ssh-strict: true
+2026-11-30T06:28:09.8574148Z   ssh-user: git
+2026-11-30T06:28:09.8574337Z   clean: true
+2026-11-30T06:28:09.8574541Z   fetch-depth: 1
+2026-11-30T06:28:09.8574742Z   fetch-tags: false
+2026-11-30T06:28:09.8574980Z   show-progress: true
+2026-11-30T06:28:09.8575213Z   lfs: false
+2026-11-30T06:28:09.8575394Z   submodules: false
+2026-11-30T06:28:09.8575598Z   set-safe-directory: true
+2026-11-30T06:28:09.8575882Z   allow-unsafe-pr-checkout: false
+2026-11-30T06:28:09.8576133Z env:
+2026-11-30T06:28:09.8576310Z   HF_HUB_OFFLINE: 1
+2026-11-30T06:28:09.8576511Z   OMP_NUM_THREADS: 1
+2026-11-30T06:28:09.8576722Z   MKL_NUM_THREADS: 1
+2026-11-30T06:28:09.8576930Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T06:28:09.8577167Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T06:28:09.8577406Z ##[endgroup]
+2026-11-30T06:28:09.9468318Z Syncing repository: Afloat16/minimind
+2026-11-30T06:28:09.9469347Z ##[group]Getting Git version info
+2026-11-30T06:28:09.9469811Z Working directory is '/home/runner/work/minimind/minimind/_validation_tools'
+2026-11-30T06:28:09.9521262Z [command]/usr/bin/git version
+2026-11-30T06:28:09.9574111Z git version 2.56.1
+2026-11-30T06:28:09.9599088Z ##[endgroup]
+2026-11-30T06:28:09.9610822Z Temporarily overriding HOME='/home/runner/work/_temp/746f8325-3f82-4b85-9af2-926f6ff17b9b' before making global git config changes
+2026-11-30T06:28:09.9612451Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T06:28:09.9617436Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/minimind/minimind/_validation_tools
+2026-11-30T06:28:09.9658085Z ##[group]Determining repository object format
+2026-11-30T06:28:09.9660388Z ##[endgroup]
+2026-11-30T06:28:09.9660993Z ##[group]Initializing the repository
+2026-11-30T06:28:09.9665963Z [command]/usr/bin/git init /home/runner/work/minimind/minimind/_validation_tools
+2026-11-30T06:28:09.9718680Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T06:28:09.9719876Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T06:28:09.9722065Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T06:28:09.9723114Z hint: call:
+2026-11-30T06:28:09.9723662Z hint:
+2026-11-30T06:28:09.9724335Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T06:28:09.9725028Z hint:
+2026-11-30T06:28:09.9725707Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T06:28:09.9726742Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T06:28:09.9727574Z hint:
+2026-11-30T06:28:09.9728073Z hint: 	git branch -m <name>
+2026-11-30T06:28:09.9728851Z hint:
+2026-11-30T06:28:09.9729703Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T06:28:09.9730912Z Initialized empty Git repository in /home/runner/work/minimind/minimind/_validation_tools/.git/
+2026-11-30T06:28:09.9733179Z [command]/usr/bin/git remote add origin https://github.com/Afloat16/minimind
+2026-11-30T06:28:09.9771409Z ##[endgroup]
+2026-11-30T06:28:09.9772089Z ##[group]Disabling automatic garbage collection
+2026-11-30T06:28:09.9776146Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T06:28:09.9866363Z ##[endgroup]
+2026-11-30T06:28:09.9867396Z ##[group]Setting up auth
+2026-11-30T06:28:09.9868304Z Removing SSH command configuration
+2026-11-30T06:28:09.9873263Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T06:28:09.9914026Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T06:28:10.0244785Z Removing HTTP extra header
+2026-11-30T06:28:10.0245933Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T06:28:10.0277446Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T06:28:10.0630958Z Removing includeIf entries pointing to credentials config files
+2026-11-30T06:28:10.0636796Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T06:28:10.0674165Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T06:28:10.0958245Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-52b80d13-281a-4632-aec2-4daa9644ae6b.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T06:28:10.1004486Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/minimind/minimind/_validation_tools/.git.path /home/runner/work/_temp/git-credentials-52b80d13-281a-4632-aec2-4daa9644ae6b.config
+2026-11-30T06:28:10.1038248Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/minimind/minimind/_validation_tools/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-52b80d13-281a-4632-aec2-4daa9644ae6b.config
+2026-11-30T06:28:10.1073549Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/_validation_tools/.git.path /github/runner_temp/git-credentials-52b80d13-281a-4632-aec2-4daa9644ae6b.config
+2026-11-30T06:28:10.1107643Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/_validation_tools/.git/worktrees/*.path /github/runner_temp/git-credentials-52b80d13-281a-4632-aec2-4daa9644ae6b.config
+2026-11-30T06:28:10.1142506Z ##[endgroup]
+2026-11-30T06:28:10.1143032Z ##[group]Fetching the repository
+2026-11-30T06:28:10.1149829Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 736f46053fa936e2619439d3cb35cdbba2f56fa0
+2026-11-30T06:28:10.3284830Z From https://github.com/Afloat16/minimind
+2026-11-30T06:28:10.3285718Z  * branch            736f46053fa936e2619439d3cb35cdbba2f56fa0 -> FETCH_HEAD
+2026-11-30T06:28:10.3298031Z [command]/usr/bin/git rev-parse --verify --quiet 736f46053fa936e2619439d3cb35cdbba2f56fa0^{object}
+2026-11-30T06:28:10.3330446Z 736f46053fa936e2619439d3cb35cdbba2f56fa0
+2026-11-30T06:28:10.3336256Z ##[endgroup]
+2026-11-30T06:28:10.3337047Z ##[group]Determining the checkout info
+2026-11-30T06:28:10.3337938Z ##[endgroup]
+2026-11-30T06:28:10.3338763Z ##[group]Setting up sparse checkout
+2026-11-30T06:28:10.3342721Z [command]/usr/bin/git config core.sparseCheckout true
+2026-11-30T06:28:10.3378771Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-11-30T06:28:10.3404200Z .git/info/sparse-checkout
+2026-11-30T06:28:10.3413118Z ##[endgroup]
+2026-11-30T06:28:10.3413795Z ##[group]Checking out the ref
+2026-11-30T06:28:10.3418054Z [command]/usr/bin/git checkout --progress --force 736f46053fa936e2619439d3cb35cdbba2f56fa0
+2026-11-30T06:28:10.5114189Z Note: switching to '736f46053fa936e2619439d3cb35cdbba2f56fa0'.
+2026-11-30T06:28:10.5114873Z 
+2026-11-30T06:28:10.5115387Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-30T06:28:10.5116216Z changes and commit them, and you can discard any commits you make in this
+2026-11-30T06:28:10.5117007Z state without impacting any branches by switching back to a branch.
+2026-11-30T06:28:10.5117538Z 
+2026-11-30T06:28:10.5117982Z If you want to create a new branch to retain commits you create, you may
+2026-11-30T06:28:10.5119254Z do so (now or later) by using -c with the switch command. Example:
+2026-11-30T06:28:10.5119834Z 
+2026-11-30T06:28:10.5120462Z   git switch -c <new-branch-name>
+2026-11-30T06:28:10.5120911Z 
+2026-11-30T06:28:10.5121227Z Or undo this operation with:
+2026-11-30T06:28:10.5121459Z 
+2026-11-30T06:28:10.5121563Z   git switch -
+2026-11-30T06:28:10.5121686Z 
+2026-11-30T06:28:10.5121910Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-30T06:28:10.5122223Z 
+2026-11-30T06:28:10.5122453Z HEAD is now at 736f460 ci: verify native batched repetition penalties at fixed source
+2026-11-30T06:28:10.5124294Z ##[endgroup]
+2026-11-30T06:28:10.5169705Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T06:28:10.5197214Z 736f46053fa936e2619439d3cb35cdbba2f56fa0
+2026-11-30T06:28:10.5206451Z ##[group]Removing auth
+2026-11-30T06:28:10.5206924Z Removing SSH command configuration
+2026-11-30T06:28:10.5211395Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T06:28:10.5246907Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T06:28:10.5523960Z Removing HTTP extra header
+2026-11-30T06:28:10.5527631Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T06:28:10.5565397Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T06:28:10.5842437Z Removing includeIf entries pointing to credentials config files
+2026-11-30T06:28:10.5845951Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T06:28:10.5873997Z includeif.gitdir:/home/runner/work/minimind/minimind/_validation_tools/.git.path
+2026-11-30T06:28:10.5875059Z includeif.gitdir:/home/runner/work/minimind/minimind/_validation_tools/.git/worktrees/*.path
+2026-11-30T06:28:10.5875674Z includeif.gitdir:/github/workspace/_validation_tools/.git.path
+2026-11-30T06:28:10.5876385Z includeif.gitdir:/github/workspace/_validation_tools/.git/worktrees/*.path
+2026-11-30T06:28:10.5884869Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/minimind/minimind/_validation_tools/.git.path
+2026-11-30T06:28:10.5915740Z /home/runner/work/_temp/git-credentials-52b80d13-281a-4632-aec2-4daa9644ae6b.config
+2026-11-30T06:28:10.5926887Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/minimind/minimind/_validation_tools/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-52b80d13\-281a\-4632\-aec2\-4daa9644ae6b\.config
+2026-11-30T06:28:10.5963959Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/minimind/minimind/_validation_tools/.git/worktrees/*.path
+2026-11-30T06:28:10.5987247Z /home/runner/work/_temp/git-credentials-52b80d13-281a-4632-aec2-4daa9644ae6b.config
+2026-11-30T06:28:10.5997270Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/minimind/minimind/_validation_tools/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-52b80d13\-281a\-4632\-aec2\-4daa9644ae6b\.config
+2026-11-30T06:28:10.6034715Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/_validation_tools/.git.path
+2026-11-30T06:28:10.6058579Z /github/runner_temp/git-credentials-52b80d13-281a-4632-aec2-4daa9644ae6b.config
+2026-11-30T06:28:10.6067536Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/_validation_tools/.git.path \/github\/runner_temp\/git\-credentials\-52b80d13\-281a\-4632\-aec2\-4daa9644ae6b\.config
+2026-11-30T06:28:10.6103210Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/_validation_tools/.git/worktrees/*.path
+2026-11-30T06:28:10.6127748Z /github/runner_temp/git-credentials-52b80d13-281a-4632-aec2-4daa9644ae6b.config
+2026-11-30T06:28:10.6136061Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/_validation_tools/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-52b80d13\-281a\-4632\-aec2\-4daa9644ae6b\.config
+2026-11-30T06:28:10.6172503Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T06:28:10.6442692Z Removing credentials config '/home/runner/work/_temp/git-credentials-52b80d13-281a-4632-aec2-4daa9644ae6b.config'
+2026-11-30T06:28:10.6451734Z ##[endgroup]
+2026-11-30T06:28:10.6645116Z ##[group]Run actions/setup-python@v6
+2026-11-30T06:28:10.6645415Z with:
+2026-11-30T06:28:10.6645625Z   python-version: 3.12
+2026-11-30T06:28:10.6645854Z   check-latest: false
+2026-11-30T06:28:10.6648236Z   token: ***
+2026-11-30T06:28:10.6648744Z   update-environment: true
+2026-11-30T06:28:10.6649089Z   allow-prereleases: false
+2026-11-30T06:28:10.6649330Z   freethreaded: false
+2026-11-30T06:28:10.6649538Z env:
+2026-11-30T06:28:10.6649714Z   HF_HUB_OFFLINE: 1
+2026-11-30T06:28:10.6649911Z   OMP_NUM_THREADS: 1
+2026-11-30T06:28:10.6650111Z   MKL_NUM_THREADS: 1
+2026-11-30T06:28:10.6650317Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T06:28:10.6650551Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T06:28:10.6650782Z ##[endgroup]
+2026-11-30T06:28:10.8004254Z ##[group]Installed versions
+2026-11-30T06:28:10.8139230Z Successfully set up CPython (3.12.16)
+2026-11-30T06:28:10.8140097Z ##[endgroup]
+2026-11-30T06:28:10.8332581Z ##[group]Run python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+2026-11-30T06:28:10.8333450Z [36;1mpython -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu[0m
+2026-11-30T06:28:10.8387251Z shell: /usr/bin/bash -e {0}
+2026-11-30T06:28:10.8387528Z env:
+2026-11-30T06:28:10.8387725Z   HF_HUB_OFFLINE: 1
+2026-11-30T06:28:10.8388179Z   OMP_NUM_THREADS: 1
+2026-11-30T06:28:10.8388407Z   MKL_NUM_THREADS: 1
+2026-11-30T06:28:10.8388906Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T06:28:10.8389155Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T06:28:10.8389475Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:28:10.8389993Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T06:28:10.8390442Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:28:10.8390833Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:28:10.8391272Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:28:10.8391695Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T06:28:10.8392033Z ##[endgroup]
+2026-11-30T06:28:11.7596401Z Looking in indexes: https://download.pytorch.org/whl/cpu
+2026-11-30T06:28:11.8797933Z Collecting torch==2.6.0
+2026-11-30T06:28:12.0029284Z   Downloading torch-2.6.0%2Bcpu-cp312-cp312-linux_x86_64.whl.metadata (26 kB)
+2026-11-30T06:28:12.0545367Z Collecting filelock (from torch==2.6.0)
+2026-11-30T06:28:12.0791484Z   Downloading filelock-4.2.4-py3-none-any.whl.metadata (2.0 kB)
+2026-11-30T06:28:12.1024753Z Collecting typing-extensions>=4.10.0 (from torch==2.6.0)
+2026-11-30T06:28:12.1061161Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-11-30T06:28:12.1334728Z Collecting networkx (from torch==2.6.0)
+2026-11-30T06:28:12.1371565Z   Downloading networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+2026-11-30T06:28:12.1516127Z Collecting jinja2 (from torch==2.6.0)
+2026-11-30T06:28:12.1564500Z   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+2026-11-30T06:28:12.1943015Z Collecting fsspec (from torch==2.6.0)
+2026-11-30T06:28:12.1978923Z   Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+2026-11-30T06:28:12.2200091Z Collecting setuptools (from torch==2.6.0)
+2026-11-30T06:28:12.2251066Z   Downloading setuptools-78.1.0-py3-none-any.whl.metadata (6.6 kB)
+2026-11-30T06:28:12.2484139Z Collecting sympy==1.13.1 (from torch==2.6.0)
+2026-11-30T06:28:12.2520399Z   Downloading sympy-1.13.1-py3-none-any.whl.metadata (12 kB)
+2026-11-30T06:28:12.2697613Z Collecting mpmath<1.4,>=1.1.0 (from sympy==1.13.1->torch==2.6.0)
+2026-11-30T06:28:12.2732063Z   Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+2026-11-30T06:28:12.2978823Z Collecting MarkupSafe>=2.0 (from jinja2->torch==2.6.0)
+2026-11-30T06:28:12.3031371Z   Downloading markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+2026-11-30T06:28:12.3162214Z Downloading torch-2.6.0%2Bcpu-cp312-cp312-linux_x86_64.whl (178.6 MB)
+2026-11-30T06:28:13.1024628Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 178.6/178.6 MB 229.8 MB/s  0:00:00
+2026-11-30T06:28:13.1087683Z Downloading sympy-1.13.1-py3-none-any.whl (6.2 MB)
+2026-11-30T06:28:13.1475392Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.2/6.2 MB 181.6 MB/s  0:00:00
+2026-11-30T06:28:13.1514807Z Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+2026-11-30T06:28:13.1563968Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 103.0 MB/s  0:00:00
+2026-11-30T06:28:13.1605843Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-11-30T06:28:13.1664341Z Downloading filelock-4.2.4-py3-none-any.whl (162 kB)
+2026-11-30T06:28:13.1742304Z Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+2026-11-30T06:28:13.1820603Z Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+2026-11-30T06:28:13.1890900Z Downloading markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+2026-11-30T06:28:13.1941999Z Downloading networkx-3.7-py3-none-any.whl (2.1 MB)
+2026-11-30T06:28:13.2055101Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 212.6 MB/s  0:00:00
+2026-11-30T06:28:13.2106721Z Downloading setuptools-78.1.0-py3-none-any.whl (1.3 MB)
+2026-11-30T06:28:13.2200710Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 136.4 MB/s  0:00:00
+2026-11-30T06:28:13.5947626Z Installing collected packages: mpmath, typing-extensions, sympy, setuptools, networkx, MarkupSafe, fsspec, filelock, jinja2, torch
+2026-11-30T06:28:31.3299694Z 
+2026-11-30T06:28:31.3317056Z Successfully installed MarkupSafe-3.0.3 filelock-4.2.4 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.7 setuptools-78.1.0 sympy-1.13.1 torch-2.6.0+cpu typing-extensions-4.16.0
+2026-11-30T06:28:31.4060526Z ##[group]Run python -m pip install transformers==4.57.6 numpy==1.26.4 pytest==9.2.0
+2026-11-30T06:28:31.4061147Z [36;1mpython -m pip install transformers==4.57.6 numpy==1.26.4 pytest==9.2.0[0m
+2026-11-30T06:28:31.4095162Z shell: /usr/bin/bash -e {0}
+2026-11-30T06:28:31.4095411Z env:
+2026-11-30T06:28:31.4095599Z   HF_HUB_OFFLINE: 1
+2026-11-30T06:28:31.4095811Z   OMP_NUM_THREADS: 1
+2026-11-30T06:28:31.4096014Z   MKL_NUM_THREADS: 1
+2026-11-30T06:28:31.4096219Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T06:28:31.4096463Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T06:28:31.4096762Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:28:31.4097226Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T06:28:31.4097651Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:28:31.4098036Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:28:31.4098667Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:28:31.4099134Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T06:28:31.4099466Z ##[endgroup]
+2026-11-30T06:28:31.8680768Z Collecting transformers==4.57.6
+2026-11-30T06:28:31.8890463Z   Downloading transformers-4.57.6-py3-none-any.whl.metadata (43 kB)
+2026-11-30T06:28:32.2029276Z Collecting numpy==1.26.4
+2026-11-30T06:28:32.2083223Z   Downloading numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+2026-11-30T06:28:32.2441192Z Collecting pytest==9.2.0
+2026-11-30T06:28:32.2474961Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+2026-11-30T06:28:32.2530642Z Requirement already satisfied: filelock in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from transformers==4.57.6) (4.2.4)
+2026-11-30T06:28:32.2894941Z Collecting huggingface-hub<1.0,>=0.34.0 (from transformers==4.57.6)
+2026-11-30T06:28:32.2945671Z   Downloading huggingface_hub-0.36.2-py3-none-any.whl.metadata (15 kB)
+2026-11-30T06:28:32.3219850Z Collecting packaging>=20.0 (from transformers==4.57.6)
+2026-11-30T06:28:32.3253954Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-11-30T06:28:32.3654766Z Collecting pyyaml>=5.1 (from transformers==4.57.6)
+2026-11-30T06:28:32.3689648Z   Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+2026-11-30T06:28:32.7969040Z Collecting regex!=2019.12.17 (from transformers==4.57.6)
+2026-11-30T06:28:32.8002522Z   Downloading regex-2026.11.25-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+2026-11-30T06:28:32.8249323Z Collecting requests (from transformers==4.57.6)
+2026-11-30T06:28:32.8284689Z   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-11-30T06:28:32.9642089Z Collecting tokenizers<=0.23.0,>=0.22.0 (from transformers==4.57.6)
+2026-11-30T06:28:32.9680714Z   Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.3 kB)
+2026-11-30T06:28:33.0820449Z Collecting safetensors>=0.4.3 (from transformers==4.57.6)
+2026-11-30T06:28:33.0855286Z   Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)
+2026-11-30T06:28:33.1150851Z Collecting tqdm>=4.27 (from transformers==4.57.6)
+2026-11-30T06:28:33.1182531Z   Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+2026-11-30T06:28:33.1347356Z Collecting iniconfig>=2 (from pytest==9.2.0)
+2026-11-30T06:28:33.1382008Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-11-30T06:28:33.1501153Z Collecting pluggy<2,>=1.6 (from pytest==9.2.0)
+2026-11-30T06:28:33.1532316Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-11-30T06:28:33.1894434Z Collecting pygments>=2.15 (from pytest==9.2.0)
+2026-11-30T06:28:33.1927296Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-11-30T06:28:33.1969527Z Requirement already satisfied: fsspec>=2023.5.0 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from huggingface-hub<1.0,>=0.34.0->transformers==4.57.6) (2026.9.0)
+2026-11-30T06:28:33.2392446Z Collecting hf-xet<2.0.0,>=1.1.3 (from huggingface-hub<1.0,>=0.34.0->transformers==4.57.6)
+2026-11-30T06:28:33.2432051Z   Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+2026-11-30T06:28:33.2512436Z Requirement already satisfied: typing-extensions>=3.7.4.3 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from huggingface-hub<1.0,>=0.34.0->transformers==4.57.6) (4.16.0)
+2026-11-30T06:28:33.3857892Z Collecting charset_normalizer<4,>=2 (from requests->transformers==4.57.6)
+2026-11-30T06:28:33.3896435Z   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-11-30T06:28:33.4061906Z Collecting idna<4,>=2.5 (from requests->transformers==4.57.6)
+2026-11-30T06:28:33.4097764Z   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+2026-11-30T06:28:33.4307894Z Collecting urllib3<3,>=1.26 (from requests->transformers==4.57.6)
+2026-11-30T06:28:33.4346191Z   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+2026-11-30T06:28:33.4536881Z Collecting certifi>=2023.5.7 (from requests->transformers==4.57.6)
+2026-11-30T06:28:33.4570263Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-11-30T06:28:33.4654522Z Downloading transformers-4.57.6-py3-none-any.whl (12.0 MB)
+2026-11-30T06:28:33.5240551Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 228.3 MB/s  0:00:00
+2026-11-30T06:28:33.5276170Z Downloading numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.0 MB)
+2026-11-30T06:28:33.6117350Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.0/18.0 MB 217.2 MB/s  0:00:00
+2026-11-30T06:28:33.6155693Z Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+2026-11-30T06:28:33.6222568Z Downloading huggingface_hub-0.36.2-py3-none-any.whl (566 kB)
+2026-11-30T06:28:33.6281669Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 566.4/566.4 kB 87.5 MB/s  0:00:00
+2026-11-30T06:28:33.6315310Z Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
+2026-11-30T06:28:33.6507419Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.3/4.3 MB 236.1 MB/s  0:00:00
+2026-11-30T06:28:33.6539576Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-11-30T06:28:33.6589471Z Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.3 MB)
+2026-11-30T06:28:33.6739225Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 234.9 MB/s  0:00:00
+2026-11-30T06:28:33.6771716Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-11-30T06:28:33.6821724Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-11-30T06:28:33.6876421Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-11-30T06:28:33.6952920Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 178.0 MB/s  0:00:00
+2026-11-30T06:28:33.6987120Z Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+2026-11-30T06:28:33.7046518Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 849.2/849.2 kB 150.1 MB/s  0:00:00
+2026-11-30T06:28:33.7077791Z Downloading regex-2026.11.25-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (820 kB)
+2026-11-30T06:28:33.7135698Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 820.5/820.5 kB 155.2 MB/s  0:00:00
+2026-11-30T06:28:33.7167167Z Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (516 kB)
+2026-11-30T06:28:33.7234584Z Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+2026-11-30T06:28:33.7286336Z Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+2026-11-30T06:28:33.7336723Z Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+2026-11-30T06:28:33.7394318Z Downloading idna-3.20-py3-none-any.whl (69 kB)
+2026-11-30T06:28:33.7446001Z Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-11-30T06:28:33.7498894Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-11-30T06:28:34.0050700Z Installing collected packages: urllib3, tqdm, safetensors, regex, pyyaml, pygments, pluggy, packaging, numpy, iniconfig, idna, hf-xet, charset_normalizer, certifi, requests, pytest, huggingface-hub, tokenizers, transformers
+2026-11-30T06:28:44.8384678Z 
+2026-11-30T06:28:44.8413507Z Successfully installed certifi-2026.11.20 charset_normalizer-3.5.3 hf-xet-1.8.0 huggingface-hub-0.36.2 idna-3.20 iniconfig-2.3.1 numpy-1.26.4 packaging-26.4 pluggy-1.7.0 pygments-2.21.0 pytest-9.2.0 pyyaml-6.0.4 regex-2026.11.25 requests-2.34.2 safetensors-0.8.0 tokenizers-0.22.2 tqdm-4.70.1 transformers-4.57.6 urllib3-2.8.0
+2026-11-30T06:28:44.9431866Z ##[group]Run git show 96de8920ad12d888fb5c1c8ab4a42065f4c2ed98:model/model_minimind.py > ../baseline_model.py
+2026-11-30T06:28:44.9432715Z [36;1mgit show 96de8920ad12d888fb5c1c8ab4a42065f4c2ed98:model/model_minimind.py > ../baseline_model.py[0m
+2026-11-30T06:28:44.9433283Z [36;1mcp ../baseline_model.py model/model_minimind.py[0m
+2026-11-30T06:28:44.9433597Z [36;1mset +e[0m
+2026-11-30T06:28:44.9434048Z [36;1mpython -m pytest -q tests/test_generation_repetition_penalty.py --junitxml=before.xml > before.log 2>&1[0m
+2026-11-30T06:28:44.9434560Z [36;1mresult=$?[0m
+2026-11-30T06:28:44.9434761Z [36;1mset -e[0m
+2026-11-30T06:28:44.9434957Z [36;1mcat before.log[0m
+2026-11-30T06:28:44.9435214Z [36;1mgit restore model/model_minimind.py[0m
+2026-11-30T06:28:44.9435523Z [36;1mtest "$result" -eq 1[0m
+2026-11-30T06:28:44.9435768Z [36;1mpython - <<'PY'[0m
+2026-11-30T06:28:44.9436021Z [36;1mimport xml.etree.ElementTree as ET[0m
+2026-11-30T06:28:44.9436414Z [36;1mcases=list(ET.parse('before.xml').iter('testcase'))[0m
+2026-11-30T06:28:44.9436837Z [36;1mfailures=[c for c in cases if c.find('failure') is not None][0m
+2026-11-30T06:28:44.9437225Z [36;1massert len(cases)==10 and len(failures)==1[0m
+2026-11-30T06:28:44.9437734Z [36;1massert failures[0].attrib['name']=='test_repetition_penalty_does_not_sort_each_sample_per_token'[0m
+2026-11-30T06:28:44.9438367Z [36;1massert all(c.find('error') is None and c.find('skipped') is None for c in cases)[0m
+2026-11-30T06:28:44.9439044Z [36;1mPY[0m
+2026-11-30T06:28:44.9474398Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T06:28:44.9474746Z env:
+2026-11-30T06:28:44.9474931Z   HF_HUB_OFFLINE: 1
+2026-11-30T06:28:44.9475142Z   OMP_NUM_THREADS: 1
+2026-11-30T06:28:44.9475493Z   MKL_NUM_THREADS: 1
+2026-11-30T06:28:44.9475724Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T06:28:44.9475969Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T06:28:44.9476461Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:28:44.9476909Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T06:28:44.9477355Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:28:44.9477742Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:28:44.9478123Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:28:44.9478731Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T06:28:44.9479081Z ##[endgroup]
+2026-11-30T06:28:49.8365766Z .........F                                                               [100%]
+2026-11-30T06:28:49.8366492Z =================================== FAILURES ===================================
+2026-11-30T06:28:49.8367289Z _________ test_repetition_penalty_does_not_sort_each_sample_per_token __________
+2026-11-30T06:28:49.8367862Z 
+2026-11-30T06:28:49.8368102Z     def test_repetition_penalty_does_not_sort_each_sample_per_token():
+2026-11-30T06:28:49.8368765Z         class CountSorts(TorchDispatchMode):
+2026-11-30T06:28:49.8369085Z             def __init__(self):
+2026-11-30T06:28:49.8369332Z                 self.calls = 0
+2026-11-30T06:28:49.8369551Z     
+2026-11-30T06:28:49.8369825Z             def __torch_dispatch__(self, func, types, args=(), kwargs=None):
+2026-11-30T06:28:49.8370228Z                 if func == torch.ops.aten._unique2.default:
+2026-11-30T06:28:49.8370550Z                     self.calls += 1
+2026-11-30T06:28:49.8370837Z                 return func(*args, **(kwargs or {}))
+2026-11-30T06:28:49.8371105Z     
+2026-11-30T06:28:49.8371286Z         model = make_model()
+2026-11-30T06:28:49.8371568Z         inputs = torch.arange(24).remainder(12).repeat(8, 1)
+2026-11-30T06:28:49.8371883Z         counter = CountSorts()
+2026-11-30T06:28:49.8372110Z         with counter:
+2026-11-30T06:28:49.8372422Z             result = model.generate(inputs, max_new_tokens=8, do_sample=False,
+2026-11-30T06:28:49.8372835Z                                     eos_token_id=None, repetition_penalty=1.1)
+2026-11-30T06:28:49.8373493Z         assert result.shape == (8, 32)
+2026-11-30T06:28:49.8373958Z >       assert counter.calls <= 8, "Generation must not sort every sample's full history at every token"
+2026-11-30T06:28:49.8374573Z E       AssertionError: Generation must not sort every sample's full history at every token
+2026-11-30T06:28:49.8374998Z E       assert 64 <= 8
+2026-11-30T06:28:49.8375623Z E        +  where 64 = <test_generation_repetition_penalty.test_repetition_penalty_does_not_sort_each_sample_per_token.<locals>.CountSorts object at 0x7546c7185190>.calls
+2026-11-30T06:28:49.8376220Z 
+2026-11-30T06:28:49.8376390Z tests/test_generation_repetition_penalty.py:100: AssertionError
+2026-11-30T06:28:49.8376796Z =========================== short test summary info ============================
+2026-11-30T06:28:49.8377691Z FAILED tests/test_generation_repetition_penalty.py::test_repetition_penalty_does_not_sort_each_sample_per_token - AssertionError: Generation must not sort every sample's full history at every token
+2026-11-30T06:28:49.8378729Z assert 64 <= 8
+2026-11-30T06:28:49.8379400Z  +  where 64 = <test_generation_repetition_penalty.test_repetition_penalty_does_not_sort_each_sample_per_token.<locals>.CountSorts object at 0x7546c7185190>.calls
+2026-11-30T06:28:49.8380094Z 1 failed, 9 passed in 3.89s
+2026-11-30T06:28:49.9194525Z ##[group]Run python -m pytest -q tests/test_generation_repetition_penalty.py --junitxml=after.xml | tee after.log
+2026-11-30T06:28:49.9195592Z [36;1mpython -m pytest -q tests/test_generation_repetition_penalty.py --junitxml=after.xml | tee after.log[0m
+2026-11-30T06:28:49.9229807Z shell: /usr/bin/bash -e {0}
+2026-11-30T06:28:49.9230101Z env:
+2026-11-30T06:28:49.9230327Z   HF_HUB_OFFLINE: 1
+2026-11-30T06:28:49.9230593Z   OMP_NUM_THREADS: 1
+2026-11-30T06:28:49.9230864Z   MKL_NUM_THREADS: 1
+2026-11-30T06:28:49.9231136Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T06:28:49.9231454Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T06:28:49.9232048Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:28:49.9232618Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T06:28:49.9233175Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:28:49.9233671Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:28:49.9234209Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:28:49.9234724Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T06:28:49.9235125Z ##[endgroup]
+2026-11-30T06:28:54.0218852Z ..........                                                               [100%]
+2026-11-30T06:28:54.0219602Z 10 passed in 3.66s
+2026-11-30T06:28:54.5230795Z ##[group]Run cpu=$(python -c 'import os; print(min(os.sched_getaffinity(0)))')
+2026-11-30T06:28:54.5231392Z [36;1mcpu=$(python -c 'import os; print(min(os.sched_getaffinity(0)))')[0m
+2026-11-30T06:28:54.5232348Z [36;1mpython _validation_tools/.github/validation/repetition/benchmark_minimind_repetition.py --root . --baseline ../baseline_model.py --output generation.json --case small_batch --cpu "$cpu" --rounds 1[0m
+2026-11-30T06:28:54.5233707Z [36;1mpython -c "import json; x=json.load(open('generation.json')); assert len(x['samples'])==4 and len({r['output_sha256'] for r in x['samples']})==1 and len({r['cache_sha256'] for r in x['samples']})==1"[0m
+2026-11-30T06:28:54.5268834Z shell: /usr/bin/bash -e {0}
+2026-11-30T06:28:54.5269119Z env:
+2026-11-30T06:28:54.5269306Z   HF_HUB_OFFLINE: 1
+2026-11-30T06:28:54.5269516Z   OMP_NUM_THREADS: 1
+2026-11-30T06:28:54.5269721Z   MKL_NUM_THREADS: 1
+2026-11-30T06:28:54.5269942Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T06:28:54.5270232Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T06:28:54.5270542Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:28:54.5270982Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T06:28:54.5271409Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:28:54.5271800Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:28:54.5272175Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:28:54.5272557Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T06:28:54.5272872Z ##[endgroup]
+2026-11-30T06:29:02.5011479Z {"warmup": true, "variant": "before", "cpu_s": 4.0273808959999995, "thread_s": 4.027372571, "wall_s": 4.1043120489999865, "output_sha256": "1e9cf230a2f94974a1d2f1d832d85a7c4575441614602d3231b5234159d3a0d0", "cache_sha256": "b131a668ba61830a24ba7cbe13c7f37869ab354fd9f026493eaa5b96e24de175"}
+2026-11-30T06:29:06.2438303Z {"warmup": true, "variant": "after", "cpu_s": 3.709572726000001, "thread_s": 3.7095665650000003, "wall_s": 3.735900282000003, "output_sha256": "1e9cf230a2f94974a1d2f1d832d85a7c4575441614602d3231b5234159d3a0d0", "cache_sha256": "b131a668ba61830a24ba7cbe13c7f37869ab354fd9f026493eaa5b96e24de175"}
+2026-11-30T06:29:10.1565544Z {"warmup": false, "variant": "before", "cpu_s": 3.9041781570000005, "thread_s": 3.904173449, "wall_s": 3.904584285999988, "output_sha256": "1e9cf230a2f94974a1d2f1d832d85a7c4575441614602d3231b5234159d3a0d0", "cache_sha256": "b131a668ba61830a24ba7cbe13c7f37869ab354fd9f026493eaa5b96e24de175"}
+2026-11-30T06:29:13.8688058Z {"warmup": false, "variant": "after", "cpu_s": 3.692798951000002, "thread_s": 3.692794312, "wall_s": 3.7039029130000074, "output_sha256": "1e9cf230a2f94974a1d2f1d832d85a7c4575441614602d3231b5234159d3a0d0", "cache_sha256": "b131a668ba61830a24ba7cbe13c7f37869ab354fd9f026493eaa5b96e24de175"}
+2026-11-30T06:29:17.5002092Z {"warmup": false, "variant": "after", "cpu_s": 3.6227917189999985, "thread_s": 3.6227862490000007, "wall_s": 3.6231833359999968, "output_sha256": "1e9cf230a2f94974a1d2f1d832d85a7c4575441614602d3231b5234159d3a0d0", "cache_sha256": "b131a668ba61830a24ba7cbe13c7f37869ab354fd9f026493eaa5b96e24de175"}
+2026-11-30T06:29:21.4460151Z {"warmup": false, "variant": "before", "cpu_s": 3.9323125800000014, "thread_s": 3.932307098999999, "wall_s": 3.939078373000001, "output_sha256": "1e9cf230a2f94974a1d2f1d832d85a7c4575441614602d3231b5234159d3a0d0", "cache_sha256": "b131a668ba61830a24ba7cbe13c7f37869ab354fd9f026493eaa5b96e24de175"}
+2026-11-30T06:29:22.0009885Z ##[group]Run test "$(git rev-parse HEAD)" = 977d9194262ffc6f14b0dc33ec9ab0dec4a03368
+2026-11-30T06:29:22.0010514Z [36;1mtest "$(git rev-parse HEAD)" = 977d9194262ffc6f14b0dc33ec9ab0dec4a03368[0m
+2026-11-30T06:29:22.0011028Z [36;1mtest "$(git rev-parse HEAD^)" = 96de8920ad12d888fb5c1c8ab4a42065f4c2ed98[0m
+2026-11-30T06:29:22.0011420Z [36;1mgit diff --exit-code[0m
+2026-11-30T06:29:22.0011680Z [36;1mgit diff HEAD^ --check[0m
+2026-11-30T06:29:22.0012179Z [36;1mpython -m compileall -q model/model_minimind.py tests/test_generation_repetition_penalty.py[0m
+2026-11-30T06:29:22.0012677Z [36;1mpython -m pip freeze[0m
+2026-11-30T06:29:22.0045242Z shell: /usr/bin/bash -e {0}
+2026-11-30T06:29:22.0045644Z env:
+2026-11-30T06:29:22.0045966Z   HF_HUB_OFFLINE: 1
+2026-11-30T06:29:22.0046361Z   OMP_NUM_THREADS: 1
+2026-11-30T06:29:22.0046675Z   MKL_NUM_THREADS: 1
+2026-11-30T06:29:22.0046994Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T06:29:22.0047393Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T06:29:22.0047870Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:29:22.0048752Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T06:29:22.0049357Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:29:22.0103706Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:29:22.0104238Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:29:22.0104647Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T06:29:22.0104974Z ##[endgroup]
+2026-11-30T06:29:22.2969630Z certifi==2026.11.20
+2026-11-30T06:29:22.2970190Z charset-normalizer==3.5.3
+2026-11-30T06:29:22.2970712Z filelock==4.2.4
+2026-11-30T06:29:22.2971133Z fsspec==2026.9.0
+2026-11-30T06:29:22.2971532Z hf-xet==1.8.0
+2026-11-30T06:29:22.2971958Z huggingface_hub==0.36.2
+2026-11-30T06:29:22.2972388Z idna==3.20
+2026-11-30T06:29:22.2972784Z iniconfig==2.3.1
+2026-11-30T06:29:22.2973291Z Jinja2==3.1.6
+2026-11-30T06:29:22.2973892Z MarkupSafe==3.0.3
+2026-11-30T06:29:22.2974362Z mpmath==1.3.0
+2026-11-30T06:29:22.2974811Z networkx==3.7
+2026-11-30T06:29:22.2975236Z numpy==1.26.4
+2026-11-30T06:29:22.2975672Z packaging==26.4
+2026-11-30T06:29:22.2976030Z pluggy==1.7.0
+2026-11-30T06:29:22.2976259Z Pygments==2.21.0
+2026-11-30T06:29:22.2976491Z pytest==9.2.0
+2026-11-30T06:29:22.2976713Z PyYAML==6.0.4
+2026-11-30T06:29:22.2976935Z regex==2026.11.25
+2026-11-30T06:29:22.2977168Z requests==2.34.2
+2026-11-30T06:29:22.2977404Z safetensors==0.8.0
+2026-11-30T06:29:22.2977644Z setuptools==78.1.0
+2026-11-30T06:29:22.2977880Z sympy==1.13.1
+2026-11-30T06:29:22.2978103Z tokenizers==0.22.2
+2026-11-30T06:29:22.2978342Z torch==2.6.0+cpu
+2026-11-30T06:29:22.2978868Z tqdm==4.70.1
+2026-11-30T06:29:22.2979114Z transformers==4.57.6
+2026-11-30T06:29:22.2979380Z typing_extensions==4.16.0
+2026-11-30T06:29:22.2979659Z urllib3==2.8.0
+2026-11-30T06:29:22.3322315Z ##[group]Run actions/upload-artifact@v4
+2026-11-30T06:29:22.3322643Z with:
+2026-11-30T06:29:22.3322853Z   name: native-repetition-4.57.6
+2026-11-30T06:29:22.3323202Z   path: before.log
+before.xml
+after.log
+after.xml
+generation.json
+
+2026-11-30T06:29:22.3323567Z   if-no-files-found: warn
+2026-11-30T06:29:22.3323803Z   compression-level: 6
+2026-11-30T06:29:22.3324024Z   overwrite: false
+2026-11-30T06:29:22.3324239Z   include-hidden-files: false
+2026-11-30T06:29:22.3324467Z env:
+2026-11-30T06:29:22.3324641Z   HF_HUB_OFFLINE: 1
+2026-11-30T06:29:22.3324840Z   OMP_NUM_THREADS: 1
+2026-11-30T06:29:22.3325040Z   MKL_NUM_THREADS: 1
+2026-11-30T06:29:22.3325244Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T06:29:22.3325479Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T06:29:22.3325779Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:29:22.3326208Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T06:29:22.3326854Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:29:22.3327229Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:29:22.3327603Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:29:22.3327996Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T06:29:22.3328322Z ##[endgroup]
+2026-11-30T06:29:22.5086044Z (node:2829) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T06:29:22.5086950Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T06:29:22.5180981Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-11-30T06:29:22.5201423Z The least common ancestor is /home/runner/work/minimind/minimind. This will be the root directory of the artifact
+2026-11-30T06:29:22.5202700Z With the provided path, there will be 5 files uploaded
+2026-11-30T06:29:22.5203867Z Artifact name is valid!
+2026-11-30T06:29:22.5204518Z Root directory input is valid!
+2026-11-30T06:29:22.7530842Z Beginning upload of artifact content to blob storage
+2026-11-30T06:29:22.7861614Z (node:2829) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-30T06:29:22.8325239Z Uploaded bytes 3447
+2026-11-30T06:29:22.8517642Z Finished uploading artifact content to blob storage!
+2026-11-30T06:29:22.8519114Z SHA256 digest of uploaded artifact zip is 8530ac3273da08d3b0fedde72d39f097aee2866cce13bf1caab92e59e3d55226
+2026-11-30T06:29:22.8521099Z Finalizing artifact upload
+2026-11-30T06:29:23.1824435Z Artifact native-repetition-4.57.6.zip successfully finalized. Artifact ID 15352423379
+2026-11-30T06:29:23.1825950Z Artifact native-repetition-4.57.6 has been successfully uploaded! Final size is 3447 bytes. Artifact ID is 15352423379
+2026-11-30T06:29:23.1833297Z Artifact download URL: https://github.com/Afloat16/minimind/actions/runs/46366523251/artifacts/15352423379
+2026-11-30T06:29:23.2036662Z Post job cleanup.
+2026-11-30T06:29:23.3581664Z Post job cleanup.
+2026-11-30T06:29:23.4574879Z [command]/usr/bin/git version
+2026-11-30T06:29:23.4626785Z git version 2.56.1
+2026-11-30T06:29:23.4671330Z Temporarily overriding HOME='/home/runner/work/_temp/6dff0e6b-96d0-4d0b-8a64-b14d6511b327' before making global git config changes
+2026-11-30T06:29:23.4672805Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T06:29:23.4675632Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/minimind/minimind/_validation_tools
+2026-11-30T06:29:23.4722147Z Removing SSH command configuration
+2026-11-30T06:29:23.4730555Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T06:29:23.4777868Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T06:29:23.5183476Z Removing HTTP extra header
+2026-11-30T06:29:23.5191715Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T06:29:23.5281004Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T06:29:23.5708138Z Removing includeIf entries pointing to credentials config files
+2026-11-30T06:29:23.5715338Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T06:29:23.5760993Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T06:29:23.6225049Z Post job cleanup.
+2026-11-30T06:29:23.7158720Z [command]/usr/bin/git version
+2026-11-30T06:29:23.7206434Z git version 2.56.1
+2026-11-30T06:29:23.7244902Z Temporarily overriding HOME='/home/runner/work/_temp/39024e94-1269-4f53-84ba-89dd8652a26d' before making global git config changes
+2026-11-30T06:29:23.7246425Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T06:29:23.7250663Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/minimind/minimind
+2026-11-30T06:29:23.7306963Z Removing SSH command configuration
+2026-11-30T06:29:23.7307790Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T06:29:23.7348804Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T06:29:23.7708834Z Removing HTTP extra header
+2026-11-30T06:29:23.7709797Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T06:29:23.7758720Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T06:29:23.8090884Z Removing includeIf entries pointing to credentials config files
+2026-11-30T06:29:23.8097441Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T06:29:23.8136156Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T06:29:23.8618240Z Cleaning up orphan processes
+2026-11-30T06:29:23.9114741Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,291 @@
+{
+  "branches": 75,
+  "model_variants": 21,
+  "variants": {
+    "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53": {
+      "refs": [
+        "afloat/fix/agent-history-tool-call-json",
+        "afloat/fix/agent-ignore-thinking-tool-calls-20261123",
+        "afloat/fix/agent-repeated-targets-20261130",
+        "afloat/fix/agent-scientific-notation-20261130",
+        "afloat/fix/agent-train-turn-endings",
+        "afloat/fix/api-length-finish",
+        "afloat/fix/api-text-content-parts",
+        "afloat/fix/api-tool-arguments-json",
+        "afloat/fix/checkpoint-update-boundaries",
+        "afloat/fix/consistent-unit-conversion-20261123",
+        "afloat/fix/conversion-complete-base",
+        "afloat/fix/distillation-release-teacher-logits-20261123",
+        "afloat/fix/distillation-router-loss",
+        "afloat/fix/distillation-teacher-autocast",
+        "afloat/fix/dpo-release-reference-logits",
+        "afloat/fix/dpo-truncated-preference-pairs-20261130",
+        "afloat/fix/load-checkpoint-on-cpu",
+        "afloat/fix/ppo-preserve-prompt-tail-20261124",
+        "afloat/fix/ppo-single-critic-norm",
+        "afloat/fix/ppo-stop-at-kl-limit",
+        "afloat/fix/sglang-rollout-integrity",
+        "afloat/fix/stop-abandoned-stream-generation-20261123",
+        "afloat/fix/tool-eval-budget",
+        "afloat/fix/web-generation-budget",
+        "afloat/fix/web-stream-generation-errors-20261124",
+        "afloat/fix/web-tool-history",
+        "afloat/perf/batched-pretrain-data-loading-20261130b",
+        "afloat/perf/rl-policy-logits-lifetime-20261130",
+        "afloat/validation/20261130-agent-repeated",
+        "afloat/validation/20261130-agent-scientific",
+        "afloat/validation/20261130-dpo-truncation",
+        "afloat/validation/20261130-rl-logits",
+        "afloat/validation/20261130b-kv-cache-growth",
+        "afloat/validation/20261130b-rope-loading",
+        "afloat/validation/pretrain-batched-reads-20261130b",
+        "afloat/verification/minimind-20261120",
+        "afloat/verification/pretrain-batched-reads-20261130b"
+      ],
+      "repetition_code": [
+        {
+          "line": 274,
+          "context": "            logits = outputs.logits[:, -1] / temperature if do_sample else outputs.logits[:, -1]\n            if repetition_penalty != 1.0:\n                for i in range(input_ids.shape[0]):\n                    seen = torch.unique(input_ids[i]); score = logits[i, seen]; logits[i, seen] = torch.where(score > 0, score / repetition_penalty, score * repetition_penalty)\n            if do_sample and top_k > 0:\n                logits[logits < torch.topk(logits, top_k)[0][..., -1, None]] = -float('inf')\n            if do_sample and top_p < 1.0:\n                sorted_logits, sorted_indices = torch.sort(logits, descending=True)\n                mask = torch.cumsum(torch.softmax(sorted_logits, dim=-1), dim=-1) > top_p"
+        }
+      ]
+    },
+    "548f1203282dccb3be43227b11463f469b976afbab614df52828bdd246c3786f": {
+      "refs": [
+        "afloat/fix/api-inference-event-loop",
+        "afloat/fix/api-parameter-validation",
+        "afloat/fix/conversion-tokenizer-path",
+        "afloat/fix/distillation-empty-supervision",
+        "afloat/fix/dpo-fp32-log-probs",
+        "afloat/fix/lora-checkpoint-required-weights",
+        "afloat/fix/lora-match-layer-dtype",
+        "afloat/fix/lora-merge-fp32",
+        "afloat/fix/lora-stable-injection",
+        "afloat/fix/qwen-export-config",
+        "afloat/fix/residual-accumulation-scale",
+        "afloat/fix/tool-requested-timezone",
+        "afloat/master"
+      ],
+      "repetition_code": [
+        {
+          "line": 273,
+          "context": "            logits = outputs.logits[:, -1, :] / temperature\n            if repetition_penalty != 1.0:\n                for i in range(input_ids.shape[0]):\n                    seen = torch.unique(input_ids[i]); score = logits[i, seen]; logits[i, seen] = torch.where(score > 0, score / repetition_penalty, score * repetition_penalty)\n            if top_k > 0: \n                logits[logits < torch.topk(logits, top_k)[0][..., -1, None]] = -float('inf')\n            if top_p < 1.0:\n                sorted_logits, sorted_indices = torch.sort(logits, descending=True)\n                mask = torch.cumsum(torch.softmax(sorted_logits, dim=-1), dim=-1) > top_p"
+        }
+      ]
+    },
+    "b680baf6e030fc843eab7ca52735e21a3e865e124156fb64d094e8d879327b0f": {
+      "refs": [
+        "afloat/fix/attention-bool-mask"
+      ],
+      "repetition_code": [
+        {
+          "line": 273,
+          "context": "            logits = outputs.logits[:, -1, :] / temperature\n            if repetition_penalty != 1.0:\n                for i in range(input_ids.shape[0]):\n                    seen = torch.unique(input_ids[i]); score = logits[i, seen]; logits[i, seen] = torch.where(score > 0, score / repetition_penalty, score * repetition_penalty)\n            if top_k > 0: \n                logits[logits < torch.topk(logits, top_k)[0][..., -1, None]] = -float('inf')\n            if top_p < 1.0:\n                sorted_logits, sorted_indices = torch.sort(logits, descending=True)\n                mask = torch.cumsum(torch.softmax(sorted_logits, dim=-1), dim=-1) > top_p"
+        }
+      ]
+    },
+    "415ae1b2db1bfc93e0f7254054dab3a2f8a4f33afb9fd8df1fce8409614084f9": {
+      "refs": [
+        "afloat/fix/causal-loss-fp32-reduction"
+      ],
+      "repetition_code": [
+        {
+          "line": 275,
+          "context": "            logits = outputs.logits[:, -1] / temperature if do_sample else outputs.logits[:, -1]\n            if repetition_penalty != 1.0:\n                for i in range(input_ids.shape[0]):\n                    seen = torch.unique(input_ids[i]); score = logits[i, seen]; logits[i, seen] = torch.where(score > 0, score / repetition_penalty, score * repetition_penalty)\n            if do_sample and top_k > 0:\n                logits[logits < torch.topk(logits, top_k)[0][..., -1, None]] = -float('inf')\n            if do_sample and top_p < 1.0:\n                sorted_logits, sorted_indices = torch.sort(logits, descending=True)\n                mask = torch.cumsum(torch.softmax(sorted_logits, dim=-1), dim=-1) > top_p"
+        }
+      ]
+    },
+    "b1a709e8bc8199d20fcc6d47c3ad0a9d7dbc7b4387f82c67fb183c670f7fe8f3": {
+      "refs": [
+        "afloat/fix/decode-single-token-sdpa"
+      ],
+      "repetition_code": [
+        {
+          "line": 278,
+          "context": "            logits = outputs.logits[:, -1] / temperature if do_sample else outputs.logits[:, -1]\n            if repetition_penalty != 1.0:\n                for i in range(input_ids.shape[0]):\n                    seen = torch.unique(input_ids[i]); score = logits[i, seen]; logits[i, seen] = torch.where(score > 0, score / repetition_penalty, score * repetition_penalty)\n            if do_sample and top_k > 0:\n                logits[logits < torch.topk(logits, top_k)[0][..., -1, None]] = -float('inf')\n            if do_sample and top_p < 1.0:\n                sorted_logits, sorted_indices = torch.sort(logits, descending=True)\n                mask = torch.cumsum(torch.softmax(sorted_logits, dim=-1), dim=-1) > top_p"
+        }
+      ]
+    },
+    "8a5b8f34d83bc5ebdb681b2b39cd06a0edd031d266895fd05402ad62e3c448f4": {
+      "refs": [
+        "afloat/fix/generation-batch-order"
+      ],
+      "repetition_code": [
+        {
+          "line": 273,
+          "context": "            logits = outputs.logits[:, -1, :] / temperature\n            if repetition_penalty != 1.0:\n                for i in range(input_ids.shape[0]):\n                    seen = torch.unique(input_ids[i]); score = logits[i, seen]; logits[i, seen] = torch.where(score > 0, score / repetition_penalty, score * repetition_penalty)\n            if top_k > 0: \n                logits[logits < torch.topk(logits, top_k)[0][..., -1, None]] = -float('inf')\n            if top_p < 1.0:\n                sorted_logits, sorted_indices = torch.sort(logits, descending=True)\n                mask = torch.cumsum(torch.softmax(sorted_logits, dim=-1), dim=-1) > top_p"
+        }
+      ]
+    },
+    "ca91db560d94ca872a5d8c7523beadb23a1d7ad26b610014dd346a8df3b77b12": {
+      "refs": [
+        "afloat/fix/generation-greedy-temperature"
+      ],
+      "repetition_code": [
+        {
+          "line": 274,
+          "context": "            if do_sample: logits = logits / temperature\n            if repetition_penalty != 1.0:\n                for i in range(input_ids.shape[0]):\n                    seen = torch.unique(input_ids[i]); score = logits[i, seen]; logits[i, seen] = torch.where(score > 0, score / repetition_penalty, score * repetition_penalty)\n            if do_sample and top_k > 0:\n                logits[logits < torch.topk(logits, top_k)[0][..., -1, None]] = -float('inf')\n            if do_sample and top_p < 1.0:\n                sorted_logits, sorted_indices = torch.sort(logits, descending=True)\n                mask = torch.cumsum(torch.softmax(sorted_logits, dim=-1), dim=-1) > top_p"
+        }
+      ]
+    },
+    "b9ee23912b177029cf5132b6b35e383ff29f54a42edc441f2954b93e23918992": {
+      "refs": [
+        "afloat/fix/generation-last-logits"
+      ],
+      "repetition_code": [
+        {
+          "line": 274,
+          "context": "            logits = outputs.logits[:, -1, :] / temperature\n            if repetition_penalty != 1.0:\n                for i in range(input_ids.shape[0]):\n                    seen = torch.unique(input_ids[i]); score = logits[i, seen]; logits[i, seen] = torch.where(score > 0, score / repetition_penalty, score * repetition_penalty)\n            if top_k > 0: \n                logits[logits < torch.topk(logits, top_k)[0][..., -1, None]] = -float('inf')\n            if top_p < 1.0:\n                sorted_logits, sorted_indices = torch.sort(logits, descending=True)\n                mask = torch.cumsum(torch.softmax(sorted_logits, dim=-1), dim=-1) > top_p"
+        }
+      ]
+    },
+    "0d7e7d77a4af18f84b536560e59107d2f8957d3ec46849a815a5e3ef0b46de77": {
+      "refs": [
+        "afloat/fix/generation-multiple-eos"
+      ],
+      "repetition_code": [
+        {
+          "line": 274,
+          "context": "            logits = outputs.logits[:, -1, :] / temperature\n            if repetition_penalty != 1.0:\n                for i in range(input_ids.shape[0]):\n                    seen = torch.unique(input_ids[i]); score = logits[i, seen]; logits[i, seen] = torch.where(score > 0, score / repetition_penalty, score * repetition_penalty)\n            if top_k > 0: \n                logits[logits < torch.topk(logits, top_k)[0][..., -1, None]] = -float('inf')\n            if top_p < 1.0:\n                sorted_logits, sorted_indices = torch.sort(logits, descending=True)\n                mask = torch.cumsum(torch.softmax(sorted_logits, dim=-1), dim=-1) > top_p"
+        }
+      ]
+    },
+    "4e3a2929df80a78e40c3a717dac7bc9a28fb71d41ad06a8af5ed029077527088": {
+      "refs": [
+        "afloat/fix/generation-stopping-criteria"
+      ],
+      "repetition_code": [
+        {
+          "line": 275,
+          "context": "            logits = outputs.logits[:, -1, :] / temperature\n            if repetition_penalty != 1.0:\n                for i in range(input_ids.shape[0]):\n                    seen = torch.unique(input_ids[i]); score = logits[i, seen]; logits[i, seen] = torch.where(score > 0, score / repetition_penalty, score * repetition_penalty)\n            if top_k > 0: \n                logits[logits < torch.topk(logits, top_k)[0][..., -1, None]] = -float('inf')\n            if top_p < 1.0:\n                sorted_logits, sorted_indices = torch.sort(logits, descending=True)\n                mask = torch.cumsum(torch.softmax(sorted_logits, dim=-1), dim=-1) > top_p"
+        }
+      ]
+    },
+    "3a84988e9b8a41ff1bc5d11a9375d45f3fae75f4f0d13bde5f77a9b1bbb4a953": {
+      "refs": [
+        "afloat/fix/generation-top-k-vocab"
+      ],
+      "repetition_code": [
+        {
+          "line": 273,
+          "context": "            logits = outputs.logits[:, -1, :] / temperature\n            if repetition_penalty != 1.0:\n                for i in range(input_ids.shape[0]):\n                    seen = torch.unique(input_ids[i]); score = logits[i, seen]; logits[i, seen] = torch.where(score > 0, score / repetition_penalty, score * repetition_penalty)\n            if top_k > 0: \n                logits[logits < torch.topk(logits, min(top_k, logits.size(-1)))[0][..., -1, None]] = -float('inf')\n            if top_p < 1.0:\n                sorted_logits, sorted_indices = torch.sort(logits, descending=True)\n                mask = torch.cumsum(torch.softmax(sorted_logits, dim=-1), dim=-1) > top_p"
+        }
+      ]
+    },
+    "4361aa4d0f1625cfbf80cf4c0a36b9618b6709949d0ef01528333dfd124ad614": {
+      "refs": [
+        "afloat/fix/mask-moe-router-aux-padding-20261124"
+      ],
+      "repetition_code": [
+        {
+          "line": 284,
+          "context": "            logits = outputs.logits[:, -1] / temperature if do_sample else outputs.logits[:, -1]\n            if repetition_penalty != 1.0:\n                for i in range(input_ids.shape[0]):\n                    seen = torch.unique(input_ids[i]); score = logits[i, seen]; logits[i, seen] = torch.where(score > 0, score / repetition_penalty, score * repetition_penalty)\n            if do_sample and top_k > 0:\n                logits[logits < torch.topk(logits, top_k)[0][..., -1, None]] = -float('inf')\n            if do_sample and top_p < 1.0:\n                sorted_logits, sorted_indices = torch.sort(logits, descending=True)\n                mask = torch.cumsum(torch.softmax(sorted_logits, dim=-1), dim=-1) > top_p"
+        }
+      ]
+    },
+    "e656211585d2a9f827eb6dd8a7d9ea24ecf5dbf42e340998637086941991840c": {
+      "refs": [
+        "afloat/fix/moe-aux-topk-normalization"
+      ],
+      "repetition_code": [
+        {
+          "line": 273,
+          "context": "            logits = outputs.logits[:, -1, :] / temperature\n            if repetition_penalty != 1.0:\n                for i in range(input_ids.shape[0]):\n                    seen = torch.unique(input_ids[i]); score = logits[i, seen]; logits[i, seen] = torch.where(score > 0, score / repetition_penalty, score * repetition_penalty)\n            if top_k > 0: \n                logits[logits < torch.topk(logits, top_k)[0][..., -1, None]] = -float('inf')\n            if top_p < 1.0:\n                sorted_logits, sorted_indices = torch.sort(logits, descending=True)\n                mask = torch.cumsum(torch.softmax(sorted_logits, dim=-1), dim=-1) > top_p"
+        }
+      ]
+    },
+    "6a559ba6e3889eb86c8e61eaa9c69f56ce3cd67e2ef3f50d2000782726513642": {
+      "refs": [
+        "afloat/fix/moe-router-softmax-fp32"
+      ],
+      "repetition_code": [
+        {
+          "line": 274,
+          "context": "            logits = outputs.logits[:, -1] / temperature if do_sample else outputs.logits[:, -1]\n            if repetition_penalty != 1.0:\n                for i in range(input_ids.shape[0]):\n                    seen = torch.unique(input_ids[i]); score = logits[i, seen]; logits[i, seen] = torch.where(score > 0, score / repetition_penalty, score * repetition_penalty)\n            if do_sample and top_k > 0:\n                logits[logits < torch.topk(logits, top_k)[0][..., -1, None]] = -float('inf')\n            if do_sample and top_p < 1.0:\n                sorted_logits, sorted_indices = torch.sort(logits, descending=True)\n                mask = torch.cumsum(torch.softmax(sorted_logits, dim=-1), dim=-1) > top_p"
+        }
+      ]
+    },
+    "29416652f427c321013029b967f677158d613700fdf933edbd1a41a47977fdb6": {
+      "refs": [
+        "afloat/fix/preserve-yarn-config-20261128"
+      ],
+      "repetition_code": [
+        {
+          "line": 274,
+          "context": "            logits = outputs.logits[:, -1] / temperature if do_sample else outputs.logits[:, -1]\n            if repetition_penalty != 1.0:\n                for i in range(input_ids.shape[0]):\n                    seen = torch.unique(input_ids[i]); score = logits[i, seen]; logits[i, seen] = torch.where(score > 0, score / repetition_penalty, score * repetition_penalty)\n            if do_sample and top_k > 0:\n                logits[logits < torch.topk(logits, top_k)[0][..., -1, None]] = -float('inf')\n            if do_sample and top_p < 1.0:\n                sorted_logits, sorted_indices = torch.sort(logits, descending=True)\n                mask = torch.cumsum(torch.softmax(sorted_logits, dim=-1), dim=-1) > top_p"
+        }
+      ]
+    },
+    "dd926eacc99b5dedefa03c4db6fde93b878c9f18088315aae48ac6f4ccc2739d": {
+      "refs": [
+        "afloat/fix/repetition-mask-padding-20261127"
+      ],
+      "repetition_code": [
+        {
+          "line": 273,
+          "context": "            logits = outputs.logits[:, -1] / temperature if do_sample else outputs.logits[:, -1]\n            if repetition_penalty != 1.0:\n                for i in range(input_ids.shape[0]):\n                    history = input_ids[i] if attention_mask is None else input_ids[i][attention_mask[i].bool()]\n                    seen = torch.unique(history); score = logits[i, seen]; logits[i, seen] = torch.where(score > 0, score / repetition_penalty, score * repetition_penalty)\n            if do_sample and top_k > 0:\n                logits[logits < torch.topk(logits, top_k)[0][..., -1, None]] = -float('inf')\n            if do_sample and top_p < 1.0:\n                sorted_logits, sorted_indices = torch.sort(logits, descending=True)"
+        }
+      ]
+    },
+    "c090f390da8aad7e71557317ceb580fe94a2ed1e8571db49fd8bb924c8580a7c": {
+      "refs": [
+        "afloat/fix/restore-rope-buffers-after-meta-load-20261130b",
+        "afloat/verification/rope-loading-20261130b"
+      ],
+      "repetition_code": [
+        {
+          "line": 285,
+          "context": "            logits = outputs.logits[:, -1] / temperature if do_sample else outputs.logits[:, -1]\n            if repetition_penalty != 1.0:\n                for i in range(input_ids.shape[0]):\n                    seen = torch.unique(input_ids[i]); score = logits[i, seen]; logits[i, seen] = torch.where(score > 0, score / repetition_penalty, score * repetition_penalty)\n            if do_sample and top_k > 0:\n                logits[logits < torch.topk(logits, top_k)[0][..., -1, None]] = -float('inf')\n            if do_sample and top_p < 1.0:\n                sorted_logits, sorted_indices = torch.sort(logits, descending=True)\n                mask = torch.cumsum(torch.softmax(sorted_logits, dim=-1), dim=-1) > top_p"
+        }
+      ]
+    },
+    "5abbc5ddf171d477535f8d959df88dd78d52fea865e67afd64f6897c347afe86": {
+      "refs": [
+        "afloat/perf/amortize-native-kv-cache-growth-20261130b",
+        "afloat/verification/kv-cache-growth-20261130b"
+      ],
+      "repetition_code": [
+        {
+          "line": 309,
+          "context": "            logits = outputs.logits[:, -1] / temperature if do_sample else outputs.logits[:, -1]\n            if repetition_penalty != 1.0:\n                for i in range(input_ids.shape[0]):\n                    seen = torch.unique(input_ids[i]); score = logits[i, seen]; logits[i, seen] = torch.where(score > 0, score / repetition_penalty, score * repetition_penalty)\n            if do_sample and top_k > 0:\n                logits[logits < torch.topk(logits, top_k)[0][..., -1, None]] = -float('inf')\n            if do_sample and top_p < 1.0:\n                sorted_logits, sorted_indices = torch.sort(logits, descending=True)\n                mask = torch.cumsum(torch.softmax(sorted_logits, dim=-1), dim=-1) > top_p"
+        }
+      ]
+    },
+    "beb1c0927e1bc21ebbe5ab43bf3032982715192fb61b51cc49f6c348076d7dbb": {
+      "refs": [
+        "afloat/perf/loss-only-supervised-projection-20261124"
+      ],
+      "repetition_code": [
+        {
+          "line": 284,
+          "context": "            logits = outputs.logits[:, -1] / temperature if do_sample else outputs.logits[:, -1]\n            if repetition_penalty != 1.0:\n                for i in range(input_ids.shape[0]):\n                    seen = torch.unique(input_ids[i]); score = logits[i, seen]; logits[i, seen] = torch.where(score > 0, score / repetition_penalty, score * repetition_penalty)\n            if do_sample and top_k > 0:\n                logits[logits < torch.topk(logits, top_k)[0][..., -1, None]] = -float('inf')\n            if do_sample and top_p < 1.0:\n                sorted_logits, sorted_indices = torch.sort(logits, descending=True)\n                mask = torch.cumsum(torch.softmax(sorted_logits, dim=-1), dim=-1) > top_p"
+        }
+      ]
+    },
+    "83c197a2fbcd0031309b87eb25664094b3486b33122284b43c25a8f6edf527d3": {
+      "refs": [
+        "afloat/perf/reuse-rollout-token-logprobs-20261130b",
+        "afloat/validation/20261130b-rollout-logprobs",
+        "afloat/verification/rollout-logprobs-20261130b"
+      ],
+      "repetition_code": [
+        {
+          "line": 277,
+          "context": "            logits = outputs.logits[:, -1] / temperature if do_sample else outputs.logits[:, -1]\n            if repetition_penalty != 1.0:\n                for i in range(input_ids.shape[0]):\n                    seen = torch.unique(input_ids[i]); score = logits[i, seen]; logits[i, seen] = torch.where(score > 0, score / repetition_penalty, score * repetition_penalty)\n            if do_sample and top_k > 0:\n                logits[logits < torch.topk(logits, top_k)[0][..., -1, None]] = -float('inf')\n            if do_sample and top_p < 1.0:\n                sorted_logits, sorted_indices = torch.sort(logits, descending=True)\n                mask = torch.cumsum(torch.softmax(sorted_logits, dim=-1), dim=-1) > top_p"
+        }
+      ]
+    },
+    "9bac6573caf52d27d41b2da15b84acc9b20b294ccb74482283cf631b131715bb": {
+      "refs": [
+        "afloat/perf/skip-moe-autograd-work-in-rollouts-20261130b",
+        "afloat/validation/20261130b-moe-inference",
+        "afloat/verification/moe-inference-20261130b"
+      ],
+      "repetition_code": [
+        {
+          "line": 276,
+          "context": "            logits = outputs.logits[:, -1] / temperature if do_sample else outputs.logits[:, -1]\n            if repetition_penalty != 1.0:\n                for i in range(input_ids.shape[0]):\n                    seen = torch.unique(input_ids[i]); score = logits[i, seen]; logits[i, seen] = torch.where(score > 0, score / repetition_penalty, score * repetition_penalty)\n            if do_sample and top_k > 0:\n                logits[logits < torch.topk(logits, top_k)[0][..., -1, None]] = -float('inf')\n            if do_sample and top_p < 1.0:\n                sorted_logits, sorted_indices = torch.sort(logits, descending=True)\n                mask = torch.cumsum(torch.softmax(sorted_logits, dim=-1), dim=-1) > top_p"
+        }
+      ]
+    }
+  }
+}
