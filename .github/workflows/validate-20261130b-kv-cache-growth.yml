@@ -1,0 +1,74 @@
+name: Verify native generation KV cache growth
+on:
+  push:
+    branches: [validation/20261130b-kv-cache-growth]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cpu-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HF_HUB_OFFLINE: "1"
+      HF_DATASETS_OFFLINE: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 26af01174bd73dda0bc7f46bd5fcc1bd97bbe97c
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          path: _validation_tools
+          sparse-checkout: .github/validation/kv-cache-growth
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install transformers==4.57.6 datasets==3.6.0 numpy==1.26.4 pandas==2.2.3 pyarrow==19.0.1 pytest==9.2.0
+      - name: Prove repeated full-cache allocations on the exact original
+        shell: bash
+        run: |
+          git show 96de8920ad12d888fb5c1c8ab4a42065f4c2ed98:model/model_minimind.py > "$RUNNER_TEMP/original_model.py"
+          cp "$RUNNER_TEMP/original_model.py" model/model_minimind.py
+          set +e
+          python -m pytest -q tests/test_inference_kv_cache_growth.py > before.log 2>&1
+          result=$?
+          set -e
+          cat before.log
+          git restore model/model_minimind.py
+          test "$result" -eq 1
+          python -c "from pathlib import Path; s=Path('before.log').read_text(); assert '2 failed, 7 passed' in s and '13 separate allocations' in s"
+      - name: Verify generation, cache isolation, serialization and autograd
+        run: python -m pytest -q tests/test_inference_kv_cache_growth.py | tee after.log
+      - name: Compare complete native GRPO and CISPO updates and generation modes
+        run: python _validation_tools/.github/validation/kv-cache-growth/validate_kv_native_training.py --root . --baseline-model "$RUNNER_TEMP/original_model.py" --output native-training.json
+      - name: Measure dispatched allocations and complete generation
+        run: |
+          cpu=$(python -c 'import os; print(min(os.sched_getaffinity(0)))')
+          python _validation_tools/.github/validation/kv-cache-growth/measure_minimind_kv_allocations.py --root . --baseline "$RUNNER_TEMP/original_model.py" --output allocation-volume.json --cpu "$cpu"
+          python _validation_tools/.github/validation/kv-cache-growth/benchmark_minimind_kv_growth.py --root . --baseline "$RUNNER_TEMP/original_model.py" --output context-generation.json --case context --cpu "$cpu"
+      - name: Check exact source and syntax
+        run: |
+          test "$(git rev-parse HEAD)" = 26af01174bd73dda0bc7f46bd5fcc1bd97bbe97c
+          git diff --exit-code
+          git diff HEAD^ --check
+          python -m compileall -q model/model_minimind.py tests/test_inference_kv_cache_growth.py trainer/rollout_engine.py trainer/train_grpo.py
+          python -m pip freeze
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-source-kv-cache-validation
+          path: |
+            before.log
+            after.log
+            native-training.json
+            allocation-volume.json
+            context-generation.json
