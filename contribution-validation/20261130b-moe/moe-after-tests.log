@@ -1,0 +1,8 @@
+test_inference_matches_grad_enabled_outputs_and_aux_loss (test_moe_inference_grad_work.MoEInferenceTests.test_inference_matches_grad_enabled_outputs_and_aux_loss) ... ok
+test_native_rollout_evaluates_each_router_once_per_forward (test_moe_inference_grad_work.MoEInferenceTests.test_native_rollout_evaluates_each_router_once_per_forward) ... ok
+test_training_keeps_top_one_router_and_inactive_expert_gradients (test_moe_inference_grad_work.MoEInferenceTests.test_training_keeps_top_one_router_and_inactive_expert_gradients) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.687s
+
+OK

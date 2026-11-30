@@ -1,0 +1,23 @@
+test_inference_matches_grad_enabled_outputs_and_aux_loss (test_moe_inference_grad_work.MoEInferenceTests.test_inference_matches_grad_enabled_outputs_and_aux_loss) ... ok
+test_native_rollout_evaluates_each_router_once_per_forward (test_moe_inference_grad_work.MoEInferenceTests.test_native_rollout_evaluates_each_router_once_per_forward) ... FAIL
+test_training_keeps_top_one_router_and_inactive_expert_gradients (test_moe_inference_grad_work.MoEInferenceTests.test_training_keeps_top_one_router_and_inactive_expert_gradients) ... ok
+
+======================================================================
+FAIL: test_native_rollout_evaluates_each_router_once_per_forward (test_moe_inference_grad_work.MoEInferenceTests.test_native_rollout_evaluates_each_router_once_per_forward)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/bca8d20cf45d/more_new/minimind-moe/tests/test_moe_inference_grad_work.py", line 40, in test_native_rollout_evaluates_each_router_once_per_forward
+    self.assertEqual(counts, [result.completion_ids.size(1) + 1] * len(counts))
+AssertionError: Lists differ: [14, 14] != [7, 7]
+
+First differing element 0:
+14
+7
+
+- [14, 14]
++ [7, 7]
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.815s
+
+FAILED (failures=1)

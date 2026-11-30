@@ -1,0 +1,258 @@
+{
+  "case": "grpo64",
+  "source_head": "96de8920ad12d888fb5c1c8ab4a42065f4c2ed98",
+  "baseline_file_sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+  "patched_file_sha256": "9bac6573caf52d27d41b2da15b84acc9b20b294ccb74482283cf631b131715bb",
+  "torch": "2.6.0+cpu",
+  "cpu_affinity": [
+    7
+  ],
+  "intraop_threads": 1,
+  "interop_threads": 1,
+  "parameters": 91383296,
+  "configuration": {
+    "return_dict": true,
+    "output_hidden_states": false,
+    "torchscript": false,
+    "dtype": null,
+    "pruned_heads": {},
+    "tie_word_embeddings": true,
+    "chunk_size_feed_forward": 0,
+    "is_encoder_decoder": false,
+    "is_decoder": false,
+    "cross_attention_hidden_size": null,
+    "add_cross_attention": false,
+    "tie_encoder_decoder": false,
+    "architectures": null,
+    "finetuning_task": null,
+    "id2label": {
+      "0": "LABEL_0",
+      "1": "LABEL_1"
+    },
+    "label2id": {
+      "LABEL_0": 0,
+      "LABEL_1": 1
+    },
+    "task_specific_params": null,
+    "problem_type": null,
+    "tokenizer_class": null,
+    "prefix": null,
+    "bos_token_id": 1,
+    "pad_token_id": null,
+    "eos_token_id": 2,
+    "sep_token_id": null,
+    "decoder_start_token_id": null,
+    "max_length": 20,
+    "min_length": 0,
+    "do_sample": false,
+    "early_stopping": false,
+    "num_beams": 1,
+    "temperature": 1.0,
+    "top_k": 50,
+    "top_p": 1.0,
+    "typical_p": 1.0,
+    "repetition_penalty": 1.0,
+    "length_penalty": 1.0,
+    "no_repeat_ngram_size": 0,
+    "encoder_no_repeat_ngram_size": 0,
+    "bad_words_ids": null,
+    "num_return_sequences": 1,
+    "output_scores": false,
+    "return_dict_in_generate": false,
+    "forced_bos_token_id": null,
+    "forced_eos_token_id": null,
+    "remove_invalid_values": false,
+    "exponential_decay_length_penalty": null,
+    "suppress_tokens": null,
+    "begin_suppress_tokens": null,
+    "num_beam_groups": 1,
+    "diversity_penalty": 0.0,
+    "_name_or_path": "",
+    "transformers_version": "4.57.6",
+    "tf_legacy_loss": false,
+    "use_bfloat16": false,
+    "hidden_size": 512,
+    "num_hidden_layers": 8,
+    "use_moe": true,
+    "dropout": 0.0,
+    "vocab_size": 6400,
+    "flash_attn": true,
+    "num_attention_heads": 8,
+    "num_key_value_heads": 4,
+    "head_dim": 64,
+    "hidden_act": "silu",
+    "intermediate_size": 1664,
+    "max_position_embeddings": 32768,
+    "rms_norm_eps": 1e-06,
+    "rope_theta": 1000000.0,
+    "inference_rope_scaling": false,
+    "rope_scaling": null,
+    "num_experts": 4,
+    "num_experts_per_tok": 1,
+    "moe_intermediate_size": 1664,
+    "norm_topk_prob": true,
+    "router_aux_loss_coef": 0.0005,
+    "model_type": "minimind",
+    "output_attentions": false
+  },
+  "model_training": true,
+  "max_new_tokens": 64,
+  "public_api": "trainer.rollout_engine.TorchRolloutEngine.rollout",
+  "comparison": "same model weights; bind the complete upstream or patched MOEFeedForward.forward between complete rollout calls",
+  "warmups_per_variant": 2,
+  "order": [
+    "before",
+    "after",
+    "after",
+    "before",
+    "before",
+    "after",
+    "after",
+    "before"
+  ],
+  "samples": [
+    {
+      "variant": "before",
+      "cpu_s": 6.780718174999997,
+      "wall_s": 6.780800860999989,
+      "prompt_tokens": 20,
+      "completion_shape": [
+        12,
+        64
+      ],
+      "output_sha256": "1b8f9631d871b7b9103eadb98e9d6083df1998e3969b125206e92fd353c263ca"
+    },
+    {
+      "variant": "after",
+      "cpu_s": 6.540503561999998,
+      "wall_s": 6.549946138999985,
+      "prompt_tokens": 20,
+      "completion_shape": [
+        12,
+        64
+      ],
+      "output_sha256": "1b8f9631d871b7b9103eadb98e9d6083df1998e3969b125206e92fd353c263ca"
+    },
+    {
+      "variant": "after",
+      "cpu_s": 6.775071006000005,
+      "wall_s": 6.784529192999798,
+      "prompt_tokens": 20,
+      "completion_shape": [
+        12,
+        64
+      ],
+      "output_sha256": "1b8f9631d871b7b9103eadb98e9d6083df1998e3969b125206e92fd353c263ca"
+    },
+    {
+      "variant": "before",
+      "cpu_s": 7.459469232000004,
+      "wall_s": 7.459594016000665,
+      "prompt_tokens": 20,
+      "completion_shape": [
+        12,
+        64
+      ],
+      "output_sha256": "1b8f9631d871b7b9103eadb98e9d6083df1998e3969b125206e92fd353c263ca"
+    },
+    {
+      "variant": "before",
+      "cpu_s": 7.1534255120000125,
+      "wall_s": 7.1532977360002405,
+      "prompt_tokens": 20,
+      "completion_shape": [
+        12,
+        64
+      ],
+      "output_sha256": "1b8f9631d871b7b9103eadb98e9d6083df1998e3969b125206e92fd353c263ca"
+    },
+    {
+      "variant": "after",
+      "cpu_s": 6.518632916000001,
+      "wall_s": 6.518632088000231,
+      "prompt_tokens": 20,
+      "completion_shape": [
+        12,
+        64
+      ],
+      "output_sha256": "1b8f9631d871b7b9103eadb98e9d6083df1998e3969b125206e92fd353c263ca"
+    },
+    {
+      "variant": "after",
+      "cpu_s": 6.203430476999998,
+      "wall_s": 6.203385828000137,
+      "prompt_tokens": 20,
+      "completion_shape": [
+        12,
+        64
+      ],
+      "output_sha256": "1b8f9631d871b7b9103eadb98e9d6083df1998e3969b125206e92fd353c263ca"
+    },
+    {
+      "variant": "before",
+      "cpu_s": 7.532509271999999,
+      "wall_s": 7.532393895000496,
+      "prompt_tokens": 20,
+      "completion_shape": [
+        12,
+        64
+      ],
+      "output_sha256": "1b8f9631d871b7b9103eadb98e9d6083df1998e3969b125206e92fd353c263ca"
+    }
+  ],
+  "warmups": [
+    {
+      "variant": "before",
+      "cpu_s": 7.252200706999998,
+      "wall_s": 7.252308365999852,
+      "prompt_tokens": 20,
+      "completion_shape": [
+        12,
+        64
+      ],
+      "output_sha256": "1b8f9631d871b7b9103eadb98e9d6083df1998e3969b125206e92fd353c263ca"
+    },
+    {
+      "variant": "before",
+      "cpu_s": 7.483829297,
+      "wall_s": 7.483733726000537,
+      "prompt_tokens": 20,
+      "completion_shape": [
+        12,
+        64
+      ],
+      "output_sha256": "1b8f9631d871b7b9103eadb98e9d6083df1998e3969b125206e92fd353c263ca"
+    },
+    {
+      "variant": "after",
+      "cpu_s": 6.2522411290000015,
+      "wall_s": 6.253919448000488,
+      "prompt_tokens": 20,
+      "completion_shape": [
+        12,
+        64
+      ],
+      "output_sha256": "1b8f9631d871b7b9103eadb98e9d6083df1998e3969b125206e92fd353c263ca"
+    },
+    {
+      "variant": "after",
+      "cpu_s": 7.669145165,
+      "wall_s": 7.669858977999866,
+      "prompt_tokens": 20,
+      "completion_shape": [
+        12,
+        64
+      ],
+      "output_sha256": "1b8f9631d871b7b9103eadb98e9d6083df1998e3969b125206e92fd353c263ca"
+    }
+  ],
+  "all_outputs_and_logprobs_bitwise_equal": true,
+  "median_cpu_s": {
+    "before": 7.306447372000008,
+    "after": 6.529568239
+  },
+  "median_wall_s": {
+    "before": 7.306445876000453,
+    "after": 6.534289113500108
+  }
+}
