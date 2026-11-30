@@ -88,6 +88,35 @@ def repeat_kv(x: torch.Tensor, n_rep: int) -> torch.Tensor:
     if n_rep == 1: return x
     return (x[:, :, :, None, :].expand(bs, slen, num_key_value_heads, n_rep, head_dim).reshape(bs, slen, num_key_value_heads * n_rep, head_dim))
 
+class _GenerationKVCache:
+    """Private append-only storage for one native generation call."""
+    def __init__(self, max_length):
+        self.max_length = max_length
+        self.keys = self.values = None
+
+    def append(self, past, key, value):
+        if past is None:
+            self.keys, self.values = key, value
+            return key, value
+        old_key, old_value = past
+        compatible = all(old.dtype == new.dtype and old.device == new.device and
+                         old.shape[:1] + old.shape[2:] == new.shape[:1] + new.shape[2:]
+                         for old, new in ((old_key, key), (old_value, value)))
+        if not compatible:
+            self.keys = torch.cat([old_key, key], dim=1)
+            self.values = torch.cat([old_value, value], dim=1)
+            return self.keys, self.values
+        length, required = old_key.shape[1], old_key.shape[1] + key.shape[1]
+        if self.keys is None or required > self.keys.shape[1]:
+            capacity = max(required, min(max(1, length) * 2, self.max_length))
+            self.keys = key.new_empty(key.shape[0], capacity, *key.shape[2:])
+            self.values = value.new_empty(value.shape[0], capacity, *value.shape[2:])
+            self.keys[:, :length].copy_(old_key)
+            self.values[:, :length].copy_(old_value)
+        self.keys[:, length:required].copy_(key)
+        self.values[:, length:required].copy_(value)
+        return self.keys[:, :required], self.values[:, :required]
+
 class Attention(nn.Module):
     def __init__(self, config: MiniMindConfig):
         super().__init__()
@@ -108,7 +137,7 @@ class Attention(nn.Module):
         self.dropout = config.dropout
         self.flash = hasattr(torch.nn.functional, 'scaled_dot_product_attention') and config.flash_attn
 
-    def forward(self, x, position_embeddings, past_key_value=None, use_cache=False, attention_mask=None):
+    def forward(self, x, position_embeddings, past_key_value=None, use_cache=False, attention_mask=None, generation_cache=None):
         bsz, seq_len, _ = x.shape
         xq, xk, xv = self.q_proj(x), self.k_proj(x), self.v_proj(x)
         xq = xq.view(bsz, seq_len, self.n_local_heads, self.head_dim)
@@ -117,7 +146,9 @@ class Attention(nn.Module):
         xq, xk = self.q_norm(xq), self.k_norm(xk)
         cos, sin = position_embeddings
         xq, xk = apply_rotary_pos_emb(xq, xk, cos, sin)
-        if past_key_value is not None:
+        if generation_cache is not None and not torch.is_grad_enabled():
+            xk, xv = generation_cache.append(past_key_value, xk, xv)
+        elif past_key_value is not None:
             xk = torch.cat([past_key_value[0], xk], dim=1)
             xv = torch.cat([past_key_value[1], xv], dim=1)
         past_kv = (xk, xv) if use_cache else None
@@ -188,11 +219,11 @@ class MiniMindBlock(nn.Module):
         self.post_attention_layernorm = RMSNorm(config.hidden_size, eps=config.rms_norm_eps)
         self.mlp = FeedForward(config) if not config.use_moe else MOEFeedForward(config)
 
-    def forward(self, hidden_states, position_embeddings, past_key_value=None, use_cache=False, attention_mask=None):
+    def forward(self, hidden_states, position_embeddings, past_key_value=None, use_cache=False, attention_mask=None, generation_cache=None):
         residual = hidden_states
         hidden_states, present_key_value = self.self_attn(
             self.input_layernorm(hidden_states), position_embeddings,
-            past_key_value, use_cache, attention_mask
+            past_key_value, use_cache, attention_mask, generation_cache
         )
         hidden_states += residual
         hidden_states = hidden_states + self.mlp(self.post_attention_layernorm(hidden_states))
@@ -223,13 +254,15 @@ class MiniMindModel(nn.Module):
             self.freqs_cos, self.freqs_sin = freqs_cos.to(hidden_states.device), freqs_sin.to(hidden_states.device)
         position_embeddings = (self.freqs_cos[start_pos:start_pos + seq_length], self.freqs_sin[start_pos:start_pos + seq_length])
         presents = []
-        for layer, past_key_value in zip(self.layers, past_key_values):
+        generation_cache = kwargs.get("_generation_cache")
+        for index, (layer, past_key_value) in enumerate(zip(self.layers, past_key_values)):
             hidden_states, present = layer(
                 hidden_states,
                 position_embeddings,
                 past_key_value=past_key_value,
                 use_cache=use_cache,
-                attention_mask=attention_mask
+                attention_mask=attention_mask,
+                generation_cache=generation_cache[index] if generation_cache is not None else None
             )
             presents.append(present)
         hidden_states = self.norm(hidden_states)
@@ -264,6 +297,8 @@ class MiniMindForCausalLM(PreTrainedModel, GenerationMixin):
         input_ids = kwargs.pop("input_ids", inputs).repeat(num_return_sequences, 1)
         attention_mask = attention_mask.repeat(num_return_sequences, 1) if attention_mask is not None else None
         past_key_values = kwargs.pop("past_key_values", None)
+        max_cache_length = input_ids.shape[1] + max_new_tokens - 1
+        kwargs["_generation_cache"] = [_GenerationKVCache(max_cache_length) for _ in self.model.layers] if use_cache else None
         finished = torch.zeros(input_ids.shape[0], dtype=torch.bool, device=input_ids.device)
         if streamer: streamer.put(input_ids.cpu())
         for _ in range(max_new_tokens):
@@ -289,5 +324,11 @@ class MiniMindForCausalLM(PreTrainedModel, GenerationMixin):
                 finished |= next_token.squeeze(-1).eq(eos_token_id)
                 if finished.all(): break
         if streamer: streamer.end()
-        if kwargs.get("return_kv"): return {'generated_ids': input_ids, 'past_kv': past_key_values}
+        if kwargs.get("return_kv"):
+            # An early stop must not retain unused reserved capacity, and callers
+            # still receive ordinary independent two-tensor layer caches.
+            if past_key_values and max_new_tokens > 0:
+                past_key_values = [tuple(t.clone() if t.untyped_storage().nbytes() != t.numel() * t.element_size() else t
+                                         for t in layer) for layer in past_key_values]
+            return {'generated_ids': input_ids, 'past_kv': past_key_values}
         return input_ids
