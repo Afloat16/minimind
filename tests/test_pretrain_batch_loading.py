@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+import numpy as np
 import torch
 from torch.utils.data import DataLoader
 from transformers import AutoTokenizer, PreTrainedTokenizerFast
@@ -110,6 +111,21 @@ class PretrainBatchLoadingTests(unittest.TestCase):
         fetch = getattr(dataset, '__getitems__', lambda indices: [dataset[i] for i in indices])
         with patch.object(self.tokenizer, '_batch_encode_plus', side_effect=AssertionError('unexpected encoding')):
             self.assertEqual(fetch([]), [])
+
+    def test_iterable_batch_samplers(self):
+        batches = [[3, 1, 3, -1], [0], [2, 4, 5]]
+        expected = list(DataLoader(self.make_dataset(cls=ScalarPretrainDataset), batch_sampler=batches))
+        for factory in [np.array, torch.tensor, iter]:
+            with self.subTest(batch_type=factory.__name__):
+                actual = list(DataLoader(self.make_dataset(), batch_sampler=[factory(batch) for batch in batches]))
+                self.assertEqual(len(actual), len(expected))
+                for (inputs, labels), (wanted_inputs, wanted_labels) in zip(actual, expected):
+                    torch.testing.assert_close(inputs, wanted_inputs, rtol=0, atol=0)
+                    torch.testing.assert_close(labels, wanted_labels, rtol=0, atol=0)
+        dataset = self.make_dataset()
+        fetch = getattr(dataset, '__getitems__', lambda indices: [dataset[i] for i in indices])
+        for empty in [np.array([], dtype=np.int64), torch.tensor([], dtype=torch.long), iter([])]:
+            self.assertEqual(fetch(empty), [])
 
     def test_custom_scalar_paths_are_preserved(self):
         custom_fast = ScalarFastTokenizer(

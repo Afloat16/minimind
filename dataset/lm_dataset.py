@@ -54,14 +54,15 @@ class PretrainDataset(Dataset):
         return self._prepare_tokens(tokens)
 
     def __getitems__(self, indices):
-        if not indices:
-            return []
         # 保留自定义逐条处理；默认 fast tokenizer 和 Arrow 数据可以整批读取。
         if (type(self).__getitem__ is not PretrainDataset.__getitem__
                 or not isinstance(self.tokenizer, PreTrainedTokenizerFast)
                 or type(self.tokenizer).__call__ is not PreTrainedTokenizerFast.__call__
                 or self.samples.format['type'] is not None):
             return [self[index] for index in indices]
+        indices = list(indices)
+        if not indices:
+            return []
         texts = [str(text) for text in self.samples[indices]['text']]
         encoded = self.tokenizer(texts, add_special_tokens=False, max_length=self.max_length - 2, truncation=True).input_ids
         return [self._prepare_tokens(tokens) for tokens in encoded]
