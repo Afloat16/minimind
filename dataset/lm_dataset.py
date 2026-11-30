@@ -4,6 +4,7 @@ import json
 import os
 import random
 from datasets import load_dataset, Features, Sequence, Value
+from transformers import PreTrainedTokenizerFast
 os.environ["TOKENIZERS_PARALLELISM"] = "false"
 
 def pre_processing_chat(conversations, add_system_ratio=0.2):
@@ -50,6 +51,22 @@ class PretrainDataset(Dataset):
     def __getitem__(self, index):
         sample = self.samples[index]
         tokens = self.tokenizer(str(sample['text']), add_special_tokens=False, max_length=self.max_length - 2, truncation=True).input_ids
+        return self._prepare_tokens(tokens)
+
+    def __getitems__(self, indices):
+        if not indices:
+            return []
+        # 保留自定义逐条处理；默认 fast tokenizer 和 Arrow 数据可以整批读取。
+        if (type(self).__getitem__ is not PretrainDataset.__getitem__
+                or not isinstance(self.tokenizer, PreTrainedTokenizerFast)
+                or type(self.tokenizer).__call__ is not PreTrainedTokenizerFast.__call__
+                or self.samples.format['type'] is not None):
+            return [self[index] for index in indices]
+        texts = [str(text) for text in self.samples[indices]['text']]
+        encoded = self.tokenizer(texts, add_special_tokens=False, max_length=self.max_length - 2, truncation=True).input_ids
+        return [self._prepare_tokens(tokens) for tokens in encoded]
+
+    def _prepare_tokens(self, tokens):
         tokens = [self.tokenizer.bos_token_id] + tokens + [self.tokenizer.eos_token_id]
         input_ids = tokens + [self.tokenizer.pad_token_id] * (self.max_length - len(tokens))
         input_ids = torch.tensor(input_ids, dtype=torch.long)
