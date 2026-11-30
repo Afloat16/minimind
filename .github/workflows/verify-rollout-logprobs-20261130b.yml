@@ -1,0 +1,47 @@
+name: Verify rollout token log probabilities
+on:
+  push:
+    branches: [validation/20261130b-rollout-logprobs]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cpu-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HF_HUB_OFFLINE: "1"
+      HF_DATASETS_OFFLINE: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 0987f46527efb883e1a7ea0691f8416f02e81de9
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install transformers==4.57.6 datasets==3.6.0 numpy==1.26.4 pandas==2.2.3 pyarrow==19.0.1
+      - name: Prove the original rollout repeats a forward pass
+        shell: bash
+        run: |
+          git show 96de8920ad12d888fb5c1c8ab4a42065f4c2ed98:model/model_minimind.py > model/model_minimind.py
+          git show 96de8920ad12d888fb5c1c8ab4a42065f4c2ed98:trainer/rollout_engine.py > trainer/rollout_engine.py
+          set +e
+          PYTHONPATH=tests python -m unittest test_rollout_token_logprobs.RolloutTokenLogprobTests.test_rollout_reuses_generation_forward_passes > "$RUNNER_TEMP/before.log" 2>&1
+          result=$?
+          set -e
+          cat "$RUNNER_TEMP/before.log"
+          git restore model/model_minimind.py trainer/rollout_engine.py
+          test "$result" -eq 1
+          python -c "from pathlib import Path; import os; assert 'AssertionError: 7 != 6' in Path(os.environ['RUNNER_TEMP']+'/before.log').read_text()"
+      - name: Verify generation, dropout fallback and native training gradients
+        run: python -m unittest discover -s tests -p test_rollout_token_logprobs.py -v
+      - name: Check source and dependency versions
+        run: |
+          git diff --exit-code
+          git diff HEAD^ --check
+          python -m compileall -q model/model_minimind.py trainer/rollout_engine.py tests/test_rollout_token_logprobs.py
+          python -m pip freeze
