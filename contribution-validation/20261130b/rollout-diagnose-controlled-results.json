@@ -1,0 +1,115 @@
+{
+  "torch": "2.6.0+cpu",
+  "cpu_affinity": [
+    7
+  ],
+  "threads": 1,
+  "interop_threads": 1,
+  "warmups_per_engine": 2,
+  "order": "ABBAABBA",
+  "prompt_width": 104,
+  "completion_length": 256,
+  "parameters": 28976640,
+  "runs": [
+    {
+      "mode": "before",
+      "cpu_seconds": {
+        "prefill_forward": 0.2725091020000008,
+        "cached_generation_forward": 9.394487940999952,
+        "second_scoring_forward": 1.126762847000002,
+        "log_softmax": 0.006427541999997288,
+        "total": 11.181286288000003,
+        "other": 0.381098856000051
+      },
+      "wall_seconds": 11.200382279999758,
+      "ids_bitwise_equal": true
+    },
+    {
+      "mode": "after",
+      "cpu_seconds": {
+        "prefill_forward": 0.23405156799999816,
+        "log_softmax": 0.01676601599984906,
+        "cached_generation_forward": 9.078568198999946,
+        "total": 9.696904197000002,
+        "other": 0.3675184140002088
+      },
+      "wall_seconds": 9.708449298999767,
+      "ids_bitwise_equal": true
+    },
+    {
+      "mode": "after",
+      "cpu_seconds": {
+        "prefill_forward": 0.397724077999996,
+        "log_softmax": 0.019721444999973414,
+        "cached_generation_forward": 9.595427366000095,
+        "total": 10.430989960999995,
+        "other": 0.4181170719999301
+      },
+      "wall_seconds": 10.454421730999911,
+      "ids_bitwise_equal": true
+    },
+    {
+      "mode": "before",
+      "cpu_seconds": {
+        "prefill_forward": 0.2421707759999947,
+        "cached_generation_forward": 8.766306301999975,
+        "second_scoring_forward": 1.0976027110000075,
+        "log_softmax": 0.007272711000013032,
+        "total": 10.477824400000003,
+        "other": 0.3644719000000123
+      },
+      "wall_seconds": 10.488781336000102,
+      "ids_bitwise_equal": true
+    },
+    {
+      "mode": "before",
+      "cpu_seconds": {
+        "prefill_forward": 0.25113245299999676,
+        "cached_generation_forward": 8.838205625000057,
+        "second_scoring_forward": 1.0075403280000046,
+        "log_softmax": 0.007057661000018811,
+        "total": 10.448863543999991,
+        "other": 0.34492747699991355
+      },
+      "wall_seconds": 10.456422574000044,
+      "ids_bitwise_equal": true
+    },
+    {
+      "mode": "after",
+      "cpu_seconds": {
+        "prefill_forward": 0.23751665599999683,
+        "log_softmax": 0.015590868999851182,
+        "cached_generation_forward": 8.679643361000018,
+        "total": 9.295513997,
+        "other": 0.3627631110001346
+      },
+      "wall_seconds": 9.311758013000144,
+      "ids_bitwise_equal": true
+    },
+    {
+      "mode": "after",
+      "cpu_seconds": {
+        "prefill_forward": 0.23509194000000377,
+        "log_softmax": 0.013855665000036765,
+        "cached_generation_forward": 8.888110550999997,
+        "total": 9.498046197999997,
+        "other": 0.3609880419999598
+      },
+      "wall_seconds": 9.52101680800024,
+      "ids_bitwise_equal": true
+    },
+    {
+      "mode": "before",
+      "cpu_seconds": {
+        "prefill_forward": 0.23998534900000834,
+        "cached_generation_forward": 8.580952894999939,
+        "second_scoring_forward": 1.1111787940000113,
+        "log_softmax": 0.005973260000018854,
+        "total": 10.293951854,
+        "other": 0.355861556000022
+      },
+      "wall_seconds": 10.31500936700013,
+      "ids_bitwise_equal": true
+    }
+  ]
+}

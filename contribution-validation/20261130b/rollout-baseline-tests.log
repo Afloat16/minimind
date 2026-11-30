@@ -1,0 +1,108 @@
+test_eos_and_zero_generation_keep_token_alignment (test_rollout_token_logprobs.RolloutTokenLogprobTests.test_eos_and_zero_generation_keep_token_alignment) ... ERROR
+test_generate_records_raw_policy_probabilities_without_changing_tokens (test_rollout_token_logprobs.RolloutTokenLogprobTests.test_generate_records_raw_policy_probabilities_without_changing_tokens) ... 
+  test_generate_records_raw_policy_probabilities_without_changing_tokens (test_rollout_token_logprobs.RolloutTokenLogprobTests.test_generate_records_raw_policy_probabilities_without_changing_tokens) (use_moe=False, use_cache=False, do_sample=False) ... ERROR
+  test_generate_records_raw_policy_probabilities_without_changing_tokens (test_rollout_token_logprobs.RolloutTokenLogprobTests.test_generate_records_raw_policy_probabilities_without_changing_tokens) (use_moe=False, use_cache=False, do_sample=True) ... ERROR
+  test_generate_records_raw_policy_probabilities_without_changing_tokens (test_rollout_token_logprobs.RolloutTokenLogprobTests.test_generate_records_raw_policy_probabilities_without_changing_tokens) (use_moe=False, use_cache=True, do_sample=False) ... ERROR
+  test_generate_records_raw_policy_probabilities_without_changing_tokens (test_rollout_token_logprobs.RolloutTokenLogprobTests.test_generate_records_raw_policy_probabilities_without_changing_tokens) (use_moe=False, use_cache=True, do_sample=True) ... ERROR
+  test_generate_records_raw_policy_probabilities_without_changing_tokens (test_rollout_token_logprobs.RolloutTokenLogprobTests.test_generate_records_raw_policy_probabilities_without_changing_tokens) (use_moe=True, use_cache=False, do_sample=False) ... ERROR
+  test_generate_records_raw_policy_probabilities_without_changing_tokens (test_rollout_token_logprobs.RolloutTokenLogprobTests.test_generate_records_raw_policy_probabilities_without_changing_tokens) (use_moe=True, use_cache=False, do_sample=True) ... ERROR
+  test_generate_records_raw_policy_probabilities_without_changing_tokens (test_rollout_token_logprobs.RolloutTokenLogprobTests.test_generate_records_raw_policy_probabilities_without_changing_tokens) (use_moe=True, use_cache=True, do_sample=False) ... ERROR
+  test_generate_records_raw_policy_probabilities_without_changing_tokens (test_rollout_token_logprobs.RolloutTokenLogprobTests.test_generate_records_raw_policy_probabilities_without_changing_tokens) (use_moe=True, use_cache=True, do_sample=True) ... ERROR
+test_native_grpo_losses_gradients_and_updates_match_full_scoring (test_rollout_token_logprobs.RolloutTokenLogprobTests.test_native_grpo_losses_gradients_and_updates_match_full_scoring) ... ok
+test_rollout_bfloat16_logprobs_match_full_pass (test_rollout_token_logprobs.RolloutTokenLogprobTests.test_rollout_bfloat16_logprobs_match_full_pass) ... ok
+test_rollout_reuses_generation_forward_passes (test_rollout_token_logprobs.RolloutTokenLogprobTests.test_rollout_reuses_generation_forward_passes) ... FAIL
+test_training_dropout_keeps_the_existing_scoring_pass (test_rollout_token_logprobs.RolloutTokenLogprobTests.test_training_dropout_keeps_the_existing_scoring_pass) ... ok
+
+======================================================================
+ERROR: test_eos_and_zero_generation_keep_token_alignment (test_rollout_token_logprobs.RolloutTokenLogprobTests.test_eos_and_zero_generation_keep_token_alignment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/bca8d20cf45d/more_new/minimind-baseline/tests/test_rollout_token_logprobs.py", line 112, in test_eos_and_zero_generation_keep_token_alignment
+    [eos] * result['per_token_logps'].size(1))
+            ~~~~~~^^^^^^^^^^^^^^^^^^^
+KeyError: 'per_token_logps'
+
+======================================================================
+ERROR: test_generate_records_raw_policy_probabilities_without_changing_tokens (test_rollout_token_logprobs.RolloutTokenLogprobTests.test_generate_records_raw_policy_probabilities_without_changing_tokens) (use_moe=False, use_cache=False, do_sample=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/bca8d20cf45d/more_new/minimind-baseline/tests/test_rollout_token_logprobs.py", line 95, in test_generate_records_raw_policy_probabilities_without_changing_tokens
+    torch.testing.assert_close(collected['generated_ids'], plain, rtol=0, atol=0)
+                               ~~~~~~~~~^^^^^^^^^^^^^^^^^
+IndexError: too many indices for tensor of dimension 2
+
+======================================================================
+ERROR: test_generate_records_raw_policy_probabilities_without_changing_tokens (test_rollout_token_logprobs.RolloutTokenLogprobTests.test_generate_records_raw_policy_probabilities_without_changing_tokens) (use_moe=False, use_cache=False, do_sample=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/bca8d20cf45d/more_new/minimind-baseline/tests/test_rollout_token_logprobs.py", line 95, in test_generate_records_raw_policy_probabilities_without_changing_tokens
+    torch.testing.assert_close(collected['generated_ids'], plain, rtol=0, atol=0)
+                               ~~~~~~~~~^^^^^^^^^^^^^^^^^
+IndexError: too many indices for tensor of dimension 2
+
+======================================================================
+ERROR: test_generate_records_raw_policy_probabilities_without_changing_tokens (test_rollout_token_logprobs.RolloutTokenLogprobTests.test_generate_records_raw_policy_probabilities_without_changing_tokens) (use_moe=False, use_cache=True, do_sample=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/bca8d20cf45d/more_new/minimind-baseline/tests/test_rollout_token_logprobs.py", line 95, in test_generate_records_raw_policy_probabilities_without_changing_tokens
+    torch.testing.assert_close(collected['generated_ids'], plain, rtol=0, atol=0)
+                               ~~~~~~~~~^^^^^^^^^^^^^^^^^
+IndexError: too many indices for tensor of dimension 2
+
+======================================================================
+ERROR: test_generate_records_raw_policy_probabilities_without_changing_tokens (test_rollout_token_logprobs.RolloutTokenLogprobTests.test_generate_records_raw_policy_probabilities_without_changing_tokens) (use_moe=False, use_cache=True, do_sample=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/bca8d20cf45d/more_new/minimind-baseline/tests/test_rollout_token_logprobs.py", line 95, in test_generate_records_raw_policy_probabilities_without_changing_tokens
+    torch.testing.assert_close(collected['generated_ids'], plain, rtol=0, atol=0)
+                               ~~~~~~~~~^^^^^^^^^^^^^^^^^
+IndexError: too many indices for tensor of dimension 2
+
+======================================================================
+ERROR: test_generate_records_raw_policy_probabilities_without_changing_tokens (test_rollout_token_logprobs.RolloutTokenLogprobTests.test_generate_records_raw_policy_probabilities_without_changing_tokens) (use_moe=True, use_cache=False, do_sample=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/bca8d20cf45d/more_new/minimind-baseline/tests/test_rollout_token_logprobs.py", line 95, in test_generate_records_raw_policy_probabilities_without_changing_tokens
+    torch.testing.assert_close(collected['generated_ids'], plain, rtol=0, atol=0)
+                               ~~~~~~~~~^^^^^^^^^^^^^^^^^
+IndexError: too many indices for tensor of dimension 2
+
+======================================================================
+ERROR: test_generate_records_raw_policy_probabilities_without_changing_tokens (test_rollout_token_logprobs.RolloutTokenLogprobTests.test_generate_records_raw_policy_probabilities_without_changing_tokens) (use_moe=True, use_cache=False, do_sample=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/bca8d20cf45d/more_new/minimind-baseline/tests/test_rollout_token_logprobs.py", line 95, in test_generate_records_raw_policy_probabilities_without_changing_tokens
+    torch.testing.assert_close(collected['generated_ids'], plain, rtol=0, atol=0)
+                               ~~~~~~~~~^^^^^^^^^^^^^^^^^
+IndexError: too many indices for tensor of dimension 2
+
+======================================================================
+ERROR: test_generate_records_raw_policy_probabilities_without_changing_tokens (test_rollout_token_logprobs.RolloutTokenLogprobTests.test_generate_records_raw_policy_probabilities_without_changing_tokens) (use_moe=True, use_cache=True, do_sample=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/bca8d20cf45d/more_new/minimind-baseline/tests/test_rollout_token_logprobs.py", line 95, in test_generate_records_raw_policy_probabilities_without_changing_tokens
+    torch.testing.assert_close(collected['generated_ids'], plain, rtol=0, atol=0)
+                               ~~~~~~~~~^^^^^^^^^^^^^^^^^
+IndexError: too many indices for tensor of dimension 2
+
+======================================================================
+ERROR: test_generate_records_raw_policy_probabilities_without_changing_tokens (test_rollout_token_logprobs.RolloutTokenLogprobTests.test_generate_records_raw_policy_probabilities_without_changing_tokens) (use_moe=True, use_cache=True, do_sample=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/bca8d20cf45d/more_new/minimind-baseline/tests/test_rollout_token_logprobs.py", line 95, in test_generate_records_raw_policy_probabilities_without_changing_tokens
+    torch.testing.assert_close(collected['generated_ids'], plain, rtol=0, atol=0)
+                               ~~~~~~~~~^^^^^^^^^^^^^^^^^
+IndexError: too many indices for tensor of dimension 2
+
+======================================================================
+FAIL: test_rollout_reuses_generation_forward_passes (test_rollout_token_logprobs.RolloutTokenLogprobTests.test_rollout_reuses_generation_forward_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/bca8d20cf45d/more_new/minimind-baseline/tests/test_rollout_token_logprobs.py", line 72, in test_rollout_reuses_generation_forward_passes
+    self.assertEqual(len(calls), generated)
+AssertionError: 7 != 6
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.524s
+
+FAILED (failures=1, errors=9)

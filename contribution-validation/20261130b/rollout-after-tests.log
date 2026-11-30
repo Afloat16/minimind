@@ -1,0 +1,11 @@
+test_eos_and_zero_generation_keep_token_alignment (test_rollout_token_logprobs.RolloutTokenLogprobTests.test_eos_and_zero_generation_keep_token_alignment) ... ok
+test_generate_records_raw_policy_probabilities_without_changing_tokens (test_rollout_token_logprobs.RolloutTokenLogprobTests.test_generate_records_raw_policy_probabilities_without_changing_tokens) ... ok
+test_native_grpo_losses_gradients_and_updates_match_full_scoring (test_rollout_token_logprobs.RolloutTokenLogprobTests.test_native_grpo_losses_gradients_and_updates_match_full_scoring) ... ok
+test_rollout_bfloat16_logprobs_match_full_pass (test_rollout_token_logprobs.RolloutTokenLogprobTests.test_rollout_bfloat16_logprobs_match_full_pass) ... ok
+test_rollout_reuses_generation_forward_passes (test_rollout_token_logprobs.RolloutTokenLogprobTests.test_rollout_reuses_generation_forward_passes) ... ok
+test_training_dropout_keeps_the_existing_scoring_pass (test_rollout_token_logprobs.RolloutTokenLogprobTests.test_training_dropout_keeps_the_existing_scoring_pass) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.988s
+
+OK

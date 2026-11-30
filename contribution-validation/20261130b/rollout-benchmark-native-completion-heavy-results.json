@@ -1,0 +1,58 @@
+{
+  "torch": "2.6.0+cpu",
+  "threads": 1,
+  "cpu_affinity": [
+    7
+  ],
+  "model": {
+    "hidden_size": 512,
+    "layers": 8,
+    "parameters": 28976640
+  },
+  "batch": {
+    "prompts": 2,
+    "num_generations": 2,
+    "prompt_width": 104,
+    "new_tokens": 256
+  },
+  "times_seconds": {
+    "before": [
+      17.365514119999716,
+      11.561826798999846,
+      19.462704891000158,
+      21.36566851500038
+    ],
+    "after": [
+      20.97965442900022,
+      19.966982497000117,
+      26.492744012000003,
+      40.52910549499984
+    ]
+  },
+  "median_seconds": {
+    "before": 18.414109505499937,
+    "after": 23.73619922050011
+  },
+  "cpu_times_seconds": {
+    "before": [
+      16.974043566,
+      11.424853661,
+      19.13379211499999,
+      21.208904658000023
+    ],
+    "after": [
+      20.386371915000005,
+      19.69571545299999,
+      26.069430134999976,
+      39.23628942099998
+    ]
+  },
+  "median_cpu_seconds": {
+    "before": 18.053917840499995,
+    "after": 23.22790102499999
+  },
+  "torch_cpu_peak_allocated_bytes": {},
+  "ids_bitwise_equal": true,
+  "max_logprob_abs_error": 1.9073486328125e-06,
+  "max_probability_ratio_error": 1.9073486328125e-06
+}
