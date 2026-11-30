@@ -328,6 +328,16 @@ print(torch.cuda.is_available())
 
 ### 2' 开始训练
 
+显存不足时，可在创建模型后、包装 DDP 或编译前启用逐层梯度检查点：
+
+```python
+model.gradient_checkpointing_enable()
+```
+
+反向传播时会重新计算各层的中间激活，以额外计算换取较低的激活内存占用；默认关闭。
+该接口采用非重入检查点，兼容 MoE 辅助损失和冻结底座的 LoRA 训练；不支持 `use_reentrant=True`。
+启用后，训练时不保存 KV cache，`model.eval()` 推理仍可使用 cache；调用 `model.gradient_checkpointing_disable()` 可恢复普通训练。
+
 <details>
 <summary>💡 检查点暂停续训</summary>
 

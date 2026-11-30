@@ -327,6 +327,16 @@ For other use cases, several data combinations are provided below and can be sel
 
 ### 2' Start Training
 
+When GPU memory is limited, enable per-layer gradient checkpointing after creating the model and before wrapping it with DDP or compiling it:
+
+```python
+model.gradient_checkpointing_enable()
+```
+
+This recomputes intermediate layer activations during backward to reduce activation memory at the cost of extra computation. It is disabled by default.
+The implementation uses non-reentrant checkpointing to preserve MoE auxiliary-loss gradients and support LoRA training with frozen base weights; `use_reentrant=True` is not supported.
+KV caches are disabled during checkpointed training, while inference with `model.eval()` can still use them. Call `model.gradient_checkpointing_disable()` to restore normal training.
+
 <details>
 <summary>💡 Checkpoint Pause and Resume</summary>
 
