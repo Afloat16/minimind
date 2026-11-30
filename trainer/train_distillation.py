@@ -17,7 +17,7 @@ from torch.nn.parallel import DistributedDataParallel
 from torch.utils.data import DataLoader, DistributedSampler
 from model.model_minimind import MiniMindConfig
 from dataset.lm_dataset import SFTDataset
-from trainer.trainer_utils import get_lr, Logger, is_main_process, lm_checkpoint, init_distributed_mode, setup_seed, init_model, SkipBatchSampler, resolve_dtype
+from trainer.trainer_utils import gradient_sync_context, get_lr, Logger, is_main_process, lm_checkpoint, init_distributed_mode, setup_seed, init_model, SkipBatchSampler, resolve_dtype
 
 warnings.filterwarnings('ignore')
 
@@ -53,46 +53,47 @@ def train_epoch(epoch, loader, iters, teacher_model, lm_config_student, start_st
         for param_group in optimizer.param_groups:
             param_group['lr'] = lr
 
-        # 前向传播（学生模型）
-        with autocast_ctx:
-            res = model(input_ids)
-            student_logits = res.logits[..., :-1, :].contiguous()
+        with gradient_sync_context(model, step, iters, args.accumulation_steps):
+            # 前向传播（学生模型）
+            with autocast_ctx:
+                res = model(input_ids)
+                student_logits = res.logits[..., :-1, :].contiguous()
 
-        # 教师模型前向传播（只在eval & no_grad）
-        if teacher_model is not None:
-            with torch.no_grad():
-                teacher_logits = teacher_model(input_ids).logits[..., :-1, :].contiguous()
-                vocab_size_student = student_logits.size(-1)
-                teacher_logits = teacher_logits[..., :vocab_size_student]
+            # 教师模型前向传播（只在eval & no_grad）
+            if teacher_model is not None:
+                with torch.no_grad():
+                    teacher_logits = teacher_model(input_ids).logits[..., :-1, :].contiguous()
+                    vocab_size_student = student_logits.size(-1)
+                    teacher_logits = teacher_logits[..., :vocab_size_student]
 
-        # ========== 计算损失 ==========
-        # 1) Ground-Truth CE Loss
-        shift_labels = labels[..., 1:].contiguous()
-        loss_mask_flat = loss_mask.view(-1)
-        ce_loss = F.cross_entropy(
-            student_logits.view(-1, student_logits.size(-1)),
-            shift_labels.view(-1),
-            ignore_index=-100,
-            reduction='none'
-        )
-        ce_loss_raw = torch.sum(ce_loss * loss_mask_flat) / (loss_mask_flat.sum() + 1e-8)
-        if lm_config_student.use_moe: ce_loss = ce_loss_raw + res.aux_loss
-        else: ce_loss = ce_loss_raw
-
-        # 2) Distillation Loss
-        if teacher_model is not None:
-            distill_loss = distillation_loss(
-                student_logits.view(-1, student_logits.size(-1))[loss_mask_flat == 1],
-                teacher_logits.view(-1, teacher_logits.size(-1))[loss_mask_flat == 1],
-                temperature=temperature
+            # ========== 计算损失 ==========
+            # 1) Ground-Truth CE Loss
+            shift_labels = labels[..., 1:].contiguous()
+            loss_mask_flat = loss_mask.view(-1)
+            ce_loss = F.cross_entropy(
+                student_logits.view(-1, student_logits.size(-1)),
+                shift_labels.view(-1),
+                ignore_index=-100,
+                reduction='none'
             )
-        else:
-            distill_loss = torch.tensor(0.0, device=args.device)
+            ce_loss_raw = torch.sum(ce_loss * loss_mask_flat) / (loss_mask_flat.sum() + 1e-8)
+            if lm_config_student.use_moe: ce_loss = ce_loss_raw + res.aux_loss
+            else: ce_loss = ce_loss_raw
 
-        # 3) 总损失 = alpha * CE + (1-alpha) * Distill
-        loss = (alpha * ce_loss + (1 - alpha) * distill_loss) / args.accumulation_steps
+            # 2) Distillation Loss
+            if teacher_model is not None:
+                distill_loss = distillation_loss(
+                    student_logits.view(-1, student_logits.size(-1))[loss_mask_flat == 1],
+                    teacher_logits.view(-1, teacher_logits.size(-1))[loss_mask_flat == 1],
+                    temperature=temperature
+                )
+            else:
+                distill_loss = torch.tensor(0.0, device=args.device)
 
-        scaler.scale(loss).backward()
+            # 3) 总损失 = alpha * CE + (1-alpha) * Distill
+            loss = (alpha * ce_loss + (1 - alpha) * distill_loss) / args.accumulation_steps
+
+            scaler.scale(loss).backward()
 
         if step % args.accumulation_steps == 0 or step == iters:
             scaler.unscale_(optimizer)

@@ -10,6 +10,7 @@ import operator
 import random
 import re
 import math
+from contextlib import nullcontext
 import numpy as np
 import torch
 import torch.distributed as dist
@@ -61,6 +62,13 @@ def get_lr(current_step, total_steps, lr, warmup_ratio=0.0):
         return lr * current_step / warmup
     angle = math.pi * (current_step - warmup) / max(1, total_steps - warmup)
     return lr * (0.1 + 0.45 * (1 + math.cos(angle)))
+
+
+def gradient_sync_context(model, step, total_steps, accumulation_steps):
+    """Synchronize DDP gradients only at an optimizer boundary, including the final short window."""
+    if isinstance(model, DistributedDataParallel) and step % accumulation_steps != 0 and step != total_steps:
+        return model.no_sync()
+    return nullcontext()
 
 
 # ======== 分布式初始化 ========

@@ -17,7 +17,7 @@ from torch.utils.data import DataLoader, DistributedSampler
 from model.model_minimind import MiniMindConfig
 from dataset.lm_dataset import SFTDataset
 from model.model_lora import save_lora, apply_lora
-from trainer.trainer_utils import get_lr, Logger, is_main_process, lm_checkpoint, init_distributed_mode, setup_seed, init_model, SkipBatchSampler, resolve_dtype
+from trainer.trainer_utils import gradient_sync_context, get_lr, Logger, is_main_process, lm_checkpoint, init_distributed_mode, setup_seed, init_model, SkipBatchSampler, resolve_dtype
 
 warnings.filterwarnings('ignore')
 
@@ -31,12 +31,13 @@ def train_epoch(epoch, loader, iters, lora_params, start_step=0, wandb=None):
         for param_group in optimizer.param_groups:
             param_group['lr'] = lr
 
-        with autocast_ctx:
-            res = model(input_ids, labels=labels)
-            loss = res.loss + res.aux_loss
-            loss = loss / args.accumulation_steps
+        with gradient_sync_context(model, step, iters, args.accumulation_steps):
+            with autocast_ctx:
+                res = model(input_ids, labels=labels)
+                loss = res.loss + res.aux_loss
+                loss = loss / args.accumulation_steps
 
-        scaler.scale(loss).backward()
+            scaler.scale(loss).backward()
 
         if step % args.accumulation_steps == 0 or step == iters:
             scaler.unscale_(optimizer)

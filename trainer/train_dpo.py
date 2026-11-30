@@ -17,7 +17,7 @@ from torch.nn.parallel import DistributedDataParallel
 from torch.utils.data import DataLoader, DistributedSampler
 from model.model_minimind import MiniMindConfig
 from dataset.lm_dataset import DPODataset
-from trainer.trainer_utils import get_lr, Logger, is_main_process, lm_checkpoint, init_distributed_mode, setup_seed, init_model, SkipBatchSampler, resolve_dtype
+from trainer.trainer_utils import gradient_sync_context, get_lr, Logger, is_main_process, lm_checkpoint, init_distributed_mode, setup_seed, init_model, SkipBatchSampler, resolve_dtype
 
 warnings.filterwarnings('ignore')
 
@@ -68,21 +68,22 @@ def train_epoch(epoch, loader, iters, ref_model, lm_config, start_step=0, wandb=
         for param_group in optimizer.param_groups:
             param_group['lr'] = lr
 
-        with autocast_ctx:
-            with torch.no_grad():
-                ref_outputs = ref_model(x)
-                ref_logits = ref_outputs.logits
-            ref_log_probs = logits_to_log_probs(ref_logits, y)
+        with gradient_sync_context(model, step, iters, args.accumulation_steps):
+            with autocast_ctx:
+                with torch.no_grad():
+                    ref_outputs = ref_model(x)
+                    ref_logits = ref_outputs.logits
+                ref_log_probs = logits_to_log_probs(ref_logits, y)
             
-            outputs = model(x)
-            logits = outputs.logits
-            policy_log_probs = logits_to_log_probs(logits, y)
+                outputs = model(x)
+                logits = outputs.logits
+                policy_log_probs = logits_to_log_probs(logits, y)
             
-            dpo_loss_val = dpo_loss(ref_log_probs, policy_log_probs, mask, beta=beta)
-            loss = dpo_loss_val + outputs.aux_loss
-            loss = loss / args.accumulation_steps
+                dpo_loss_val = dpo_loss(ref_log_probs, policy_log_probs, mask, beta=beta)
+                loss = dpo_loss_val + outputs.aux_loss
+                loss = loss / args.accumulation_steps
 
-        scaler.scale(loss).backward()
+            scaler.scale(loss).backward()
 
         if step % args.accumulation_steps == 0 or step == iters:
             scaler.unscale_(optimizer)
