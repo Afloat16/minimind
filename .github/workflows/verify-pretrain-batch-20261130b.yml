@@ -1,0 +1,64 @@
+name: Verify batched pretraining dataset loading
+on:
+  push:
+    branches: [validation/pretrain-batched-reads-20261130b]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-dataloader:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HF_HUB_OFFLINE: "1"
+      HF_DATASETS_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      DO_NOT_TRACK: "1"
+      TOKENIZERS_PARALLELISM: "false"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: b9ea5fef91e1bf140c4b490942956d43bcd1ae20
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install transformers==4.57.6 datasets==3.6.0 numpy==1.26.4 pandas==2.2.3 pyarrow==19.0.1
+      - name: Verify the baseline makes eight tokenizer calls for three batches
+        shell: bash
+        run: |
+          git show 96de8920ad12d888fb5c1c8ab4a42065f4c2ed98:dataset/lm_dataset.py > dataset/lm_dataset.py
+          set +e
+          python -m unittest discover -s tests -p test_pretrain_batch_loading.py -v > before.log 2>&1
+          result=$?
+          set -e
+          cat before.log
+          git restore dataset/lm_dataset.py
+          test "$result" -eq 1
+          python -c "from pathlib import Path; s=Path('before.log').read_text(); assert 'AssertionError: 8 != 3' in s; assert 'Ran 6 tests' in s; assert 'FAILED (failures=1)' in s"
+      - name: Verify default multiworker collation and exact training updates
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests -p test_pretrain_batch_loading.py -v 2>&1 | tee after.log
+      - name: Check exact source and dependency versions
+        run: |
+          test "$(git rev-parse HEAD)" = b9ea5fef91e1bf140c4b490942956d43bcd1ae20
+          git diff --exit-code
+          git diff HEAD^ --check
+          python -m compileall -q dataset/lm_dataset.py tests/test_pretrain_batch_loading.py
+          python -m pip freeze
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pretrain-batched-reads-logs
+          path: |
+            before.log
+            after.log
