@@ -145,6 +145,13 @@ class FeedForward(nn.Module):
     def forward(self, x):
         return self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
 
+def _moe_expert_load(topk_idx, num_experts):
+    # Count each routing slot without an N x top-k x experts one-hot tensor.
+    counts = topk_idx.new_zeros((topk_idx.shape[1], num_experts))
+    counts.scatter_add_(1, topk_idx.T, torch.ones_like(topk_idx.T))
+    return counts.float() / topk_idx.shape[0]
+
+
 class MOEFeedForward(nn.Module):
     def __init__(self, config: MiniMindConfig):
         super().__init__()
@@ -174,7 +181,7 @@ class MOEFeedForward(nn.Module):
             elif self.training:
                 y[0, 0] += 0 * sum(p.sum() for p in expert.parameters())
         if self.training and self.config.router_aux_loss_coef > 0:
-            load = F.one_hot(topk_idx, self.config.num_experts).float().mean(0)
+            load = _moe_expert_load(topk_idx, self.config.num_experts)
             self.aux_loss = (load * scores.mean(0)).sum() * self.config.num_experts * self.config.router_aux_loss_coef
         else:
             self.aux_loss = scores.new_zeros(1).squeeze()
