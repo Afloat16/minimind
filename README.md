@@ -286,6 +286,14 @@ python eval_llm.py --load_from ./minimind-3
 python eval_llm.py --load_from ./model --weight full_sft
 ```
 
+直接调用原生 `MiniMindForCausalLM.generate` 时，可设置 `cache_implementation="static"`，为每层 KV 缓存预分配空间，避免每个解码步骤拼接并复制整个历史缓存：
+
+```python
+output_ids = model.generate(input_ids, max_new_tokens=128, cache_implementation="static")
+```
+
+该选项仅在 `use_cache=True` 时生效；默认仍使用动态缓存。预分配容量为完整输入长度加 `max_new_tokens`，提前遇到 EOS 时也会占用这部分空间，因此应按需求设置生成上限。它只处理缓存追加，注意力计算和 GQA 的 KV 展开仍按原逻辑执行。`return_kv=True` 返回已填充部分的独立 `(key, value)` 张量，可继续传入 `past_key_values`，且不会保留未使用容量。复用已有缓存时仍须传入包含该前缀的完整 `input_ids`；输入缓存不会被原地修改。
+
 ### 3'（可选）WebUI
 
 ```bash

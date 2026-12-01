@@ -88,6 +88,42 @@ def repeat_kv(x: torch.Tensor, n_rep: int) -> torch.Tensor:
     if n_rep == 1: return x
     return (x[:, :, :, None, :].expand(bs, slen, num_key_value_heads, n_rep, head_dim).reshape(bs, slen, num_key_value_heads * n_rep, head_dim))
 
+class _StaticLayerCache:
+    """Request-local inference storage; only the populated prefix is attended."""
+
+    def __init__(self, capacity, past=None):
+        self.capacity = capacity
+        self.length = past[0].shape[1] if past is not None else 0
+        self.past = past
+        self.key = self.value = None
+
+    def update(self, key, value):
+        if torch.is_grad_enabled():
+            raise ValueError("Static generation caches require inference without gradients")
+        end = self.length + key.shape[1]
+        if end > self.capacity:
+            raise ValueError("Static generation cache capacity exceeded")
+        if self.key is None:
+            shape = (key.shape[0], self.capacity, *key.shape[2:])
+            self.key, self.value = key.new_empty(shape), value.new_empty(shape)
+            if self.past is not None:
+                self.key[:, :self.length].copy_(self.past[0])
+                self.value[:, :self.length].copy_(self.past[1])
+                self.past = None
+        self.key[:, self.length:end].copy_(key)
+        self.value[:, self.length:end].copy_(value)
+        self.length = end
+        return self[0], self[1]
+
+    def __getitem__(self, index):
+        if index not in (0, 1): raise IndexError(index)
+        return (self.key if index == 0 else self.value)[:, :self.length]
+
+
+def _cache_length(past):
+    return past.length if isinstance(past, _StaticLayerCache) else past[0].shape[1]
+
+
 class Attention(nn.Module):
     def __init__(self, config: MiniMindConfig):
         super().__init__()
@@ -117,12 +153,16 @@ class Attention(nn.Module):
         xq, xk = self.q_norm(xq), self.k_norm(xk)
         cos, sin = position_embeddings
         xq, xk = apply_rotary_pos_emb(xq, xk, cos, sin)
-        if past_key_value is not None:
+        static_cache = isinstance(past_key_value, _StaticLayerCache)
+        has_past = past_key_value.length > 0 if static_cache else past_key_value is not None
+        if static_cache:
+            xk, xv = past_key_value.update(xk, xv)
+        elif past_key_value is not None:
             xk = torch.cat([past_key_value[0], xk], dim=1)
             xv = torch.cat([past_key_value[1], xv], dim=1)
-        past_kv = (xk, xv) if use_cache else None
+        past_kv = (past_key_value if static_cache else (xk, xv)) if use_cache else None
         xq, xk, xv = (xq.transpose(1, 2), repeat_kv(xk, self.n_rep).transpose(1, 2), repeat_kv(xv, self.n_rep).transpose(1, 2))
-        if self.flash and (seq_len > 1) and (not self.is_causal or past_key_value is None) and (attention_mask is None or torch.all(attention_mask == 1)):
+        if self.flash and (seq_len > 1) and (not self.is_causal or not has_past) and (attention_mask is None or torch.all(attention_mask == 1)):
             output = F.scaled_dot_product_attention(xq, xk, xv, dropout_p=self.dropout if self.training else 0.0, is_causal=self.is_causal)
         else:
             scores = (xq @ xk.transpose(-2, -1)).float() / math.sqrt(self.head_dim)
@@ -215,7 +255,7 @@ class MiniMindModel(nn.Module):
         batch_size, seq_length = input_ids.shape
         if hasattr(past_key_values, 'layers'): past_key_values = None
         past_key_values = past_key_values or [None] * len(self.layers)
-        start_pos = past_key_values[0][0].shape[1] if past_key_values[0] is not None else 0
+        start_pos = _cache_length(past_key_values[0]) if past_key_values[0] is not None else 0
         hidden_states = self.dropout(self.embed_tokens(input_ids))
         # Recompute RoPE buffers lost during meta-device init (transformers>=5.x)
         if self.freqs_cos[0, 0] == 0:
@@ -259,15 +299,20 @@ class MiniMindForCausalLM(PreTrainedModel, GenerationMixin):
     
     # https://github.com/jingyaogong/minimind/discussions/611
     @torch.inference_mode()
-    def generate(self, inputs=None, attention_mask=None, max_new_tokens=8192, temperature=0.85, top_p=0.85, top_k=50, eos_token_id=2, streamer=None, use_cache=True, num_return_sequences=1, do_sample=True, repetition_penalty=1.0, **kwargs):
+    def generate(self, inputs=None, attention_mask=None, max_new_tokens=8192, temperature=0.85, top_p=0.85, top_k=50, eos_token_id=2, streamer=None, use_cache=True, num_return_sequences=1, do_sample=True, repetition_penalty=1.0, cache_implementation=None, **kwargs):
         if do_sample and not 0 < temperature < math.inf: raise ValueError("Sampling temperature must be finite and positive")
+        if cache_implementation not in (None, "dynamic", "static"):
+            raise ValueError("cache_implementation must be 'dynamic' or 'static'")
         input_ids = kwargs.pop("input_ids", inputs).repeat(num_return_sequences, 1)
         attention_mask = attention_mask.repeat(num_return_sequences, 1) if attention_mask is not None else None
         past_key_values = kwargs.pop("past_key_values", None)
+        if use_cache and cache_implementation == "static" and max_new_tokens > 0:
+            past_key_values = [_StaticLayerCache(input_ids.shape[1] + max_new_tokens, past)
+                               for past in (past_key_values or [None] * len(self.model.layers))]
         finished = torch.zeros(input_ids.shape[0], dtype=torch.bool, device=input_ids.device)
         if streamer: streamer.put(input_ids.cpu())
         for _ in range(max_new_tokens):
-            past_len = past_key_values[0][0].shape[1] if past_key_values else 0
+            past_len = _cache_length(past_key_values[0]) if past_key_values else 0
             outputs = self.forward(input_ids[:, past_len:], attention_mask, past_key_values, use_cache=use_cache, **kwargs)
             attention_mask = torch.cat([attention_mask, attention_mask.new_ones(attention_mask.shape[0], 1)], -1) if attention_mask is not None else None
             logits = outputs.logits[:, -1] / temperature if do_sample else outputs.logits[:, -1]
@@ -289,5 +334,8 @@ class MiniMindForCausalLM(PreTrainedModel, GenerationMixin):
                 finished |= next_token.squeeze(-1).eq(eos_token_id)
                 if finished.all(): break
         if streamer: streamer.end()
-        if kwargs.get("return_kv"): return {'generated_ids': input_ids, 'past_kv': past_key_values}
+        if kwargs.get("return_kv"):
+            if past_key_values and isinstance(past_key_values[0], _StaticLayerCache):
+                past_key_values = [(past[0].clone(), past[1].clone()) for past in past_key_values]
+            return {'generated_ids': input_ids, 'past_kv': past_key_values}
         return input_ids

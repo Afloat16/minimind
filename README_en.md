@@ -285,6 +285,14 @@ python eval_llm.py --load_from ./minimind-3
 python eval_llm.py --load_from ./model --weight full_sft
 ```
 
+When calling the native `MiniMindForCausalLM.generate` directly, set `cache_implementation="static"` to preallocate each layer's KV storage and avoid concatenating and copying the entire history at every decoding step:
+
+```python
+output_ids = model.generate(input_ids, max_new_tokens=128, cache_implementation="static")
+```
+
+This option applies only with `use_cache=True`; dynamic caching remains the default. Capacity is the full input length plus `max_new_tokens`, even if generation reaches EOS early, so choose the generation limit for the request. It changes cache appends; attention computation and GQA KV expansion still follow the existing path. `return_kv=True` returns independent `(key, value)` tensors containing only the populated prefix, without retaining unused capacity. These can be passed back as `past_key_values` together with the full `input_ids` containing that prefix, as before. Supplied cache tensors are not modified in place.
+
 ### 3' (Optional) WebUI
 
 ```bash
