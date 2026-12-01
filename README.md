@@ -328,6 +328,8 @@ print(torch.cuda.is_available())
 
 ### 2' 开始训练
 
+预训练、全参数 SFT 和 LoRA 训练可以添加 `--gradient_checkpointing`，通过在反向传播时重算各层来减少需要保留的激活内存，代价是额外计算。默认关闭，模型权重格式不变。此选项使用非重入式检查点，保留 MoE 辅助损失的梯度，并在训练时不返回 KV cache；`eval()` 推理仍可正常使用缓存。例如，在 `trainer/` 中运行 `python train_full_sft.py --gradient_checkpointing`。直接使用模型时，可调用 `model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})`，并用 `model.gradient_checkpointing_disable()` 关闭。
+
 <details>
 <summary>💡 检查点暂停续训</summary>
 

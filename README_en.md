@@ -327,6 +327,8 @@ For other use cases, several data combinations are provided below and can be sel
 
 ### 2' Start Training
 
+Pretraining, full SFT, and LoRA training accept `--gradient_checkpointing` to reduce retained activation memory by recomputing layers during backward, at the cost of extra computation. It is disabled by default and does not change checkpoint weight formats. The option uses non-reentrant checkpointing, preserves MoE auxiliary-loss gradients, and does not return a KV cache during training; evaluation still supports cached inference. For example, run `python train_full_sft.py --gradient_checkpointing` from `trainer/`. Direct model users can call `model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})` and later `model.gradient_checkpointing_disable()`.
+
 <details>
 <summary>💡 Checkpoint Pause and Resume</summary>
 
