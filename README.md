@@ -328,6 +328,8 @@ print(torch.cuda.is_available())
 
 ### 2' 开始训练
 
+Dense 预训练、全量 SFT 和 LoRA 可添加 `--dynamic_padding`，在模型前向前移除整个批次共有的右侧填充列。当批次短于 `--max_seq_len` 时，可减少计算和内存占用；样本顺序、截断上限和监督 token 保持不变。默认仍使用固定长度批次。此选项暂不支持 MoE，因为移除填充会改变路由辅助损失；批次长度变化也可能增加 `torch.compile` 的重编译次数。非零 dropout 时，形状变化可能改变同一种子下的具体随机掩码；损失和梯度的一致性验证使用默认的 `dropout=0`。
+
 <details>
 <summary>💡 检查点暂停续训</summary>
 

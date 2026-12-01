@@ -6,6 +6,22 @@ import random
 from datasets import load_dataset, Features, Sequence, Value
 os.environ["TOKENIZERS_PARALLELISM"] = "false"
 
+class DynamicPaddingCollator:
+    """Remove a batch's shared right padding before dense-model training."""
+
+    def __init__(self, pad_token_id):
+        self.pad_token_id = pad_token_id
+
+    def __call__(self, batch):
+        input_ids, labels = (torch.stack(values) for values in zip(*batch))
+        # Retain supervised pad-valued tokens and every context token. Two
+        # positions preserve the shifted-loss shape for an all-ignored batch.
+        occupied = (input_ids != self.pad_token_id) | (labels != -100)
+        positions = occupied.any(dim=0).nonzero(as_tuple=True)[0]
+        length = max(2, positions[-1].item() + 1) if positions.numel() else 2
+        return input_ids[:, :length].contiguous(), labels[:, :length].contiguous()
+
+
 def pre_processing_chat(conversations, add_system_ratio=0.2):
     # tool use 数据完整保留不做处理
     if any(conv.get('tools') for conv in conversations): return conversations

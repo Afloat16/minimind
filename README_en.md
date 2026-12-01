@@ -327,6 +327,8 @@ For other use cases, several data combinations are provided below and can be sel
 
 ### 2' Start Training
 
+For dense pretraining, full SFT, or LoRA, `--dynamic_padding` removes padding columns shared by the whole batch before the model forward. This can reduce computation and memory when a batch is shorter than `--max_seq_len`; sample order, truncation limits, and supervised tokens are preserved. The default remains fixed-length batching. MoE is not supported by this option because removing padding changes its auxiliary routing objective. Variable batch lengths may cause extra `torch.compile` recompilations. With nonzero dropout, changing shapes can change the exact random-mask trajectory; deterministic loss/gradient comparisons use the default `dropout=0`.
+
 <details>
 <summary>💡 Checkpoint Pause and Resume</summary>
 
