@@ -264,6 +264,12 @@ class MiniMindForCausalLM(PreTrainedModel, GenerationMixin):
         input_ids = kwargs.pop("input_ids", inputs).repeat(num_return_sequences, 1)
         attention_mask = attention_mask.repeat(num_return_sequences, 1) if attention_mask is not None else None
         past_key_values = kwargs.pop("past_key_values", None)
+        if past_key_values and num_return_sequences > 1 and past_key_values[0][0].shape[0] * num_return_sequences == input_ids.shape[0]:
+            # Repeat a reused prompt cache in the same order as the input batch.
+            past_key_values = [
+                tuple(state.repeat(num_return_sequences, 1, 1, 1) for state in layer)
+                for layer in past_key_values
+            ]
         finished = torch.zeros(input_ids.shape[0], dtype=torch.bool, device=input_ids.device)
         if streamer: streamer.put(input_ids.cpu())
         for _ in range(max_new_tokens):
