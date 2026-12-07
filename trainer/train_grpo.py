@@ -62,6 +62,15 @@ def calculate_rewards(prompts, responses, reward_model):
     return rewards
 
 
+def _completion_logps(model, output_ids, attention_mask, logp_pos, logits_to_keep=0):
+    """保留完整 attention 上下文，将裁剪后的 logits 映射到 completion 位置。"""
+    res = model(output_ids, attention_mask=attention_mask, logits_to_keep=logits_to_keep)
+    start = output_ids.size(1) - res.logits.size(1)
+    logps = F.log_softmax(res.logits[:, :-1, :], dim=-1)
+    logps = logps.gather(2, output_ids[:, start + 1:].unsqueeze(-1)).squeeze(-1)
+    return logps.gather(1, logp_pos - start), res.aux_loss
+
+
 def grpo_train_epoch(epoch, loader, iters, rollout_engine, ref_model, reward_model, start_step=0, wandb=None, use_sglang=False):
     for step, batch in enumerate(loader, start=start_step + 1):
         prompts = batch['prompt']  # list[str], length B
@@ -89,13 +98,14 @@ def grpo_train_epoch(epoch, loader, iters, rollout_engine, ref_model, reward_mod
 
         rewards = calculate_rewards(prompts, completions, reward_model).to(args.device)  # [B*num_gen]
 
+        # 原生 rollout 的 completion 位于统一后缀；SGLang 会去除 prompt padding，保留全序列位置索引。
+        logits_to_keep = 0 if use_sglang else completion_ids.size(1) + 1
         with autocast_ctx:
-            res = model(outputs, attention_mask=full_mask)
-            aux_loss = res.aux_loss if lm_config.use_moe else torch.tensor(0.0, device=args.device)
-            per_token_logps = F.log_softmax(res.logits[:, :-1, :], dim=-1).gather(2, outputs[:, 1:].unsqueeze(-1)).squeeze(-1).gather(1, logp_pos)
+            per_token_logps, aux_loss = _completion_logps(model, outputs, full_mask, logp_pos, logits_to_keep)
+            aux_loss = aux_loss if lm_config.use_moe else torch.tensor(0.0, device=args.device)
 
         with torch.no_grad():
-            ref_per_token_logps = F.log_softmax(ref_model(outputs, attention_mask=full_mask).logits[:, :-1, :], dim=-1).gather(2, outputs[:, 1:].unsqueeze(-1)).squeeze(-1).gather(1, logp_pos)
+            ref_per_token_logps, _ = _completion_logps(ref_model, outputs, full_mask, logp_pos, logits_to_keep)
 
         if args.debug_mode and is_main_process() and step % args.debug_interval == 0:
             for i in range(len(prompts)):
