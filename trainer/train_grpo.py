@@ -11,7 +11,6 @@ import re
 import gc
 import warnings
 import torch
-import torch.nn.functional as F
 import torch.distributed as dist
 from transformers import AutoTokenizer
 from contextlib import nullcontext
@@ -23,7 +22,7 @@ from transformers import AutoModel
 from model.model_minimind import MiniMindConfig, MiniMindForCausalLM
 from dataset.lm_dataset import RLAIFDataset
 from trainer.trainer_utils import Logger, is_main_process, lm_checkpoint, init_distributed_mode, setup_seed, SkipBatchSampler, init_model, LMForRewardModel, rep_penalty, resolve_dtype
-from trainer.rollout_engine import create_rollout_engine
+from trainer.rollout_engine import create_rollout_engine, gather_response_logps
 
 warnings.filterwarnings('ignore')
 
@@ -92,10 +91,10 @@ def grpo_train_epoch(epoch, loader, iters, rollout_engine, ref_model, reward_mod
         with autocast_ctx:
             res = model(outputs, attention_mask=full_mask)
             aux_loss = res.aux_loss if lm_config.use_moe else torch.tensor(0.0, device=args.device)
-            per_token_logps = F.log_softmax(res.logits[:, :-1, :], dim=-1).gather(2, outputs[:, 1:].unsqueeze(-1)).squeeze(-1).gather(1, logp_pos)
+            per_token_logps = gather_response_logps(res.logits, outputs, logp_pos)
 
         with torch.no_grad():
-            ref_per_token_logps = F.log_softmax(ref_model(outputs, attention_mask=full_mask).logits[:, :-1, :], dim=-1).gather(2, outputs[:, 1:].unsqueeze(-1)).squeeze(-1).gather(1, logp_pos)
+            ref_per_token_logps = gather_response_logps(ref_model(outputs, attention_mask=full_mask).logits, outputs, logp_pos)
 
         if args.debug_mode and is_main_process() and step % args.debug_interval == 0:
             for i in range(len(prompts)):

@@ -20,6 +20,19 @@ from torch.nn.parallel import DistributedDataParallel
 from transformers import AutoTokenizer
 
 
+def gather_response_logps(logits: Tensor, input_ids: Tensor, positions: Tensor) -> Tensor:
+    """Normalize valid, unique next-token prediction positions within each row."""
+    # Keep the original path when selecting responses would copy most of the logits.
+    if positions.size(1) * 2 > logits.size(1) - 1:
+        return logits[:, :-1].log_softmax(dim=-1).gather(
+            2, input_ids[:, 1:].unsqueeze(-1)
+        ).squeeze(-1).gather(1, positions)
+    rows = torch.arange(logits.size(0), device=logits.device).unsqueeze(1)
+    response_logits = logits[rows, positions]
+    next_tokens = input_ids.gather(1, positions + 1)
+    return response_logits.log_softmax(dim=-1).gather(2, next_tokens.unsqueeze(-1)).squeeze(-1)
+
+
 # ===== 计算每个 token 的 logprob =====
 def compute_per_token_logps(model, input_ids: Tensor, n_keep: int, attention_mask: Optional[Tensor] = None) -> Tensor:
     if n_keep <= 0:
