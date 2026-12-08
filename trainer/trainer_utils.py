@@ -235,6 +235,26 @@ def safe_math_eval(expression):
         raise ValueError('不支持的表达式语法') from None
 
 
+# ======== 工具单位换算 ========
+def convert_units(value, from_unit, to_unit):
+    value = float(value)
+    source, target = from_unit.lower(), to_unit.lower()
+    factors = {
+        ('km', 'miles'): 0.621371, ('miles', 'km'): 1.60934,
+        ('kg', 'pounds'): 2.20462, ('pounds', 'kg'): 0.453592,
+        ('meters', 'feet'): 3.28084, ('feet', 'meters'): 0.3048,
+    }
+    if source == target and source in {'km', 'miles', 'kg', 'pounds', 'meters', 'feet', 'celsius', 'fahrenheit'}:
+        return value
+    if (source, target) == ('celsius', 'fahrenheit'):
+        return value * 9 / 5 + 32
+    if (source, target) == ('fahrenheit', 'celsius'):
+        return (value - 32) * 5 / 9
+    if (source, target) in factors:
+        return value * factors[source, target]
+    raise ValueError(f'不支持的单位换算: {from_unit} → {to_unit}')
+
+
 # ======== 重复惩罚 ========
 def rep_penalty(text, n=3, cap=0.5):
     cjk = ("\u3007\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uac00-\ud7af"
