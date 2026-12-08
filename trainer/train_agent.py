@@ -182,9 +182,10 @@ def rollout_batch(rollout_engine, tokenizer, messages_batch, tools_batch, num_ge
 
 # ======== Reward 计算 ========
 def validate_gt_in_text(text, gt_list):
-    text, text_num = str(text), str(text).replace(',', '')
-    nums = [float(x) for x in re.findall(r'(?<![A-Za-z0-9_.])[-+]?\d+(?:\.\d+)?(?![A-Za-z0-9_]|\.\d)', text_num)]
-    return {g for g in gt_list if (s := str(g).strip()) and (any(abs(float(s.replace(',', '')) - n) < 1e-6 for n in nums) if re.fullmatch(r'[-+]?\d+(?:\.\d+)?', s.replace(',', '')) else s.lower() in text.lower())}
+    text = str(text)
+    number = r'[-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?'
+    nums = [float(x.replace(',', '')) for x in re.findall(rf'(?<![A-Za-z0-9_.]){number}(?![A-Za-z0-9_]|\.\d)', text)]
+    return {g for g in gt_list if (s := str(g).strip()) and (any(abs(float(s.replace(',', '')) - n) < 1e-6 for n in nums) if re.fullmatch(number, s) else s.lower() in text.lower())}
 
 def calculate_rewards(prompts, completions, gt_batch, tools_batch, num_gen, reward_model=None, device="cuda", turn_outputs_batch=None, unfinished_batch=None):
     rewards = torch.zeros(len(completions), device=device)
