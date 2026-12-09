@@ -93,7 +93,11 @@ def execute_tool(name, args, valid_names=None):
         return {"error": f"工具执行失败: {str(e)[:80]}"}
 
 # ======== 多轮 Rollout ========
-def rollout_single(rollout_engine, tokenizer, messages, tools, max_turns=3, max_new_tokens=256, thinking_ratio=0.5, device="cuda"):
+def rollout_single(rollout_engine, tokenizer, messages, tools, max_turns=3, max_new_tokens=256, thinking_ratio=0.5, device="cuda", max_prompt_len=None, max_total_len=None):
+    if max_prompt_len is not None and max_prompt_len < 1:
+        raise ValueError("max_prompt_len must be positive")
+    if max_total_len is not None and max_total_len < 2:
+        raise ValueError("max_total_len must leave room for a prompt and a generated token")
     valid_names = {t['function']['name'] for t in tools} if tools else set()
     all_outputs = []
     prompt_ids = None
@@ -107,12 +111,21 @@ def rollout_single(rollout_engine, tokenizer, messages, tools, max_turns=3, max_
         context = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True, tools=tools, open_thinking=open_thinking)
         if prompt_ids is None:
             prompt_ids = tokenizer(context, add_special_tokens=False)["input_ids"]
+            prompt_limit = max_prompt_len
+            if max_total_len is not None:
+                prompt_limit = min(prompt_limit or max_total_len - 1, max_total_len - 1)
+            if prompt_limit is not None:
+                prompt_ids = prompt_ids[-prompt_limit:]
         input_ids = torch.tensor([prompt_ids + response_ids], device=device)
+        turn_budget = max_new_tokens if max_total_len is None else min(max_new_tokens, max_total_len - input_ids.size(1))
+        if turn_budget <= 0:
+            unfinished = True
+            break
         rollout_result = rollout_engine.rollout(
             prompt_ids=input_ids,
             attention_mask=torch.ones_like(input_ids),
             num_generations=1,
-            max_new_tokens=max_new_tokens,
+            max_new_tokens=turn_budget,
             temperature=0.8,
         )
         valid_len = int(rollout_result.completion_mask[0].sum().item())
@@ -148,6 +161,11 @@ def rollout_single(rollout_engine, tokenizer, messages, tools, max_turns=3, max_
         if new_ids and new_ids[-1] == tokenizer.eos_token_id and obs_delta[:1] == [tokenizer.eos_token_id]:
             obs_delta = obs_delta[1:]
         observe_context = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=not unfinished, tools=tools, open_thinking=open_thinking)
+        if max_total_len is not None and len(prompt_ids) + len(response_ids) + len(obs_delta) >= max_total_len:
+            # Keep every sampled action's original prefix; do not cut it off later in training.
+            final_context = observe_context
+            unfinished = True
+            break
         response_ids.extend(obs_delta)
         response_mask.extend([0] * len(obs_delta))
         response_old_logps.extend([0.0] * len(obs_delta))
@@ -157,7 +175,7 @@ def rollout_single(rollout_engine, tokenizer, messages, tools, max_turns=3, max_
     prompt_ids = prompt_ids or []
     return final_output, final_context, prompt_ids, response_ids, response_mask, response_old_logps, list(all_outputs), unfinished
 
-def rollout_batch(rollout_engine, tokenizer, messages_batch, tools_batch, num_gen, max_turns=3, max_new_tokens=256, thinking_ratio=0.5, device="cuda"):
+def rollout_batch(rollout_engine, tokenizer, messages_batch, tools_batch, num_gen, max_turns=3, max_new_tokens=256, thinking_ratio=0.5, device="cuda", max_prompt_len=None, max_total_len=None):
     all_completions = []
     all_contexts = []
     all_prompt_ids = []
@@ -169,7 +187,7 @@ def rollout_batch(rollout_engine, tokenizer, messages_batch, tools_batch, num_ge
     for messages, tools in zip(messages_batch, tools_batch):
         for _ in range(num_gen):
             msgs_copy = [dict(m) for m in messages]
-            completion, context, prompt_ids, response_ids, response_mask, response_old_logps, turn_outputs, unfinished = rollout_single(rollout_engine, tokenizer, msgs_copy, tools, max_turns, max_new_tokens, thinking_ratio, device)
+            completion, context, prompt_ids, response_ids, response_mask, response_old_logps, turn_outputs, unfinished = rollout_single(rollout_engine, tokenizer, msgs_copy, tools, max_turns, max_new_tokens, thinking_ratio, device, max_prompt_len, max_total_len)
             all_completions.append(completion)
             all_contexts.append(context)
             all_prompt_ids.append(prompt_ids)
@@ -244,7 +262,7 @@ def rl_train_epoch(epoch, loader, iters, rollout_engine, ref_model, reward_model
         gt_batch = batch['gt']
 
         with torch.no_grad():
-            completions, contexts, prompt_ids_batch, response_ids_batch, response_masks_batch, response_old_logps_batch, turn_outputs_batch, unfinished_batch = rollout_batch(rollout_engine, tokenizer, messages_batch, tools_batch, args.num_generations, max_turns=3, max_new_tokens=args.max_gen_len, thinking_ratio=args.thinking_ratio, device=args.device)
+            completions, contexts, prompt_ids_batch, response_ids_batch, response_masks_batch, response_old_logps_batch, turn_outputs_batch, unfinished_batch = rollout_batch(rollout_engine, tokenizer, messages_batch, tools_batch, args.num_generations, max_turns=3, max_new_tokens=args.max_gen_len, thinking_ratio=args.thinking_ratio, device=args.device, max_prompt_len=args.max_seq_len, max_total_len=args.max_total_len)
 
         prompts = [tokenizer.apply_chat_template(m, tokenize=False, add_generation_prompt=True, tools=t) for m, t in zip(messages_batch, tools_batch)]
         packed_samples = []
@@ -253,9 +271,7 @@ def rl_train_epoch(epoch, loader, iters, rollout_engine, ref_model, reward_model
             mask = [0] * len(p) + m
             old_logps = [0.0] * max(len(p) - 1, 0) + old_lp
             if len(ids) > args.max_total_len:
-                ids = ids[-args.max_total_len:]
-                mask = mask[-args.max_total_len:]
-                old_logps = old_logps[-(len(ids) - 1):]
+                raise RuntimeError("agent rollout exceeded max_total_len; truncation would change the behavior-policy context")
             prompt_len = next((i for i, v in enumerate(mask) if v == 1), len(mask))
             packed_samples.append((ids, mask, prompt_len, old_logps))
         seq_lens = torch.tensor([len(ids) for ids, _, _, _ in packed_samples], device=args.device)
@@ -379,9 +395,9 @@ if __name__ == "__main__":
     parser.add_argument('--hidden_size', default=768, type=int, help="模型隐藏层维度")
     parser.add_argument('--num_hidden_layers', default=8, type=int, help="模型层数")
     parser.add_argument('--use_moe', default=0, type=int, choices=[0, 1], help="是否使用MoE")
-    parser.add_argument('--max_seq_len', default=1024, type=int, help="最大序列长度")
+    parser.add_argument('--max_seq_len', default=1024, type=int, help="初始提示词最大长度（超长时保留尾部）")
     parser.add_argument("--max_gen_len", type=int, default=768, help="单次最大生成长度")
-    parser.add_argument("--max_total_len", type=int, default=2500, help="训练侧最终总长度上界")
+    parser.add_argument("--max_total_len", type=int, default=2500, help="Rollout 与训练共用的总词元预算")
     parser.add_argument("--data_path", type=str, default="../dataset/agent_rl.jsonl", help="训练数据路径")
     parser.add_argument("--num_generations", type=int, default=4, help="每个prompt生成数量")
     parser.add_argument("--beta", type=float, default=0.1, help="KL散度惩罚系数")
