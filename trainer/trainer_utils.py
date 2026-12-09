@@ -86,6 +86,16 @@ def setup_seed(seed: int):
 
 
 # ======== 断点保存与续训 ========
+def to_cpu_state_dict(state_dict, dtype=None):
+    """Convert each distinct tensor once; pass state_dict(keep_vars=True) for tied weights."""
+    converted, result = {}, {}
+    for name, value in state_dict.items():
+        if id(value) not in converted:
+            converted[id(value)] = value.detach().to(device='cpu', dtype=dtype)
+        result[name] = converted[id(value)]
+    return result
+
+
 def lm_checkpoint(lm_config, weight='full_sft', model=None, optimizer=None, epoch=0, step=0, wandb=None, save_dir='../checkpoints', **kwargs):
     os.makedirs(save_dir, exist_ok=True)
     moe_path = '_moe' if lm_config.use_moe else ''
@@ -95,9 +105,9 @@ def lm_checkpoint(lm_config, weight='full_sft', model=None, optimizer=None, epoc
     if model is not None:
         raw_model = model.module if isinstance(model, DistributedDataParallel) else model
         raw_model = getattr(raw_model, '_orig_mod', raw_model)
-        state_dict = {k: v.cpu() for k, v in raw_model.state_dict().items()}
+        state_dict = to_cpu_state_dict(raw_model.state_dict(keep_vars=True))
         ckp_tmp = ckp_path + '.tmp'
-        torch.save({k: v.half() for k, v in state_dict.items()}, ckp_tmp)
+        torch.save(to_cpu_state_dict(state_dict, dtype=torch.float16), ckp_tmp)
         os.replace(ckp_tmp, ckp_path)
         wandb_id = None
         if wandb:
