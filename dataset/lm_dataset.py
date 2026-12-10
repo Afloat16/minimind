@@ -58,6 +58,29 @@ class PretrainDataset(Dataset):
         return input_ids, labels
 
 
+def _assistant_spans(input_ids, bos_id, eos_id, max_length):
+    """只在首个 token 命中时比较完整标记，返回包含结束标记的回复区间。"""
+    def find_marker(marker, start):
+        while start < len(input_ids):
+            try:
+                pos = input_ids.index(marker[0], start)
+            except ValueError:
+                break
+            if input_ids[pos:pos + len(marker)] == marker:
+                return pos
+            start = pos + 1
+        return len(input_ids)
+
+    limit = min(len(input_ids), max_length)
+    pos = 0
+    while pos < limit:
+        start = find_marker(bos_id, pos) + len(bos_id)
+        if start >= limit:
+            break
+        pos = min(find_marker(eos_id, start) + len(eos_id), limit)
+        yield start, pos
+
+
 class SFTDataset(Dataset):
     def __init__(self, jsonl_path, tokenizer, max_length=1024):
         super().__init__()
@@ -90,20 +113,8 @@ class SFTDataset(Dataset):
 
     def generate_labels(self, input_ids):
         labels = [-100] * len(input_ids)
-        i = 0
-        while i < len(input_ids):
-            if input_ids[i:i + len(self.bos_id)] == self.bos_id:
-                start = i + len(self.bos_id)
-                end = start
-                while end < len(input_ids):
-                    if input_ids[end:end + len(self.eos_id)] == self.eos_id:
-                        break
-                    end += 1
-                for j in range(start, min(end + len(self.eos_id), self.max_length)):
-                    labels[j] = input_ids[j]
-                i = end + len(self.eos_id) if end < len(input_ids) else len(input_ids)
-            else:
-                i += 1
+        for start, end in _assistant_spans(input_ids, self.bos_id, self.eos_id, self.max_length):
+            labels[start:end] = input_ids[start:end]
         return labels
 
     def __getitem__(self, index):
@@ -179,20 +190,8 @@ class DPODataset(Dataset):
 
     def generate_loss_mask(self, input_ids):
         loss_mask = [0] * len(input_ids)
-        i = 0
-        while i < len(input_ids):
-            if input_ids[i:i + len(self.bos_id)] == self.bos_id:
-                start = i + len(self.bos_id)
-                end = start
-                while end < len(input_ids):
-                    if input_ids[end:end + len(self.eos_id)] == self.eos_id:
-                        break
-                    end += 1
-                for j in range(start, min(end + len(self.eos_id), self.max_length)):
-                    loss_mask[j] = 1
-                i = end + len(self.eos_id) if end < len(input_ids) else len(input_ids)
-            else:
-                i += 1
+        for start, end in _assistant_spans(input_ids, self.bos_id, self.eos_id, self.max_length):
+            loss_mask[start:end] = [1] * (end - start)
         return loss_mask
 
 
