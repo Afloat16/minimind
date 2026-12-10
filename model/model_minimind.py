@@ -172,7 +172,8 @@ class MOEFeedForward(nn.Module):
                 weight = topk_weight[mask].view(-1, 1)
                 y.index_add_(0, token_idx, (expert(x_flat[token_idx]) * weight).to(y.dtype))
             elif self.training:
-                y[0, 0] += 0 * sum(p.sum() for p in expert.parameters())
+                # Keep zero gradients for idle experts without overflowing a weight reduction.
+                y[0, 0] += sum(p.reshape(-1)[0] * 0 for p in expert.parameters())
         if self.training and self.config.router_aux_loss_coef > 0:
             load = F.one_hot(topk_idx, self.config.num_experts).float().mean(0)
             self.aux_loss = (load * scores.mean(0)).sum() * self.config.num_experts * self.config.router_aux_loss_coef
