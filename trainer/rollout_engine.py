@@ -84,12 +84,18 @@ class TorchRolloutEngine(RolloutEngine):
             ).clone()  # [B*num_gen, P+R]
             prompt_len = prompt_ids.size(1)
             completion_ids = output_ids[:, prompt_len:]  # [B*num_gen, R]
-            full_mask = torch.cat([attention_mask.repeat_interleave(num_generations, dim=0), attention_mask.new_ones(output_ids.size(0), completion_ids.size(1))], dim=1)
+            if self.tokenizer.eos_token_id is None:
+                completion_mask = attention_mask.new_ones(output_ids.size(0), completion_ids.size(1))
+            else:
+                is_eos = completion_ids.eq(self.tokenizer.eos_token_id).long()
+                # Keep the first EOS, but exclude tokens filled after that row finished.
+                completion_mask = (is_eos.cumsum(dim=1) - is_eos == 0).to(attention_mask.dtype)
+            full_mask = torch.cat([attention_mask.repeat_interleave(num_generations, dim=0), completion_mask], dim=1)
             per_token_logps = compute_per_token_logps(self.policy_model, output_ids, completion_ids.size(1), attention_mask=full_mask)
         completions = self.tokenizer.batch_decode(completion_ids, skip_special_tokens=True)
         return RolloutResult(output_ids, completion_ids, per_token_logps, completions,
                              prompt_ids.new_full((output_ids.size(0),), prompt_len),
-                             attention_mask.new_ones(output_ids.size(0), completion_ids.size(1)))
+                             completion_mask)
     
     def update_policy(self, model: torch.nn.Module):
         self.policy_model = model
