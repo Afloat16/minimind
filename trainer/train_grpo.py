@@ -123,9 +123,11 @@ def grpo_train_epoch(epoch, loader, iters, rollout_engine, ref_model, reward_mod
         eos_idx[is_eos.any(dim=1)] = is_eos.int().argmax(dim=1)[is_eos.any(dim=1)]
         completion_mask = ((torch.arange(is_eos.size(1), device=args.device).expand(is_eos.size(0), -1) <= eos_idx.unsqueeze(1)) & completion_pad_mask).int()  # [B*num_gen, R]
 
-        kl_div = ref_per_token_logps - per_token_logps
+        # Mask before exp: overflow at a discarded position would still produce inf * 0.
+        ignored = completion_mask == 0
+        kl_div = (ref_per_token_logps - per_token_logps).masked_fill(ignored, 0)
         per_token_kl = torch.exp(kl_div) - kl_div - 1  # [B*num_gen, R]
-        ratio = torch.exp(per_token_logps - old_per_token_logps)  # [B*num_gen, R]
+        ratio = torch.exp((per_token_logps - old_per_token_logps).masked_fill(ignored, 0))  # [B*num_gen, R]
         if args.loss_type == "cispo":
             clamped_ratio = torch.clamp(ratio, max=args.epsilon_high).detach()
             per_token_loss = -(clamped_ratio * advantages.unsqueeze(1) * per_token_logps - args.beta * per_token_kl)

@@ -168,7 +168,9 @@ def ppo_train_epoch(epoch, loader, iters, rollout_engine, ref_model, actor_sched
                     aux_loss = res.aux_loss if lm_config.use_moe else torch.tensor(0.0, device=args.device)
                     mb_resp_logp = F.log_softmax(res.logits[:, :-1], dim=-1).gather(2, labels[inds].unsqueeze(-1)).squeeze(-1).gather(1, logp_pos[inds])
 
-                log_ratio = mb_resp_logp - old_resp_logp[inds]
+                # Mask before exp: overflow at a discarded position would still produce inf * 0.
+                ignored = resp_policy_mask[inds] == 0
+                log_ratio = (mb_resp_logp - old_resp_logp[inds]).masked_fill(ignored, 0)
 
                 # 可开关的诊断：观察首轮首个 minibatch 的 mb 与 old logp 差异。
                 if args.debug_log_ratio and ppo_epoch == 0 and i == 0 and is_main_process():
@@ -195,7 +197,8 @@ def ppo_train_epoch(epoch, loader, iters, rollout_engine, ref_model, actor_sched
                 ratio = torch.exp(log_ratio)
                 clipfrac = ((((ratio - 1.0).abs() > args.clip_epsilon).float() * resp_policy_mask[inds]).sum()
                             / resp_policy_mask[inds].sum().clamp(min=1))
-                kl_ref_penalty = ((torch.exp(ref_resp_logp[inds] - mb_resp_logp) - (ref_resp_logp[inds] - mb_resp_logp) - 1.0)
+                ref_log_ratio = (ref_resp_logp[inds] - mb_resp_logp).masked_fill(ignored, 0)
+                kl_ref_penalty = ((torch.exp(ref_log_ratio) - ref_log_ratio - 1.0)
                                   * resp_policy_mask[inds]).sum() / resp_policy_mask[inds].sum().clamp(min=1)
                 policy_loss = ((torch.max(-advantages[inds] * ratio,
                                           -advantages[inds] * torch.clamp(ratio, 1.0 - args.clip_epsilon, 1.0 + args.clip_epsilon))
