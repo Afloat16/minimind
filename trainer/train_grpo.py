@@ -86,16 +86,21 @@ def grpo_train_epoch(epoch, loader, iters, rollout_engine, ref_model, reward_mod
         full_mask = (outputs != tokenizer.pad_token_id).long()
         logp_pos = prompt_lens.unsqueeze(1) - 1 + torch.arange(completion_ids.size(1), device=args.device).unsqueeze(0)
         full_mask.scatter_(1, logp_pos + 1, rollout_result.completion_mask.to(args.device, dtype=full_mask.dtype))
+        # 只投影可能预测 completion 的后缀；SGLang 每行的 prompt 长度可以不同。
+        logits_start = int(prompt_lens.min().item()) - 1
+        logits_to_keep = outputs.size(1) - logits_start
+        logp_pos = logp_pos - logits_start
+        targets = outputs[:, logits_start + 1:]
 
         rewards = calculate_rewards(prompts, completions, reward_model).to(args.device)  # [B*num_gen]
 
         with autocast_ctx:
-            res = model(outputs, attention_mask=full_mask)
+            res = model(outputs, attention_mask=full_mask, logits_to_keep=logits_to_keep)
             aux_loss = res.aux_loss if lm_config.use_moe else torch.tensor(0.0, device=args.device)
-            per_token_logps = F.log_softmax(res.logits[:, :-1, :], dim=-1).gather(2, outputs[:, 1:].unsqueeze(-1)).squeeze(-1).gather(1, logp_pos)
+            per_token_logps = F.log_softmax(res.logits[:, :-1, :], dim=-1).gather(2, targets.unsqueeze(-1)).squeeze(-1).gather(1, logp_pos)
 
         with torch.no_grad():
-            ref_per_token_logps = F.log_softmax(ref_model(outputs, attention_mask=full_mask).logits[:, :-1, :], dim=-1).gather(2, outputs[:, 1:].unsqueeze(-1)).squeeze(-1).gather(1, logp_pos)
+            ref_per_token_logps = F.log_softmax(ref_model(outputs, attention_mask=full_mask, logits_to_keep=logits_to_keep).logits[:, :-1, :], dim=-1).gather(2, targets.unsqueeze(-1)).squeeze(-1).gather(1, logp_pos)
 
         if args.debug_mode and is_main_process() and step % args.debug_interval == 0:
             for i in range(len(prompts)):
@@ -186,7 +191,7 @@ def grpo_train_epoch(epoch, loader, iters, rollout_engine, ref_model, reward_mod
 
         if step % args.save_interval == 0 or step == iters: rollout_engine.update_policy(model)
 
-        del prompt_inputs, outputs, completion_ids, per_token_logps, ref_per_token_logps
+        del prompt_inputs, outputs, completion_ids, targets, per_token_logps, ref_per_token_logps
         del completions, rewards, grouped_rewards, mean_r, std_r, advantages, completion_mask, completion_pad_mask, prompt_lens, logp_pos
 
 
